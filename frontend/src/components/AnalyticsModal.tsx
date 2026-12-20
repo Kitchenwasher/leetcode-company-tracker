@@ -108,7 +108,7 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
   };
 
   const getHeatColor = (count: number) => {
-    if (count === 0) return 'bg-white/[0.04] border border-white/[0.04]';
+    if (count === 0) return 'bg-ec-sunken/50 border border-ec-hairline';
     if (count === 1) return 'bg-primary/20 border border-primary/30';
     if (count === 2) return 'bg-primary/45 border border-primary/55';
     if (count <= 4) return 'bg-primary/75 border border-primary';
@@ -116,14 +116,14 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in font-sans">
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#0E1217] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C0B0A]/65  animate-fade-in font-sans">
+      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-ec-panel border border-ec-hairline rounded-2xl shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-white/[0.06] flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-ec-hairline flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             <div>
-              <h2 className="text-sm sm:text-base font-bold text-white">
+              <h2 className="text-sm sm:text-base font-bold text-ec-ink">
                 Analytics &amp; Performance Telemetry
               </h2>
               <p className="text-xs text-textSecondary mt-0.5">
@@ -133,7 +133,7 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-textMuted hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-textMuted hover:text-ec-ink hover:bg-ec-sunken/50 transition-colors cursor-pointer"
             title="Close modal"
           >
             <X className="w-4 h-4" />
@@ -145,7 +145,7 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
           {/* Top Metrics Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
             {/* Total Solved */}
-            <div className="p-4 rounded-xl bg-[#12161E] border border-white/[0.06]">
+            <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline">
               <span className="text-xs text-textMuted font-medium uppercase tracking-wider block">Total Solved</span>
               <div className="flex items-baseline gap-1.5 mt-1.5">
                 <span className="text-3xl font-bold font-mono text-primary">{stats.totalSolved}</span>
@@ -157,17 +157,17 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
             </div>
 
             {/* Target Company Readiness */}
-            <div className="p-4 rounded-xl bg-[#12161E] border border-white/[0.06]">
+            <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline">
               <span className="text-xs text-textMuted font-medium uppercase tracking-wider truncate block">
                 {companies[selectedCompany]?.name || selectedCompany} Prep
               </span>
               <div className="flex items-baseline gap-1.5 mt-1.5">
-                <span className="text-3xl font-bold font-mono text-white">{companyProgress.percentage}%</span>
+                <span className="text-3xl font-bold font-mono text-ec-ink">{companyProgress.percentage}%</span>
                 <span className="text-xs text-textMuted font-mono">
                   ({companyProgress.solved}/{companyProgress.total})
                 </span>
               </div>
-              <div className="w-full h-1.5 bg-white/[0.06] rounded-full mt-2.5 overflow-hidden">
+              <div className="w-full h-1.5 bg-ec-sunken/50 rounded-full mt-2.5 overflow-hidden">
                 <div
                   className="h-full bg-primary rounded-full transition-all duration-500"
                   style={{ width: `${companyProgress.percentage}%` }}
@@ -176,7 +176,7 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
             </div>
 
             {/* Current Streak */}
-            <div className="p-4 rounded-xl bg-[#12161E] border border-white/[0.06]">
+            <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline">
               <span className="text-xs text-textMuted font-medium uppercase tracking-wider flex items-center gap-1.5">
                 <Flame className="w-3.5 h-3.5 text-primary fill-primary" />
                 <span>Streak</span>
@@ -191,24 +191,24 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
             </div>
 
             {/* Daily Goal */}
-            <div className="p-4 rounded-xl bg-[#12161E] border border-white/[0.06]">
+            <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline">
               <span className="text-xs text-textMuted font-medium uppercase tracking-wider flex items-center gap-1.5">
-                <Target className="w-3.5 h-3.5 text-emerald-400" />
+                <Target className="w-3.5 h-3.5 text-ec-easy" />
                 <span>Daily Target</span>
               </span>
               <div className="flex items-baseline gap-1.5 mt-1.5">
-                <span className="text-3xl font-bold font-mono text-emerald-400">{state.dailyGoal}</span>
+                <span className="text-3xl font-bold font-mono text-ec-easy">{state.dailyGoal}</span>
                 <span className="text-xs text-textMuted font-mono">problems</span>
               </div>
-              <div className="text-xs text-emerald-400/80 mt-1">
+              <div className="text-xs text-ec-easy/80 mt-1">
                 Cadence Active
               </div>
             </div>
           </div>
 
           {/* Difficulty Breakdown Progress Bars */}
-          <div className="p-5 rounded-xl bg-[#12161E]/60 border border-white/[0.06] space-y-3.5">
-            <h3 className="text-xs font-semibold text-white uppercase tracking-wider">
+          <div className="p-5 rounded-xl bg-ec-panel border border-ec-hairline space-y-3.5">
+            <h3 className="text-xs font-semibold text-ec-ink uppercase tracking-wider">
               Solved by Difficulty Breakdown
             </h3>
 
@@ -216,12 +216,12 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
               {/* Easy */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1.5">
-                  <span className="font-semibold text-emerald-400">Easy ({stats.easy})</span>
+                  <span className="font-semibold text-ec-easy">Easy ({stats.easy})</span>
                   <span className="font-mono text-textMuted text-xs">
                     {stats.totalSolved > 0 ? ((stats.easy / stats.totalSolved) * 100).toFixed(0) : 0}% of solved
                   </span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-ec-sunken/50 overflow-hidden">
                   <div
                     className="h-full bg-emerald-500 rounded-full"
                     style={{ width: `${stats.totalSolved > 0 ? (stats.easy / stats.totalSolved) * 100 : 0}%` }}
@@ -232,12 +232,12 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
               {/* Medium */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1.5">
-                  <span className="font-semibold text-amber-400">Medium ({stats.medium})</span>
+                  <span className="font-semibold text-ec-medium">Medium ({stats.medium})</span>
                   <span className="font-mono text-textMuted text-xs">
                     {stats.totalSolved > 0 ? ((stats.medium / stats.totalSolved) * 100).toFixed(0) : 0}% of solved
                   </span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-ec-sunken/50 overflow-hidden">
                   <div
                     className="h-full bg-amber-400 rounded-full"
                     style={{ width: `${stats.totalSolved > 0 ? (stats.medium / stats.totalSolved) * 100 : 0}%` }}
@@ -248,12 +248,12 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
               {/* Hard */}
               <div>
                 <div className="flex items-center justify-between text-xs mb-1.5">
-                  <span className="font-semibold text-rose-400">Hard ({stats.hard})</span>
+                  <span className="font-semibold text-ec-hard">Hard ({stats.hard})</span>
                   <span className="font-mono text-textMuted text-xs">
                     {stats.totalSolved > 0 ? ((stats.hard / stats.totalSolved) * 100).toFixed(0) : 0}% of solved
                   </span>
                 </div>
-                <div className="w-full h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                <div className="w-full h-2 rounded-full bg-ec-sunken/50 overflow-hidden">
                   <div
                     className="h-full bg-rose-500 rounded-full"
                     style={{ width: `${stats.totalSolved > 0 ? (stats.hard / stats.totalSolved) * 100 : 0}%` }}
@@ -264,15 +264,15 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
           </div>
 
           {/* Activity Heatmap */}
-          <div className="p-5 rounded-xl bg-[#12161E]/60 border border-white/[0.06]">
+          <div className="p-5 rounded-xl bg-ec-panel border border-ec-hairline">
             <div className="flex items-center justify-between mb-3">
-              <h3 className="text-xs font-semibold text-white uppercase tracking-wider flex items-center gap-1.5">
+              <h3 className="text-xs font-semibold text-ec-ink uppercase tracking-wider flex items-center gap-1.5">
                 <Calendar className="w-3.5 h-3.5 text-primary" />
                 <span>Activity Consistency Heatmap (52 Weeks)</span>
               </h3>
               <div className="flex items-center gap-1 text-[11px] text-textMuted font-mono">
                 <span>Less</span>
-                <span className="w-2.5 h-2.5 rounded-xs bg-white/[0.04]" />
+                <span className="w-2.5 h-2.5 rounded-xs bg-ec-sunken/50" />
                 <span className="w-2.5 h-2.5 rounded-xs bg-primary/20" />
                 <span className="w-2.5 h-2.5 rounded-xs bg-primary/50" />
                 <span className="w-2.5 h-2.5 rounded-xs bg-primary/80" />
@@ -298,9 +298,9 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
           </div>
 
           {/* Backup, Restore & Demo Data Management */}
-          <div className="p-4 rounded-xl bg-[#12161E]/40 border border-white/[0.06] flex flex-wrap items-center justify-between gap-3">
+          <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h4 className="text-xs font-semibold text-white">Data Management &amp; Backup</h4>
+              <h4 className="text-xs font-semibold text-ec-ink">Data Management &amp; Backup</h4>
               <p className="text-xs text-textMuted mt-0.5">Export progress JSON or load demo telemetry.</p>
             </div>
 
@@ -312,7 +312,7 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
                     onLoadDemoData();
                   }
                 }}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-textSecondary hover:text-white transition-colors border border-white/[0.06] cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken text-xs font-medium text-textSecondary hover:text-ec-ink transition-colors border border-ec-hairline cursor-pointer"
                 title="Populate demo solved problems"
               >
                 <RefreshCw className="w-3.5 h-3.5 text-primary" />
@@ -322,14 +322,14 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
               {/* Export JSON */}
               <button
                 onClick={() => exportBackupJSON(state)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-textSecondary hover:text-white transition-colors border border-white/[0.06] cursor-pointer"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken text-xs font-medium text-textSecondary hover:text-ec-ink transition-colors border border-ec-hairline cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5 text-primary" />
                 <span>Export JSON</span>
               </button>
 
               {/* Import JSON */}
-              <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-xs font-medium text-textSecondary hover:text-white transition-colors border border-white/[0.06] cursor-pointer">
+              <label className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken text-xs font-medium text-textSecondary hover:text-ec-ink transition-colors border border-ec-hairline cursor-pointer">
                 <Upload className="w-3.5 h-3.5 text-primary" />
                 <span>Restore</span>
                 <input type="file" accept=".json" onChange={handleFileUpload} className="hidden" />
@@ -342,7 +342,7 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
                     onResetProgress();
                   }
                 }}
-                className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/20 cursor-pointer"
+                className="p-2 rounded-xl bg-ec-hard-bg hover:bg-ec-hard-bg text-ec-hard border border-ec-hard/30 cursor-pointer"
                 title="Reset All Progress"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -352,10 +352,10 @@ export const AnalyticsModal: React.FC<AnalyticsModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-white/[0.06] bg-[#0E1217] flex items-center justify-end px-5">
+        <div className="p-4 border-t border-ec-hairline bg-ec-panel flex items-center justify-end px-5">
           <button
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-primary hover:bg-purple-600 text-white text-xs font-semibold cursor-pointer font-sans"
+            className="px-4 py-2 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent text-xs font-semibold cursor-pointer font-sans"
           >
             Close Analytics
           </button>

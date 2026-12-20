@@ -66,7 +66,7 @@ export const CompanyOverlapModal: React.FC<CompanyOverlapModalProps> = ({
   }, [overlappingQuestions]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-sm animate-fade-in font-mono">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85  animate-fade-in font-mono">
       <div className="relative w-full max-w-4xl max-h-[90vh] flex flex-col terminal-panel shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="p-3.5 border-b border-border bg-surface flex items-center justify-between">
@@ -106,7 +106,7 @@ export const CompanyOverlapModal: React.FC<CompanyOverlapModalProps> = ({
                     onClick={() => toggleCompany(cId)}
                     className={`flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] text-xs font-bold transition-all border ${
                       isSelected
-                        ? 'bg-surfaceElevated text-primary border-borderActive shadow-terminal-glow'
+                        ? 'bg-surfaceElevated text-primary border-borderActive '
                         : 'bg-surface text-textMuted hover:text-primary hover:border-primaryDim border border-border'
                     }`}
                   >
@@ -225,16 +225,16 @@ export const CompanyOverlapModal: React.FC<CompanyOverlapModalProps> = ({
                 })
               )}
               {!isPro && overlappingQuestions.length > 1 && (
-                <div className="p-6 bg-[#0E1217] border-t border-amber-400/20 flex flex-col items-center justify-center text-center space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shadow-lg shadow-amber-400/10">
+                <div className="p-6 bg-ec-panel border-t border-amber-400/20 flex flex-col items-center justify-center text-center space-y-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-ec-medium shadow-lg shadow-amber-400/10">
                     <Crown className="w-5 h-5" />
                   </div>
                   <div className="max-w-md">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/10 text-amber-400 text-[10px] font-extrabold uppercase mb-1">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/10 text-ec-medium text-[10px] font-extrabold uppercase mb-1">
                       <Sparkles className="w-3 h-3" />
                       <span>Pro Intelligence</span>
                     </div>
-                    <h4 className="text-sm font-bold text-white font-sans">
+                    <h4 className="text-sm font-bold text-ec-ink font-sans">
                       +{overlappingQuestions.length - 1} More Overlapping Questions Locked
                     </h4>
                     <p className="text-xs text-textMuted font-sans mt-1 leading-relaxed">
@@ -264,7 +264,7 @@ export const CompanyOverlapModal: React.FC<CompanyOverlapModalProps> = ({
           </span>
           <button
             onClick={onClose}
-            className="px-3 py-1 rounded-[2px] bg-primary hover:bg-primaryHover text-black text-xs font-bold font-mono"
+            className="px-3 py-1 rounded-[2px] bg-primary hover:bg-primaryHover text-ec-on-accent text-xs font-bold font-mono"
           >
             [ CLOSE_SESSION ]
           </button>

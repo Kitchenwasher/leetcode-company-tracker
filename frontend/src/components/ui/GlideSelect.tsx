@@ -33,6 +33,7 @@ export interface GlideSelectProps {
   ariaLabel?: string;
   icon?: ReactNode;
   className?: string;
+  topLayer?: boolean;
   searchable?: boolean;
   searchPlaceholder?: string;
 }
@@ -85,6 +86,7 @@ export default function GlideSelect({
   ariaLabel = 'Select',
   icon,
   className = '',
+  topLayer = false,
   searchable = false,
   searchPlaceholder = 'Search...'
 }: GlideSelectProps) {
@@ -173,6 +175,37 @@ export default function GlideSelect({
       }
     }
   }, [phase, placement, selected, step]);
+
+  useLayoutEffect(() => {
+    if (!topLayer || phase === 'closed') return;
+    const menu = menuRef.current;
+    const root = rootRef.current;
+    if (!menu || !root || typeof menu.showPopover !== 'function') return;
+    menu.setAttribute('popover', 'manual');
+    if (!menu.matches(':popover-open')) menu.showPopover();
+    // Keep the menu in the DOM tree for inherited theme styles, while the
+    // browser's top layer lets it escape scroll panes and editor clipping.
+    const position = () => {
+      const bounds = root.getBoundingClientRect();
+      const width = Math.min(bounds.width, window.innerWidth - 24);
+      Object.assign(menu.style, {
+        position: 'fixed', margin: '0', width: `${width}px`,
+        minWidth: `${width}px`, maxWidth: 'calc(100vw - 24px)',
+        left: `${Math.max(12, Math.min(bounds.left, window.innerWidth - width - 12))}px`,
+        right: 'auto', bottom: 'auto',
+      });
+      const height = menu.offsetHeight;
+      menu.style.top = `${bounds.bottom + MENU_GAP + height <= window.innerHeight - 12
+        ? bounds.bottom + MENU_GAP : Math.max(12, bounds.top - height - MENU_GAP)}px`;
+    };
+    position();
+    window.addEventListener('resize', position);
+    window.addEventListener('scroll', position, true);
+    return () => {
+      window.removeEventListener('resize', position);
+      window.removeEventListener('scroll', position, true);
+    };
+  }, [phase, topLayer, filteredItems.length]);
 
   useLayoutEffect(() => {
     const p = pillRef.current;
@@ -396,12 +429,12 @@ export default function GlideSelect({
         >
           {searchable && (
             <div
-              className="p-1 pb-1.5 border-b border-white/[0.08] mb-1"
+              className="p-1 pb-1.5 border-b border-ec-hairline mb-1"
               onPointerDown={e => e.stopPropagation()}
               onWheel={e => e.stopPropagation()}
             >
               <div className="relative">
-                <Search size={13} className="text-zinc-500 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search size={13} className="text-ec-ink-3 absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -412,7 +445,7 @@ export default function GlideSelect({
                     setActive(0);
                   }}
                   placeholder={searchPlaceholder}
-                  className="w-full pl-6 pr-2 py-1 text-xs bg-[#161B22] border border-white/[0.08] focus:border-purple-500/60 rounded text-white placeholder-zinc-500 focus:outline-none"
+                  className="w-full pl-6 pr-2 py-1 text-xs bg-ec-panel border border-ec-hairline focus:border-ec-accent/40 rounded text-ec-ink placeholder:text-ec-ink-3 focus:outline-none"
                   onClick={e => e.stopPropagation()}
                   onKeyDown={e => {
                     e.stopPropagation();
@@ -472,7 +505,7 @@ export default function GlideSelect({
               </div>
             ))}
             {filteredItems.length === 0 && (
-              <div className="py-3 px-2 text-center text-xs text-zinc-500">
+              <div className="py-3 px-2 text-center text-xs text-ec-ink-3">
                 No matching options
               </div>
             )}

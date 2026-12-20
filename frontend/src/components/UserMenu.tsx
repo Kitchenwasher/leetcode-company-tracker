@@ -56,7 +56,7 @@ export const UserMenu: React.FC<UserMenuProps> = ({
           sounds.playClick();
           setShowAuthModal(true);
         }}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] bg-primary hover:bg-primaryHover text-black text-xs font-mono font-bold shadow-terminal-glow transition-all cursor-pointer"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] bg-primary hover:bg-primaryHover text-ec-on-accent text-xs font-mono font-bold  transition-all cursor-pointer"
       >
         <LogIn className="w-3.5 h-3.5" />
         <span>[SIGN_IN]</span>
@@ -126,7 +126,7 @@ export const UserMenu: React.FC<UserMenuProps> = ({
                     setIsOpen(false);
                     setShowSubscriptionModal(true);
                   }}
-                  className="text-[10px] font-bold px-1.5 py-0.2 rounded-[1px] bg-primary text-black cursor-pointer"
+                  className="text-[10px] font-bold px-1.5 py-0.2 rounded-[1px] bg-primary text-ec-on-accent cursor-pointer"
                 >
                   [UPGRADE]
                 </button>

@@ -2,36 +2,53 @@ import React from 'react';
 
 interface PageHeaderProps {
   title: string;
+  serifAccent?: string;
   description?: string;
   badge?: string;
+  indexLabel?: string;
   actions?: React.ReactNode;
   className?: string;
 }
 
 export const PageHeader: React.FC<PageHeaderProps> = ({
   title,
+  serifAccent,
   description,
   badge,
+  indexLabel,
   actions,
   className = '',
 }) => {
   return (
-    <div
-      className={`flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/[0.08] ${className}`}
+    <header
+      className={`flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-ec-hairline ${className}`}
     >
-      <div className="space-y-1">
-        <div className="flex items-center gap-2.5 flex-wrap">
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-sans">
+      <div className="space-y-1.5 min-w-0">
+        {indexLabel && (
+          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ec-ink-3 font-medium">
+            {indexLabel}
+          </p>
+        )}
+        <div className="flex items-baseline gap-3 flex-wrap">
+          <h1 className="text-2xl sm:text-[30px] font-bold text-ec-ink tracking-[-0.03em] leading-tight font-sans">
             {title}
+            {serifAccent && (
+              <>
+                {' '}
+                <span className="font-serif italic font-normal text-[1.12em] text-ec-ink-2 tracking-[-0.01em]">
+                  {serifAccent}
+                </span>
+              </>
+            )}
           </h1>
           {badge && (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/30">
+            <span className="font-mono text-[11px] font-medium text-ec-ink-2 bg-ec-sunken px-2 py-0.5 rounded-[3px] font-tabular">
               {badge}
             </span>
           )}
         </div>
         {description && (
-          <p className="text-sm text-zinc-400 font-sans max-w-3xl leading-relaxed">
+          <p className="text-sm text-ec-ink-2 font-sans max-w-2xl leading-relaxed">
             {description}
           </p>
         )}
@@ -42,6 +59,6 @@ export const PageHeader: React.FC<PageHeaderProps> = ({
           {actions}
         </div>
       )}
-    </div>
+    </header>
   );
 };

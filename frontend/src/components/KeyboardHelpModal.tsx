@@ -21,19 +21,19 @@ export const KeyboardHelpModal: React.FC<KeyboardHelpModalProps> = ({ onClose })
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in font-sans">
-      <div className="relative w-full max-w-md bg-[#0E1217] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C0B0A]/65  animate-fade-in font-sans">
+      <div className="relative w-full max-w-md bg-ec-panel border border-ec-hairline rounded-2xl shadow-2xl overflow-hidden">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-white/[0.06] flex items-center justify-between">
+        <div className="p-4 sm:p-5 border-b border-ec-hairline flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <Keyboard className="w-4 h-4 text-primary" />
-            <h3 className="font-semibold text-white text-sm">
+            <h3 className="font-semibold text-ec-ink text-sm">
               Keyboard Shortcuts
             </h3>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-textMuted hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-textMuted hover:text-ec-ink hover:bg-ec-sunken/50 transition-colors cursor-pointer"
             title="Close"
           >
             <X className="w-4 h-4" />
@@ -45,10 +45,10 @@ export const KeyboardHelpModal: React.FC<KeyboardHelpModalProps> = ({ onClose })
           {shortcuts.map(({ key, label }) => (
             <div
               key={key}
-              className="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-white/[0.03] transition-colors"
+              className="flex items-center justify-between py-2 px-3 rounded-xl hover:bg-ec-sunken/50 transition-colors"
             >
               <span className="text-xs text-textSecondary">{label}</span>
-              <kbd className="px-2.5 py-1 text-xs font-mono font-semibold bg-[#12161E] border border-white/[0.1] text-primary rounded-lg shadow-xs">
+              <kbd className="px-2.5 py-1 text-xs font-mono font-semibold bg-ec-panel border border-ec-hairline text-primary rounded-lg shadow-xs">
                 {key}
               </kbd>
             </div>
@@ -56,9 +56,9 @@ export const KeyboardHelpModal: React.FC<KeyboardHelpModalProps> = ({ onClose })
         </div>
 
         {/* Footer */}
-        <div className="p-3.5 border-t border-white/[0.06] bg-[#0E1217] text-center">
+        <div className="p-3.5 border-t border-ec-hairline bg-ec-panel text-center">
           <span className="text-xs text-textMuted">
-            Press <kbd className="px-1.5 py-0.5 rounded bg-white/[0.05] text-white font-mono text-[11px]">Esc</kbd> anytime to dismiss
+            Press <kbd className="px-1.5 py-0.5 rounded bg-ec-sunken/50 text-ec-ink font-mono text-[11px]">Esc</kbd> anytime to dismiss
           </span>
         </div>
       </div>

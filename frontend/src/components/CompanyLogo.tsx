@@ -8,12 +8,12 @@ export interface CompanyLogoProps {
 }
 
 const colorPalette = [
-  'bg-purple-950/60 text-purple-300 border-purple-800/40',
-  'bg-blue-950/60 text-blue-300 border-blue-800/40',
-  'bg-emerald-950/60 text-emerald-300 border-emerald-800/40',
-  'bg-amber-950/60 text-amber-300 border-amber-800/40',
-  'bg-rose-950/60 text-rose-300 border-rose-800/40',
-  'bg-indigo-950/60 text-indigo-300 border-indigo-800/40',
+  'bg-ec-sunken text-ec-ink border-ec-hairline-strong',
+  'bg-ec-contrast text-ec-on-contrast border-ec-contrast-border',
+  'bg-ec-accent-soft text-ec-accent border-ec-accent/30',
+  'bg-ec-easy-bg text-ec-easy border-ec-easy/30',
+  'bg-ec-medium-bg text-ec-medium border-ec-medium/30',
+  'bg-ec-panel text-ec-ink-2 border-ec-hairline-strong',
 ];
 
 function getHashColor(str: string): string {
@@ -107,7 +107,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'amazon':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#11161F] border border-[#FF9900]/30 rounded-md p-0.5 shrink-0">
+          <div className="w-full h-full flex items-center justify-center bg-ec-panel border border-[#FF9900]/30 rounded-md p-0.5 shrink-0">
             <svg viewBox="0 0 24 24" className="w-full h-full shrink-0">
               {/* Lowercase 'a' */}
               <path fill="#FFFFFF" d="M13.4 12.1c-.1-.02-.2-.03-.35-.03-1.4 0-2.2.9-2.2 2.1 0 1.3.8 2 1.9 2 1 0 1.8-.7 2.2-1.5v1.2h1.8v-5.7h-1.8v.9c-.3-.6-1-.9-1.6-.9-.1 0-.2 0-.35.04.05.3.1.6.1 1 0 .3 0 .6-.05.89h.45zm-.9 2.8c-.6 0-1-.4-1-1.1 0-.7.4-1.1 1.1-1.1.3 0 .5.07.7.2v1.1c-.2.6-.5.9-.8.9z"/>
@@ -119,7 +119,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'microsoft':
         return (
-          <div className="w-full h-full grid grid-cols-2 gap-[1.5px] p-0.5 bg-[#141922] border border-white/[0.08] rounded-md shrink-0">
+          <div className="w-full h-full grid grid-cols-2 gap-[1.5px] p-0.5 bg-ec-panel border border-ec-hairline rounded-md shrink-0">
             <div className="bg-[#F25022] rounded-[1px]" />
             <div className="bg-[#7FBA00] rounded-[1px]" />
             <div className="bg-[#00A4EF] rounded-[1px]" />
@@ -140,7 +140,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'apple':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#14171F] border border-white/[0.08] rounded-md p-0.5 shrink-0">
+          <div className="w-full h-full flex items-center justify-center bg-ec-panel border border-ec-hairline rounded-md p-0.5 shrink-0">
             <svg viewBox="0 0 24 24" fill="#FFFFFF" className="w-full h-full shrink-0">
               <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.61 1.34-.55.63-1.03 1.68-.9 2.71 1 .08 2.04-.45 2.58-1.2z"/>
             </svg>
@@ -158,7 +158,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'uber':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-black border border-white/20 rounded-md p-0.5 shrink-0 font-bold text-[10px] text-white tracking-tighter">
+          <div className="w-full h-full flex items-center justify-center bg-black border border-ec-hairline rounded-md p-0.5 shrink-0 font-bold text-[10px] text-ec-ink tracking-tighter">
             Uber
           </div>
         );
@@ -174,7 +174,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'bloomberg':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#0066FF] rounded-md p-0.5 shrink-0 text-white font-black text-[10px] tracking-tight">
+          <div className="w-full h-full flex items-center justify-center bg-[#0066FF] rounded-md p-0.5 shrink-0 text-ec-ink font-black text-[10px] tracking-tight">
             B
           </div>
         );
@@ -182,7 +182,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
       case 'tiktok':
       case 'bytedance':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-black border border-white/[0.08] rounded-md p-0.5 shrink-0">
+          <div className="w-full h-full flex items-center justify-center bg-black border border-ec-hairline rounded-md p-0.5 shrink-0">
             <svg viewBox="0 0 24 24" className="w-full h-full shrink-0">
               <path fill="#25F4EE" d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5 2.536 2.536 0 0 1-2.51-2.5 2.536 2.536 0 0 1 2.51-2.5c.34 0 .66.06.96.17V9.89a5.7 5.7 0 0 0-.96-.09 5.622 5.622 0 0 0-5.63 5.6 5.622 5.622 0 0 0 5.63 5.6 5.622 5.622 0 0 0 5.63-5.6V8.69c1.66 1.18 3.68 1.88 5.86 1.94V7.54a4.34 4.34 0 0 1-4.25-1.72z"/>
               <path fill="#FE2C55" d="M19.74 7.54c-.11 0-.22-.01-.33-.02a4.34 4.34 0 0 1-3.92-1.7c-.11.12-.22.25-.33.36v7.42a5.622 5.622 0 0 1-5.63 5.6 5.56 5.56 0 0 1-2.22-.46 5.622 5.622 0 0 0 5.29 3.26 5.622 5.622 0 0 0 5.63-5.6V8.69c1.66 1.18 3.68 1.88 5.86 1.94V7.54h-4.35z"/>
@@ -193,7 +193,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
       case 'twitter':
       case 'x':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-black border border-white/20 rounded-md p-0.5 shrink-0">
+          <div className="w-full h-full flex items-center justify-center bg-black border border-ec-hairline rounded-md p-0.5 shrink-0">
             <svg viewBox="0 0 24 24" fill="#FFFFFF" className="w-full h-full shrink-0">
               <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
             </svg>
@@ -202,7 +202,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'linkedin':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#0A66C2] rounded-md p-0.5 shrink-0">
+          <div className="w-full h-full flex items-center justify-center bg-ec-canvas rounded-md p-0.5 shrink-0">
             <svg viewBox="0 0 24 24" fill="#FFFFFF" className="w-full h-full shrink-0">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.68 1.68 0 1 0 0-3.36 1.68 1.68 0 0 0 0 3.36m1.4 9.74v-8.37H5.06v8.37h2.8z"/>
             </svg>
@@ -220,7 +220,7 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'oracle':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#F80000] rounded-md p-0.5 shrink-0 text-white font-black text-[9px] uppercase tracking-wider">
+          <div className="w-full h-full flex items-center justify-center bg-[#F80000] rounded-md p-0.5 shrink-0 text-ec-ink font-black text-[9px] uppercase tracking-wider">
             ORCL
           </div>
         );
@@ -243,14 +243,14 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'cisco':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#049FD9] rounded-md p-0.5 shrink-0 text-white font-bold text-[8px] tracking-tight">
+          <div className="w-full h-full flex items-center justify-center bg-[#049FD9] rounded-md p-0.5 shrink-0 text-ec-ink font-bold text-[8px] tracking-tight">
             CISCO
           </div>
         );
 
       case 'intel':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#0068B5] rounded-md p-0.5 shrink-0 text-white font-bold text-[9px] lowercase tracking-tight">
+          <div className="w-full h-full flex items-center justify-center bg-[#0068B5] rounded-md p-0.5 shrink-0 text-ec-ink font-bold text-[9px] lowercase tracking-tight">
             intel
           </div>
         );
@@ -273,28 +273,28 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'stripe':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#635BFF] rounded-md p-0.5 shrink-0 text-white font-black text-[11px]">
+          <div className="w-full h-full flex items-center justify-center bg-[#635BFF] rounded-md p-0.5 shrink-0 text-ec-ink font-black text-[11px]">
             S
           </div>
         );
 
       case 'tesla':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#E82127] rounded-md p-0.5 shrink-0 text-white font-black text-[10px]">
+          <div className="w-full h-full flex items-center justify-center bg-[#E82127] rounded-md p-0.5 shrink-0 text-ec-ink font-black text-[10px]">
             T
           </div>
         );
 
       case 'goldman-sachs':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#7399C6] rounded-md p-0.5 shrink-0 text-white font-black text-[8px] tracking-tight">
+          <div className="w-full h-full flex items-center justify-center bg-[#7399C6] rounded-md p-0.5 shrink-0 text-ec-ink font-black text-[8px] tracking-tight">
             GS
           </div>
         );
 
       case 'jpmorgan':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#005EB8] rounded-md p-0.5 shrink-0 text-white font-bold text-[8px]">
+          <div className="w-full h-full flex items-center justify-center bg-[#005EB8] rounded-md p-0.5 shrink-0 text-ec-ink font-bold text-[8px]">
             JPM
           </div>
         );
@@ -316,31 +316,31 @@ export const CompanyLogo: React.FC<CompanyLogoProps> = ({
 
       case 'ibm':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#0062FF] rounded-md p-0.5 shrink-0 text-white font-black text-[8px] tracking-tight">
+          <div className="w-full h-full flex items-center justify-center bg-[#0062FF] rounded-md p-0.5 shrink-0 text-ec-ink font-black text-[8px] tracking-tight">
             IBM
           </div>
         );
 
       case 'tcs':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#002D62] rounded-md p-0.5 shrink-0 text-white font-bold text-[8px]">
+          <div className="w-full h-full flex items-center justify-center bg-[#002D62] rounded-md p-0.5 shrink-0 text-ec-ink font-bold text-[8px]">
             TCS
           </div>
         );
 
       case 'infosys':
         return (
-          <div className="w-full h-full flex items-center justify-center bg-[#007CC3] rounded-md p-0.5 shrink-0 text-white font-bold text-[7px]">
+          <div className="w-full h-full flex items-center justify-center bg-[#007CC3] rounded-md p-0.5 shrink-0 text-ec-ink font-bold text-[7px]">
             INFO
           </div>
         );
 
       case 'zoho':
         return (
-          <div className="w-full h-full grid grid-cols-2 gap-[1px] p-0.5 bg-black border border-white/10 rounded-md shrink-0">
+          <div className="w-full h-full grid grid-cols-2 gap-[1px] p-0.5 bg-black border border-ec-hairline rounded-md shrink-0">
             <div className="bg-[#E42528] rounded-[1px]" />
-            <div className="bg-[#219244] rounded-[1px]" />
-            <div className="bg-[#1C75BC] rounded-[1px]" />
+            <div className="bg-ec-sunken rounded-[1px]" />
+            <div className="bg-ec-panel rounded-[1px]" />
             <div className="bg-[#F8A01D] rounded-[1px]" />
           </div>
         );
@@ -457,7 +457,7 @@ export const CompanyLogoStack: React.FC<CompanyLogoStackProps> = ({
   }, [companies]);
 
   if (!sortedCompanies || sortedCompanies.length === 0) {
-    return <span className="text-xs text-zinc-600 font-mono">—</span>;
+    return <span className="text-xs text-ec-ink-3 font-mono">—</span>;
   }
 
   const visible = sortedCompanies.slice(0, maxDisplay);
@@ -488,7 +488,7 @@ export const CompanyLogoStack: React.FC<CompanyLogoStackProps> = ({
               e.stopPropagation();
               setShowPopover(!showPopover);
             }}
-            className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold text-zinc-400 hover:text-white bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] transition-colors cursor-pointer"
+            className="px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold text-ec-ink-2 hover:text-ec-ink bg-ec-sunken/50 hover:bg-ec-sunken border border-ec-hairline transition-colors cursor-pointer"
             title={`+${remaining.length} more companies`}
           >
             +{remaining.length}
@@ -496,10 +496,10 @@ export const CompanyLogoStack: React.FC<CompanyLogoStackProps> = ({
 
           {showPopover && (
             <div
-              className="absolute left-0 top-full mt-2 w-52 p-2 bg-[#0D1117] border border-white/[0.12] rounded-xl shadow-2xl z-50 animate-fadeIn"
+              className="absolute left-0 top-full mt-2 w-52 p-2 bg-ec-panel border border-ec-hairline rounded-xl shadow-2xl z-50 animate-fadeIn"
               onClick={(e) => e.stopPropagation()}
             >
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 px-2 py-1 border-b border-white/[0.06] mb-1.5 font-mono">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-ec-ink-2 px-2 py-1 border-b border-ec-hairline mb-1.5 font-mono">
                 All Tagged Companies ({companies.length})
               </p>
               <div className="max-h-48 overflow-y-auto space-y-1">
@@ -511,7 +511,7 @@ export const CompanyLogoStack: React.FC<CompanyLogoStackProps> = ({
                       setShowPopover(false);
                       if (onSelectCompany) onSelectCompany(comp);
                     }}
-                    className="w-full flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-white/[0.06] text-left text-xs text-zinc-200 transition-colors cursor-pointer group"
+                    className="w-full flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-ec-sunken/50 text-left text-xs text-ec-ink transition-colors cursor-pointer group"
                   >
                     <CompanyLogo companyId={comp} size="xs" showTooltip={false} />
                     <span className="truncate group-hover:text-primary transition-colors">

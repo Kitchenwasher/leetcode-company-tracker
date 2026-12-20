@@ -156,7 +156,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         );
       case 'apple':
         return (
-          <svg className="w-5 h-5 shrink-0 text-white" viewBox="0 0 24 24" fill="currentColor">
+          <svg className="w-5 h-5 shrink-0 text-ec-ink" viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.61 1.34-.55.63-1.03 1.68-.9 2.71 1 .08 2.04-.45 2.58-1.2z"/>
           </svg>
         );
@@ -174,13 +174,13 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         );
       case 'uber':
         return (
-          <span className="font-sans font-bold text-xs tracking-tight text-white shrink-0">
+          <span className="font-sans font-bold text-xs tracking-tight text-ec-ink shrink-0">
             Uber
           </span>
         );
       default:
         return (
-          <div className="w-5 h-5 rounded bg-zinc-800 border border-white/10 text-accent font-mono font-bold text-xs flex items-center justify-center shrink-0">
+          <div className="w-5 h-5 rounded bg-ec-sunken border border-ec-hairline text-accent font-mono font-bold text-xs flex items-center justify-center shrink-0">
             {companyId.charAt(0).toUpperCase()}
           </div>
         );
@@ -289,20 +289,20 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
   return (
     <div className="p-5 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-[#F3F4F6] font-sans">
       {/* Top Header: Title + Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-ec-hairline">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ec-ink tracking-tight">
             Companies Directory
           </h1>
-          <p className="text-sm text-zinc-400 mt-1">
+          <p className="text-sm text-ec-ink-2 mt-1">
             Browse 659 tech companies with verified, company-wise LeetCode interview question indexes.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#0E1217] border border-white/[0.08] text-xs">
-            <span className="text-zinc-500">Indexed:</span>
-            <span className="font-bold text-white font-mono">659 Companies</span>
+          <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-ec-panel border border-ec-hairline text-xs">
+            <span className="text-ec-ink-3">Indexed:</span>
+            <span className="font-bold text-ec-ink font-mono">659 Companies</span>
           </div>
           <Button
             variant="primary"
@@ -322,7 +322,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
         {/* Search Input & Category Filters */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex-1 max-w-md relative">
-            <Search className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-ec-ink-3 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
@@ -331,16 +331,16 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                 setCurrentPage(1);
               }}
               placeholder="Search companies (Google, Amazon, Meta...)"
-              className="w-full pl-10 pr-4 py-2 bg-[#0E1217] border border-white/[0.08] focus:border-accent rounded-lg text-sm text-zinc-200 placeholder-zinc-500 outline-none transition-colors"
+              className="w-full pl-10 pr-4 py-2 bg-ec-panel border border-ec-hairline focus:border-accent rounded-lg text-sm text-ec-ink placeholder:text-ec-ink-3 outline-none transition-colors"
             />
           </div>
 
           {/* Sort By Dropdown */}
           <div className="relative flex items-center gap-2 shrink-0">
-            <span className="text-xs text-zinc-400 font-sans">Sort by:</span>
+            <span className="text-xs text-ec-ink-2 font-sans">Sort by:</span>
             <button
               onClick={() => setSortDropdownOpen(!sortDropdownOpen)}
-              className="px-3 py-2 rounded-lg bg-[#0E1217] border border-white/[0.08] hover:border-white/20 text-xs text-white flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-3 py-2 rounded-lg bg-ec-panel border border-ec-hairline hover:border-ec-hairline text-xs text-ec-ink flex items-center gap-2 cursor-pointer transition-colors"
             >
               <span>
                 {sortBy === 'questions' && 'Most Questions'}
@@ -348,35 +348,35 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                 {sortBy === 'hardest' && 'Hardest First'}
                 {sortBy === 'easiest' && 'Easiest First'}
               </span>
-              <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+              <ChevronDown className="w-3.5 h-3.5 text-ec-ink-2" />
             </button>
 
             {sortDropdownOpen && (
               <div
-                className="absolute right-0 top-full mt-1.5 w-44 bg-[#11141A] border border-white/[0.1] rounded-xl shadow-2xl p-1.5 z-30 text-xs font-sans"
+                className="absolute right-0 top-full mt-1.5 w-44 bg-ec-panel border border-ec-hairline rounded-xl shadow-2xl p-1.5 z-30 text-xs font-sans"
                 onClick={() => setSortDropdownOpen(false)}
               >
                 <button
                   onClick={() => setSortBy('questions')}
-                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/[0.06] text-zinc-300 hover:text-white"
+                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-ec-sunken/50 text-ec-ink-2 hover:text-ec-ink"
                 >
                   Most Questions
                 </button>
                 <button
                   onClick={() => setSortBy('alpha')}
-                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/[0.06] text-zinc-300 hover:text-white"
+                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-ec-sunken/50 text-ec-ink-2 hover:text-ec-ink"
                 >
                   Alphabetical (A-Z)
                 </button>
                 <button
                   onClick={() => setSortBy('hardest')}
-                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/[0.06] text-zinc-300 hover:text-white"
+                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-ec-sunken/50 text-ec-ink-2 hover:text-ec-ink"
                 >
                   Hardest First
                 </button>
                 <button
                   onClick={() => setSortBy('easiest')}
-                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-white/[0.06] text-zinc-300 hover:text-white"
+                  className="w-full text-left px-3 py-2 rounded-lg hover:bg-ec-sunken/50 text-ec-ink-2 hover:text-ec-ink"
                 >
                   Easiest First
                 </button>
@@ -400,8 +400,8 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                   }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? 'bg-accent text-black font-semibold shadow-sm'
-                      : 'bg-[#0E1217] border border-white/[0.08] text-zinc-400 hover:text-white hover:border-white/20'
+                      ? 'bg-ec-accent text-ec-on-accent font-semibold'
+                      : 'bg-ec-panel border border-ec-hairline text-ec-ink-2 hover:text-ec-ink hover:border-ec-hairline'
                   }`}
                 >
                   {cat}
@@ -410,18 +410,18 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
             })}
           </div>
 
-          <span className="text-xs text-zinc-400 font-sans shrink-0 hidden sm:inline">
+          <span className="text-xs text-ec-ink-2 font-sans shrink-0 hidden sm:inline">
             {filteredCompanies.length} companies found
           </span>
         </div>
       </div>
 
       {/* Companies Table */}
-      <div className="bg-[#0E1217] border border-white/[0.08] rounded-xl overflow-hidden">
+      <div className="bg-ec-panel border border-ec-hairline rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="text-xs text-zinc-400 border-b border-white/[0.06]">
+              <tr className="text-xs text-ec-ink-2 border-b border-ec-hairline">
                 <th className="py-3 px-4 font-medium">COMPANY</th>
                 <th className="py-3 px-4 font-medium">QUESTIONS</th>
                 <th className="py-3 px-4 font-medium">POPULAR TOPICS</th>
@@ -429,19 +429,19 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                 <th className="py-3 px-4 font-medium text-right">ACTION</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-ec-hairline">
               {paginatedCompanies.map((comp) => (
                 <tr
                   key={comp.id}
                   onClick={() => handleSelect(comp.id)}
-                  className="hover:bg-white/[0.03] transition-colors cursor-pointer group"
+                  className="hover:bg-ec-sunken/50 transition-colors cursor-pointer group"
                 >
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-3">
                       {renderCompanyLogo(comp.id)}
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="text-sm font-semibold text-white group-hover:text-accent transition-colors">
+                          <span className="text-sm font-semibold text-ec-ink group-hover:text-accent transition-colors">
                             {comp.name}
                           </span>
                           {comp.badge && (
@@ -450,12 +450,12 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                             </span>
                           )}
                         </div>
-                        <p className="text-xs text-zinc-400 mt-0.5">{comp.type}</p>
+                        <p className="text-xs text-ec-ink-2 mt-0.5">{comp.type}</p>
                       </div>
                     </div>
                   </td>
 
-                  <td className="py-3 px-4 font-mono text-sm font-medium text-zinc-200">
+                  <td className="py-3 px-4 font-mono text-sm font-medium text-ec-ink">
                     {comp.questionsCount}
                   </td>
 
@@ -464,7 +464,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                       {comp.popularTopics.map((topic) => (
                         <span
                           key={topic}
-                          className="bg-[#141820] border border-white/[0.06] text-zinc-400 text-xs px-2.5 py-0.5 rounded-md"
+                          className="bg-ec-panel border border-ec-hairline text-ec-ink-2 text-xs px-2.5 py-0.5 rounded-md"
                         >
                           {topic}
                         </span>
@@ -482,7 +482,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
                         e.stopPropagation();
                         handleSelect(comp.id);
                       }}
-                      className="w-8 h-8 rounded-lg bg-[#141820] border border-white/[0.08] hover:border-accent/40 hover:bg-accent/10 text-zinc-400 hover:text-white flex items-center justify-center transition-all ml-auto cursor-pointer"
+                      className="w-8 h-8 rounded-lg bg-ec-panel border border-ec-hairline hover:border-accent/40 hover:bg-accent/10 text-ec-ink-2 hover:text-ec-ink flex items-center justify-center transition-all ml-auto cursor-pointer"
                       title={`Explore ${comp.name} questions`}
                     >
                       <ArrowRight className="w-4 h-4" />
@@ -504,7 +504,7 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
               setCurrentPage((prev) => Math.max(1, prev - 1));
             }}
             disabled={currentPage === 1}
-            className="w-8 h-8 rounded-lg bg-[#0E1217] border border-white/[0.08] hover:border-white/20 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-ec-panel border border-ec-hairline hover:border-ec-hairline disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -515,8 +515,8 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
               onClick={() => setCurrentPage(pageNum)}
               className={`w-8 h-8 rounded-lg flex items-center justify-center text-xs font-sans font-medium transition-colors cursor-pointer ${
                 currentPage === pageNum
-                  ? 'bg-accent text-black font-semibold shadow-sm'
-                  : 'text-zinc-400 hover:text-white hover:bg-white/[0.05]'
+                  ? 'bg-ec-accent text-ec-on-accent font-semibold'
+                  : 'text-ec-ink-2 hover:text-ec-ink hover:bg-ec-sunken/50'
               }`}
             >
               {pageNum}
@@ -529,13 +529,13 @@ export const CompaniesPage: React.FC<CompaniesPageProps> = ({
               setCurrentPage((prev) => Math.min(totalPages, prev + 1));
             }}
             disabled={currentPage === totalPages}
-            className="w-8 h-8 rounded-lg bg-[#0E1217] border border-white/[0.08] hover:border-white/20 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-zinc-400 hover:text-white transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-ec-panel border border-ec-hairline hover:border-ec-hairline disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer"
           >
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="text-xs text-zinc-400 font-sans">
+        <div className="text-xs text-ec-ink-2 font-sans">
           Showing {(currentPage - 1) * itemsPerPage + 1}–
           {Math.min(currentPage * itemsPerPage, filteredCompanies.length)} of {filteredCompanies.length} companies
         </div>

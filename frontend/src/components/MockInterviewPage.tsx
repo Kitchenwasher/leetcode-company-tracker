@@ -18,6 +18,7 @@ import { Question, CompanyMeta, UserStoreState, MockSessionConfig } from '../typ
 import { sounds } from '../utils/sound';
 import { getMockInterviews, CompletedMockSession } from '../utils/mockInterviewStorage';
 import { mockApi } from '../api/mockApi';
+import { MockDebriefHistory } from './MockDebrief';
 import { useAuth } from '../context/AuthContext';
 import { getRemainingDailyMocks, recordMockInterviewTaken } from '../utils/tierPermissions';
 
@@ -168,7 +169,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
         );
       case 'apple':
         return (
-          <svg className={`${sizeClass} shrink-0 text-white`} viewBox="0 0 24 24" fill="currentColor">
+          <svg className={`${sizeClass} shrink-0 text-ec-ink`} viewBox="0 0 24 24" fill="currentColor">
             <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.93-2.85-.9.04-1.99.6-2.61 1.34-.55.63-1.03 1.68-.9 2.71 1 .08 2.04-.45 2.58-1.2z"/>
           </svg>
         );
@@ -185,7 +186,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-white font-sans" onClick={closeAllDropdowns}>
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-ec-ink font-sans" onClick={closeAllDropdowns}>
       {/* Header Section */}
       <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6 pt-1 pb-1">
         {/* Subtle planetary crescent glow in top right */}
@@ -200,11 +201,11 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
 
         {/* Left: Title & Subtitle */}
         <div className="relative z-10 space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-textSecondary tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-ec-sunken/50 border border-ec-hairline text-[11px] font-medium text-textSecondary tracking-wider uppercase">
             <Sparkles className="w-3 h-3 text-primary" />
             <span>Mock Interview Simulator</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight font-sans">
+          <h1 className="text-3xl sm:text-4xl font-bold text-ec-ink tracking-tight font-sans">
             Simulate. Learn. Improve.
           </h1>
           <p className="text-sm text-textSecondary">
@@ -214,7 +215,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
 
         {/* Right: Header Quote Block */}
         <div className="relative z-10 text-left md:text-right">
-          <p className="text-xs sm:text-sm text-zinc-300 italic tracking-wide leading-relaxed font-sans">
+          <p className="text-xs sm:text-sm text-ec-ink-2 italic tracking-wide leading-relaxed font-sans">
             &ldquo;Practice today,<br />
             confidence tomorrow.&rdquo;
           </p>
@@ -223,7 +224,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
       </div>
 
       {/* Tabs Navigation Bar */}
-      <div className="flex items-center gap-6 border-b border-white/[0.08] text-sm font-medium px-1 select-none overflow-x-auto">
+      <div className="flex items-center gap-6 border-b border-ec-hairline text-sm font-medium px-1 select-none overflow-x-auto">
         {[
           { id: 'start', label: 'Start Interview' },
           { id: 'past', label: 'Past Interviews' },
@@ -237,7 +238,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
               setActiveTab(tab.id as any);
             }}
             className={`pb-3 font-medium relative transition-colors cursor-pointer shrink-0 text-xs sm:text-sm ${
-              activeTab === tab.id ? 'text-primary font-semibold' : 'text-zinc-400 hover:text-white'
+              activeTab === tab.id ? 'text-primary font-semibold' : 'text-ec-ink-2 hover:text-ec-ink'
             }`}
           >
             {tab.label}
@@ -249,20 +250,21 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
       </div>
 
       {/* Tab: Past Interviews */}
+      {activeTab === 'past' && <MockDebriefHistory />}
       {activeTab === 'past' && (
-        <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-6 space-y-4">
+        <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-6 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold text-white">Completed Mock Sessions</h2>
+            <h2 className="text-base font-semibold text-ec-ink">Completed Mock Sessions</h2>
             <span className="text-xs text-textMuted font-mono">{mockSessions.length} Recorded</span>
           </div>
           {mockSessions.length > 0 ? (
-            <div className="divide-y divide-white/[0.06]">
+            <div className="divide-y divide-ec-hairline">
               {mockSessions.map((s) => (
-                <div key={s.id} className="py-3.5 flex items-center justify-between hover:bg-white/[0.02] px-2 rounded-lg transition-colors">
+                <div key={s.id} className="py-3.5 flex items-center justify-between hover:bg-ec-sunken/50 px-2 rounded-lg transition-colors">
                   <div className="flex items-center gap-3">
                     {renderCompanyLogo(s.company, 'w-5 h-5')}
                     <div>
-                      <p className="text-sm font-semibold text-white">{s.company} • {s.role}</p>
+                      <p className="text-sm font-semibold text-ec-ink">{s.company} • {s.role}</p>
                       <p className="text-xs text-textMuted">{s.type} Session • {s.durationMinutes}m • {s.solvedCount}/{s.totalQuestions} Solved</p>
                     </div>
                   </div>
@@ -275,11 +277,11 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
             </div>
           ) : (
             <div className="py-8 text-center space-y-3">
-              <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center mx-auto text-primary">
+              <div className="w-10 h-10 rounded-xl bg-ec-sunken/50 border border-ec-hairline flex items-center justify-center mx-auto text-primary">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">No Mock Interviews Completed Yet</p>
+                <p className="text-sm font-semibold text-ec-ink">No Mock Interviews Completed Yet</p>
                 <p className="text-xs text-textSecondary mt-1 max-w-sm mx-auto">
                   Start a 45-minute timed simulation to test your algorithmic problem solving and track detailed session history.
                 </p>
@@ -289,7 +291,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                   sounds.playClick();
                   onOpenMockModal();
                 }}
-                className="mt-2 px-4 py-2 rounded-xl bg-primary text-white font-semibold text-xs hover:bg-purple-600 transition-colors cursor-pointer"
+                className="mt-2 px-4 py-2 rounded-xl bg-primary text-ec-on-accent font-semibold text-xs hover:bg-ec-accent transition-colors cursor-pointer"
               >
                 Start First Mock Interview
               </button>
@@ -301,16 +303,16 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
       {/* Tab: Performance */}
       {activeTab === 'performance' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-5 space-y-2">
+          <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-5 space-y-2">
             <p className="text-xs text-textMuted">Average Problem Solving Speed</p>
-            <p className="text-2xl font-bold text-white font-mono">
+            <p className="text-2xl font-bold text-ec-ink font-mono">
               {avgSolvingSpeed ? `${avgSolvingSpeed} mins` : '-- mins'}
             </p>
-            <p className="text-xs text-emerald-400">
+            <p className="text-xs text-ec-easy">
               {avgSolvingSpeed ? 'Calculated from completed sessions' : 'Complete a mock session to measure speed'}
             </p>
           </div>
-          <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-5 space-y-2">
+          <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-5 space-y-2">
             <p className="text-xs text-textMuted">Clean Code & Complexity Pass</p>
             <p className="text-2xl font-bold text-primary font-mono">
               {avgCleanCodePass !== null ? `${avgCleanCodePass}%` : '--%'}
@@ -319,9 +321,9 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
               {avgCleanCodePass !== null ? 'Evaluation rubric compliance' : 'No evaluation rubric data yet'}
             </p>
           </div>
-          <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-5 space-y-2">
+          <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-5 space-y-2">
             <p className="text-xs text-textMuted">STAR Behavioral Eloquence</p>
-            <p className="text-2xl font-bold text-emerald-400 font-mono">
+            <p className="text-2xl font-bold text-ec-easy font-mono">
               {mockSessions.length > 0 ? `${Math.min(100, Math.round((avgCleanCodePass || 70) * 1.05))}%` : '--%'}
             </p>
             <p className="text-xs text-textSecondary">
@@ -334,7 +336,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
       {/* Tab: Tips & Resources */}
       {activeTab === 'tips' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-5 space-y-3">
+          <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-5 space-y-3">
             <div className="flex items-center gap-2 text-primary font-semibold text-sm">
               <Award className="w-4 h-4" />
               <span>The 5-Step Coding Framework</span>
@@ -347,7 +349,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
               <li>5. <strong>Dry Run:</strong> Trace with an example test case before clicking submit or declaring done.</li>
             </ul>
           </div>
-          <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-5 space-y-3">
+          <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-5 space-y-3">
             <div className="flex items-center gap-2 text-primary font-semibold text-sm">
               <BookOpen className="w-4 h-4" />
               <span>Behavioral STAR Method Checklist</span>
@@ -368,11 +370,11 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
           {/* Left 8 Columns */}
           <div className="lg:col-span-8 space-y-6">
             {/* Main Interview Configurator Card */}
-            <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-5 sm:p-6 space-y-6">
+            <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-5 sm:p-6 space-y-6">
               {/* Section 1: Select Interview Type */}
               <div className="space-y-2.5">
                 <div>
-                  <h2 className="text-sm sm:text-base font-semibold text-white font-sans">
+                  <h2 className="text-sm sm:text-base font-semibold text-ec-ink font-sans">
                     1. Select Interview Type
                   </h2>
                   <p className="text-xs text-textSecondary mt-0.5">
@@ -391,8 +393,8 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                     }}
                     className={`p-4 sm:p-5 rounded-xl transition-all cursor-pointer relative group flex flex-col justify-between min-h-[135px] ${
                       interviewType === 'coding'
-                        ? 'bg-[#12161E] border-2 border-primary shadow-lg shadow-primary/10'
-                        : 'bg-[#12161E]/60 border border-white/[0.07] hover:border-white/20 hover:bg-[#12161E]'
+                        ? 'bg-ec-panel border-2 border-primary shadow-lg shadow-primary/10'
+                        : 'bg-ec-panel border border-ec-hairline hover:border-ec-hairline hover:bg-ec-panel'
                     }`}
                   >
                     <div className="flex items-start justify-between">
@@ -400,16 +402,16 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                         &lt;/&gt;
                       </span>
                       {interviewType === 'coding' ? (
-                        <div className="w-5 h-5 rounded-full bg-primary text-black flex items-center justify-center font-bold">
+                        <div className="w-5 h-5 rounded-full bg-primary text-ec-on-accent flex items-center justify-center font-bold">
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full border border-zinc-600 group-hover:border-zinc-400 transition-colors" />
+                        <div className="w-5 h-5 rounded-full border border-ec-hairline group-hover:border-zinc-400 transition-colors" />
                       )}
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-white text-xs sm:text-sm font-sans">
+                      <h3 className="font-semibold text-ec-ink text-xs sm:text-sm font-sans">
                         Coding Technical
                       </h3>
                       <p className="text-[11px] text-textSecondary mt-1 leading-relaxed">
@@ -427,28 +429,28 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                     }}
                     className={`p-4 sm:p-5 rounded-xl transition-all cursor-pointer relative group flex flex-col justify-between min-h-[135px] ${
                       interviewType === 'behavioral'
-                        ? 'bg-[#12161E] border-2 border-primary shadow-lg shadow-primary/10'
-                        : 'bg-[#12161E]/60 border border-white/[0.07] hover:border-white/20 hover:bg-[#12161E]'
+                        ? 'bg-ec-panel border-2 border-primary shadow-lg shadow-primary/10'
+                        : 'bg-ec-panel border border-ec-hairline hover:border-ec-hairline hover:bg-ec-panel'
                     }`}
                   >
                     <div className="flex items-start justify-between">
-                      <svg className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <svg className="w-5 h-5 text-ec-ink-2 group-hover:text-ec-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                         <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
                         <circle cx="8.5" cy="11.5" r="0.75" fill="currentColor" />
                         <circle cx="12" cy="11.5" r="0.75" fill="currentColor" />
                         <circle cx="15.5" cy="11.5" r="0.75" fill="currentColor" />
                       </svg>
                       {interviewType === 'behavioral' ? (
-                        <div className="w-5 h-5 rounded-full bg-primary text-black flex items-center justify-center font-bold">
+                        <div className="w-5 h-5 rounded-full bg-primary text-ec-on-accent flex items-center justify-center font-bold">
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full border border-zinc-600 group-hover:border-zinc-400 transition-colors" />
+                        <div className="w-5 h-5 rounded-full border border-ec-hairline group-hover:border-zinc-400 transition-colors" />
                       )}
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-white text-xs sm:text-sm font-sans">
+                      <h3 className="font-semibold text-ec-ink text-xs sm:text-sm font-sans">
                         Behavioral Interview
                       </h3>
                       <p className="text-[11px] text-textSecondary mt-1 leading-relaxed">
@@ -466,28 +468,28 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                     }}
                     className={`p-4 sm:p-5 rounded-xl transition-all cursor-pointer relative group flex flex-col justify-between min-h-[135px] ${
                       interviewType === 'mixed'
-                        ? 'bg-[#12161E] border-2 border-primary shadow-lg shadow-primary/10'
-                        : 'bg-[#12161E]/60 border border-white/[0.07] hover:border-white/20 hover:bg-[#12161E]'
+                        ? 'bg-ec-panel border-2 border-primary shadow-lg shadow-primary/10'
+                        : 'bg-ec-panel border border-ec-hairline hover:border-ec-hairline hover:bg-ec-panel'
                     }`}
                   >
                     <div className="flex items-start justify-between">
-                      <svg className="w-5 h-5 text-zinc-400 group-hover:text-white transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+                      <svg className="w-5 h-5 text-ec-ink-2 group-hover:text-ec-ink transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                         <polyline points="14 2 14 8 20 8" />
                         <line x1="8" y1="13" x2="16" y2="13" />
                         <line x1="8" y1="17" x2="14" y2="17" />
                       </svg>
                       {interviewType === 'mixed' ? (
-                        <div className="w-5 h-5 rounded-full bg-primary text-black flex items-center justify-center font-bold">
+                        <div className="w-5 h-5 rounded-full bg-primary text-ec-on-accent flex items-center justify-center font-bold">
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
                         </div>
                       ) : (
-                        <div className="w-5 h-5 rounded-full border border-zinc-600 group-hover:border-zinc-400 transition-colors" />
+                        <div className="w-5 h-5 rounded-full border border-ec-hairline group-hover:border-zinc-400 transition-colors" />
                       )}
                     </div>
 
                     <div>
-                      <h3 className="font-semibold text-white text-xs sm:text-sm font-sans">
+                      <h3 className="font-semibold text-ec-ink text-xs sm:text-sm font-sans">
                         Mixed Full-Loop
                       </h3>
                       <p className="text-[11px] text-textSecondary mt-1 leading-relaxed">
@@ -499,9 +501,9 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
               </div>
 
               {/* Section 2: Configure Your Interview */}
-              <div className="space-y-4 pt-4 border-t border-white/[0.06]">
+              <div className="space-y-4 pt-4 border-t border-ec-hairline">
                 <div>
-                  <h2 className="text-base font-semibold text-white font-sans">
+                  <h2 className="text-base font-semibold text-ec-ink font-sans">
                     2. Configure Your Interview
                   </h2>
                   <p className="text-xs text-textSecondary mt-0.5">
@@ -525,17 +527,17 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                         closeAllDropdowns();
                         setCompanyDropdownOpen(state);
                       }}
-                      className="w-full bg-[#12161E] border border-white/[0.08] hover:border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-left flex items-center justify-between transition-colors cursor-pointer"
+                      className="w-full bg-ec-panel border border-ec-hairline hover:border-ec-hairline rounded-xl px-3.5 py-2.5 text-xs text-left flex items-center justify-between transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         {renderCompanyLogo(selectedCompany)}
-                        <span className="font-semibold text-white">{selectedCompany}</span>
+                        <span className="font-semibold text-ec-ink">{selectedCompany}</span>
                       </div>
-                      <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+                      <ChevronDown className="w-3.5 h-3.5 text-ec-ink-2" />
                     </button>
 
                     {companyDropdownOpen && (
-                      <div className="absolute top-full left-0 right-0 mt-1 bg-[#161B24] border border-white/[0.1] rounded-xl shadow-2xl p-1 z-30 space-y-0.5">
+                      <div className="absolute top-full left-0 right-0 mt-1 bg-ec-panel border border-ec-hairline rounded-xl shadow-2xl p-1 z-30 space-y-0.5">
                         {['Google', 'Amazon', 'Microsoft', 'Meta', 'Apple', 'Netflix', 'Uber'].map((comp) => (
                           <div
                             key={comp}
@@ -544,7 +546,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                               setSelectedCompany(comp);
                               setCompanyDropdownOpen(false);
                             }}
-                            className="px-3 py-2 rounded-lg text-xs hover:bg-white/[0.06] flex items-center gap-2 cursor-pointer text-zinc-200 hover:text-white"
+                            className="px-3 py-2 rounded-lg text-xs hover:bg-ec-sunken/50 flex items-center gap-2 cursor-pointer text-ec-ink hover:text-ec-ink"
                           >
                             {renderCompanyLogo(comp)}
                             <span>{comp}</span>
@@ -568,7 +570,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                         closeAllDropdowns();
                         setDiffDropdownOpen(state);
                       }}
-                      className="w-full bg-[#12161E] border border-white/[0.08] hover:border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-left flex items-center justify-between transition-colors cursor-pointer"
+                      className="w-full bg-ec-panel border border-ec-hairline hover:border-ec-hairline rounded-xl px-3.5 py-2.5 text-xs text-left flex items-center justify-between transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-2">
                         <span className={`w-2 h-2 rounded-full ${
@@ -578,13 +580,13 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                             ? 'bg-rose-400'
                             : 'bg-amber-400'
                         }`} />
-                        <span className="font-semibold text-white">{selectedDifficulty}</span>
+                        <span className="font-semibold text-ec-ink">{selectedDifficulty}</span>
                       </div>
-                      <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+                      <ChevronDown className="w-3.5 h-3.5 text-ec-ink-2" />
                     </button>
 
                     {diffDropdownOpen && (
-                      <div className="absolute top-full left-0 right-0 mt-1 bg-[#161B24] border border-white/[0.1] rounded-xl shadow-2xl p-1 z-30 space-y-0.5">
+                      <div className="absolute top-full left-0 right-0 mt-1 bg-ec-panel border border-ec-hairline rounded-xl shadow-2xl p-1 z-30 space-y-0.5">
                         {['Easy', 'Medium', 'Hard'].map((diff) => (
                           <div
                             key={diff}
@@ -593,7 +595,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                               setSelectedDifficulty(diff);
                               setDiffDropdownOpen(false);
                             }}
-                            className="px-3 py-2 rounded-lg text-xs hover:bg-white/[0.06] flex items-center gap-2 cursor-pointer text-zinc-200 hover:text-white"
+                            className="px-3 py-2 rounded-lg text-xs hover:bg-ec-sunken/50 flex items-center gap-2 cursor-pointer text-ec-ink hover:text-ec-ink"
                           >
                             <span className={`w-2 h-2 rounded-full ${
                               diff === 'Easy' ? 'bg-emerald-400' : diff === 'Hard' ? 'bg-rose-400' : 'bg-amber-400'
@@ -619,14 +621,14 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                         closeAllDropdowns();
                         setCountDropdownOpen(state);
                       }}
-                      className="w-full bg-[#12161E] border border-white/[0.08] hover:border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-left flex items-center justify-between transition-colors cursor-pointer"
+                      className="w-full bg-ec-panel border border-ec-hairline hover:border-ec-hairline rounded-xl px-3.5 py-2.5 text-xs text-left flex items-center justify-between transition-colors cursor-pointer"
                     >
-                      <span className="font-semibold text-white">{selectedQuestionsCount}</span>
-                      <ChevronDown className="w-3.5 h-3.5 text-zinc-400" />
+                      <span className="font-semibold text-ec-ink">{selectedQuestionsCount}</span>
+                      <ChevronDown className="w-3.5 h-3.5 text-ec-ink-2" />
                     </button>
 
                     {countDropdownOpen && (
-                      <div className="absolute top-full left-0 right-0 mt-1 bg-[#161B24] border border-white/[0.1] rounded-xl shadow-2xl p-1 z-30 space-y-0.5">
+                      <div className="absolute top-full left-0 right-0 mt-1 bg-ec-panel border border-ec-hairline rounded-xl shadow-2xl p-1 z-30 space-y-0.5">
                         {['3 Questions', '5 Questions', '10 Questions', '15 Questions'].map((cnt) => (
                           <div
                             key={cnt}
@@ -635,7 +637,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                               setSelectedQuestionsCount(cnt);
                               setCountDropdownOpen(false);
                             }}
-                            className="px-3 py-2 rounded-lg text-xs hover:bg-white/[0.06] cursor-pointer text-zinc-200 hover:text-white"
+                            className="px-3 py-2 rounded-lg text-xs hover:bg-ec-sunken/50 cursor-pointer text-ec-ink hover:text-ec-ink"
                           >
                             {cnt}
                           </div>
@@ -658,14 +660,14 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                         closeAllDropdowns();
                         setTopicDropdownOpen(state);
                       }}
-                      className="w-full bg-[#12161E] border border-white/[0.08] hover:border-white/20 rounded-xl px-3.5 py-2.5 text-xs text-left flex items-center justify-between transition-colors cursor-pointer"
+                      className="w-full bg-ec-panel border border-ec-hairline hover:border-ec-hairline rounded-xl px-3.5 py-2.5 text-xs text-left flex items-center justify-between transition-colors cursor-pointer"
                     >
-                      <span className="font-semibold text-white truncate">{selectedTopic}</span>
-                      <ChevronDown className="w-3.5 h-3.5 text-zinc-400 shrink-0 ml-1" />
+                      <span className="font-semibold text-ec-ink truncate">{selectedTopic}</span>
+                      <ChevronDown className="w-3.5 h-3.5 text-ec-ink-2 shrink-0 ml-1" />
                     </button>
 
                     {topicDropdownOpen && (
-                      <div className="absolute top-full left-0 right-0 mt-1 bg-[#161B24] border border-white/[0.1] rounded-xl shadow-2xl p-1 z-30 space-y-0.5">
+                      <div className="absolute top-full left-0 right-0 mt-1 bg-ec-panel border border-ec-hairline rounded-xl shadow-2xl p-1 z-30 space-y-0.5">
                         {['Arrays, Trees', 'Dynamic Programming', 'Graphs & BFS/DFS', 'Two Pointers', 'System Design', 'All Topics'].map((top) => (
                           <div
                             key={top}
@@ -674,7 +676,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                               setSelectedTopic(top);
                               setTopicDropdownOpen(false);
                             }}
-                            className="px-3 py-2 rounded-lg text-xs hover:bg-white/[0.06] cursor-pointer text-zinc-200 hover:text-white truncate"
+                            className="px-3 py-2 rounded-lg text-xs hover:bg-ec-sunken/50 cursor-pointer text-ec-ink hover:text-ec-ink truncate"
                           >
                             {top}
                           </div>
@@ -690,8 +692,8 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                     onClick={handleStartMock}
                     className={`w-full font-bold text-sm py-3.5 px-6 rounded-xl flex items-center justify-center gap-2.5 shadow-lg transition-all cursor-pointer font-sans ${
                       isPro || remainingMocks > 0
-                        ? 'bg-primary hover:bg-purple-600 text-white shadow-primary/20 hover:shadow-primary/30'
-                        : 'bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black shadow-amber-400/20'
+                        ? 'bg-primary hover:bg-ec-accent text-ec-on-accent shadow-primary/20 hover:shadow-primary/30'
+                        : 'bg-ec-accent hover:bg-ec-accent-hover text-ec-on-accent'
                     }`}
                   >
                     {isPro ? (
@@ -723,7 +725,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
             {/* Quick Templates Section */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h2 className="text-sm font-semibold text-white font-sans">Popular Target Templates</h2>
+                <h2 className="text-sm font-semibold text-ec-ink font-sans">Popular Target Templates</h2>
                 <button
                   onClick={() => {
                     sounds.playClick();
@@ -748,11 +750,11 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                   <div
                     key={tmpl.title}
                     onClick={() => handleSelectTemplate(tmpl.company, tmpl.type as any, '5 Questions')}
-                    className="p-4 rounded-xl bg-[#0E1217] border border-white/[0.08] hover:border-primary/50 hover:bg-[#12161E] transition-all cursor-pointer group flex flex-col justify-between"
+                    className="p-4 rounded-xl bg-ec-panel border border-ec-hairline hover:border-primary/50 hover:bg-ec-panel transition-all cursor-pointer group flex flex-col justify-between"
                   >
                     <div>
                       {renderCompanyLogo(tmpl.logo, 'w-6 h-6')}
-                      <h3 className="font-semibold text-white text-xs mt-3 group-hover:text-primary transition-colors font-sans">
+                      <h3 className="font-semibold text-ec-ink text-xs mt-3 group-hover:text-primary transition-colors font-sans">
                         {tmpl.title}
                       </h3>
                       <p className="text-[11px] text-textSecondary mt-0.5 font-mono">
@@ -768,15 +770,15 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
           {/* Right 4 Columns */}
           <div className="lg:col-span-4 space-y-4">
             {/* Card 1: Your Interview Stats */}
-            <div className="bg-[#0E1217] border border-white/[0.08] rounded-xl p-5 space-y-3.5">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <div className="bg-ec-panel border border-ec-hairline rounded-xl p-5 space-y-3.5">
+              <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
                 <div className="flex items-center gap-2">
                   <div className="flex items-end gap-0.5 h-3.5 text-primary">
                     <div className="w-1 h-1.5 bg-primary rounded-xs" />
                     <div className="w-1 h-3.5 bg-primary rounded-xs" />
                     <div className="w-1 h-2 bg-primary rounded-xs" />
                   </div>
-                  <h2 className="text-sm font-semibold text-white font-sans">Your Interview Stats</h2>
+                  <h2 className="text-sm font-semibold text-ec-ink font-sans">Your Interview Stats</h2>
                 </div>
                 <button
                   onClick={() => sounds.playClick()}
@@ -790,41 +792,41 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
               {/* 4 Stat rows */}
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 shrink-0">
-                    <FileText className="w-4 h-4 text-blue-400" />
+                  <div className="w-9 h-9 rounded-lg bg-ec-sunken/50 border border-ec-hairline flex items-center justify-center text-ec-ink-2 shrink-0">
+                    <FileText className="w-4 h-4 text-ec-ink-2" />
                   </div>
                   <div>
-                    <p className="text-xl font-bold text-white font-mono leading-none">{interviewsTaken}</p>
+                    <p className="text-xl font-bold text-ec-ink font-mono leading-none">{interviewsTaken}</p>
                     <p className="text-xs text-textSecondary mt-0.5">Interviews Taken</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 shrink-0">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <div className="w-9 h-9 rounded-lg bg-ec-sunken/50 border border-ec-hairline flex items-center justify-center text-ec-ink-2 shrink-0">
+                    <CheckCircle2 className="w-4 h-4 text-ec-easy" />
                   </div>
                   <div>
-                    <p className="text-xl font-bold text-white font-mono leading-none">{completedCount}</p>
+                    <p className="text-xl font-bold text-ec-ink font-mono leading-none">{completedCount}</p>
                     <p className="text-xs text-textSecondary mt-0.5">Completed</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-ec-sunken/50 border border-ec-hairline flex items-center justify-center text-ec-ink-2 shrink-0">
                     <TrendingUp className="w-4 h-4 text-primary" />
                   </div>
                   <div>
-                    <p className="text-xl font-bold text-white font-mono leading-none">{avgScore !== null ? `${avgScore}%` : '--'}</p>
+                    <p className="text-xl font-bold text-ec-ink font-mono leading-none">{avgScore !== null ? `${avgScore}%` : '--'}</p>
                     <p className="text-xs text-textSecondary mt-0.5">Average Score</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-zinc-400 shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-ec-sunken/50 border border-ec-hairline flex items-center justify-center text-ec-ink-2 shrink-0">
                     <Clock className="w-4 h-4 text-primary" />
                   </div>
                   <div>
-                    <p className="text-xl font-bold text-white font-mono leading-none">{totalMinutes > 0 ? totalPracticeTimeString : '0m'}</p>
+                    <p className="text-xl font-bold text-ec-ink font-mono leading-none">{totalMinutes > 0 ? totalPracticeTimeString : '0m'}</p>
                     <p className="text-xs text-textSecondary mt-0.5">Total Practice Time</p>
                   </div>
                 </div>
@@ -832,11 +834,11 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
             </div>
 
             {/* Card 2: Recent Interviews */}
-            <div className="bg-[#0E1217] border border-white/[0.08] rounded-xl p-5 space-y-3">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <div className="bg-ec-panel border border-ec-hairline rounded-xl p-5 space-y-3">
+              <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-primary" />
-                  <h2 className="text-sm font-semibold text-white font-sans">Recent Interviews</h2>
+                  <h2 className="text-sm font-semibold text-ec-ink font-sans">Recent Interviews</h2>
                 </div>
                 <button
                   onClick={() => {
@@ -860,12 +862,12 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                         sounds.playClick();
                         onOpenMockModal();
                       }}
-                      className="p-3 rounded-lg bg-white/[0.02] border border-white/[0.04] hover:border-white/15 hover:bg-white/[0.05] transition-all flex items-center justify-between cursor-pointer group"
+                      className="p-3 rounded-lg bg-ec-sunken/50 border border-ec-hairline hover:border-ec-hairline hover:bg-ec-sunken/50 transition-all flex items-center justify-between cursor-pointer group"
                     >
                       <div className="flex items-center gap-3">
                         {renderCompanyLogo(item.company)}
                         <div>
-                          <p className="text-xs font-semibold text-zinc-200 group-hover:text-primary transition-colors font-sans">
+                          <p className="text-xs font-semibold text-ec-ink group-hover:text-primary transition-colors font-sans">
                             {item.company}
                           </p>
                           <p className="text-[11px] text-textSecondary mt-0.5">
@@ -877,7 +879,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
                         </div>
                       </div>
 
-                      <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+                      <ArrowRight className="w-3.5 h-3.5 text-ec-ink-3 group-hover:text-ec-ink group-hover:translate-x-0.5 transition-all" />
                     </div>
                   ))}
                 </div>
@@ -898,7 +900,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
             </div>
 
             {/* Card 3: Inspirational Mountain Quote Card */}
-            <div className="rounded-xl overflow-hidden relative border border-white/[0.08] min-h-[170px] flex flex-col justify-between p-5 bg-[#0E1217]">
+            <div className="rounded-xl overflow-hidden relative border border-ec-hairline min-h-[170px] flex flex-col justify-between p-5 bg-ec-panel">
               {/* Background Mountain Image */}
               <img
                 src="/images/dashboard/mountain-quote.jpg"
@@ -912,7 +914,7 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
               {/* Quote Content */}
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
-                  <p className="text-white text-xs sm:text-sm font-medium tracking-wide leading-relaxed font-sans">
+                  <p className="text-ec-ink text-xs sm:text-sm font-medium tracking-wide leading-relaxed font-sans">
                     &ldquo;Most great developers<br />
                     were once bad at interviews.<br />
                     They just didn&apos;t stop.&rdquo;

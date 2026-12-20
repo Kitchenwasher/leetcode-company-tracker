@@ -2,10 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { authApi } from '../api/authApi';
 import {
-  X, Mail, Lock, User as UserIcon, Sparkles, CheckCircle2,
-  ArrowRight, Globe, Code2, LogIn, UserPlus, AlertCircle, Info
+  X, Mail, Lock, User as UserIcon, ArrowRight,
+  Globe, Code2, AlertCircle, Info, Eye, EyeOff
 } from 'lucide-react';
 import { sounds } from '../utils/sound';
+import { BrandMark } from './ui/BrandMark';
+import { SegmentedTabs } from './ui/SegmentedTabs';
+import { Button } from './ui/Button';
 
 interface AuthModalProps {
   onSuccess?: () => void;
@@ -42,45 +45,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
   const [isGithubConfigured, setIsGithubConfigured] = useState(false);
   const googleButtonRef = useRef<HTMLDivElement>(null);
 
-  // Fetch public OAuth configurations on mount
   useEffect(() => {
     if (!showAuthModal) return;
 
-    authApi.getOAuthConfig()
+    authApi
+      .getOAuthConfig()
       .then((cfg) => {
         setGoogleClientId(cfg.googleClientId);
         setIsGithubConfigured(cfg.githubConfigured);
       })
       .catch(() => {
-        // Fallback to vite env if available
         const viteGoogleId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
         if (viteGoogleId) setGoogleClientId(viteGoogleId);
       });
   }, [showAuthModal]);
 
-  // Load Google Identity Services SDK
   useEffect(() => {
     if (!showAuthModal || !googleClientId) return;
-
-    const loadGsi = () => {
-      if (window.google?.accounts?.id) {
-        initializeGoogleSignIn();
-        return;
-      }
-
-      const existingScript = document.getElementById('google-gsi-client');
-      if (!existingScript) {
-        const script = document.createElement('script');
-        script.id = 'google-gsi-client';
-        script.src = 'https://accounts.google.com/gsi/client';
-        script.async = true;
-        script.defer = true;
-        script.onload = () => initializeGoogleSignIn();
-        document.body.appendChild(script);
-      } else {
-        existingScript.onload = () => initializeGoogleSignIn();
-      }
-    };
 
     const initializeGoogleSignIn = () => {
       try {
@@ -108,12 +89,13 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
 
         if (googleButtonRef.current) {
           googleButtonRef.current.innerHTML = '';
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
           window.google.accounts.id.renderButton(googleButtonRef.current, {
-            theme: 'filled_black',
-            size: 'medium',
+            theme: isDark ? 'filled_black' : 'outline',
+            size: 'large',
             text: 'continue_with',
             shape: 'rectangular',
-            width: 180,
+            width: 320,
           });
         }
       } catch (err) {
@@ -121,7 +103,23 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
       }
     };
 
-    loadGsi();
+    if (window.google?.accounts?.id) {
+      initializeGoogleSignIn();
+      return;
+    }
+
+    const existingScript = document.getElementById('google-gsi-client');
+    if (!existingScript) {
+      const script = document.createElement('script');
+      script.id = 'google-gsi-client';
+      script.src = 'https://accounts.google.com/gsi/client';
+      script.async = true;
+      script.defer = true;
+      script.onload = () => initializeGoogleSignIn();
+      document.body.appendChild(script);
+    } else {
+      existingScript.onload = () => initializeGoogleSignIn();
+    }
   }, [showAuthModal, googleClientId]);
 
   const handleClose = () => {
@@ -131,7 +129,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
     setShowAuthModal(false);
   };
 
-  // Close on Escape key press (must be before early return to follow React Hook rules)
   useEffect(() => {
     if (!showAuthModal) return;
 
@@ -146,7 +143,6 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [showAuthModal]);
 
-  // ALL HOOKS ABOVE THIS LINE
   if (!showAuthModal) return null;
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -197,191 +193,143 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
     if (googleClientId && window.google?.accounts?.id) {
       window.google.accounts.id.prompt();
     } else {
-      setInfoMessage(
-        'Google OAuth: Add your GOOGLE_CLIENT_ID to backend/.env to enable 1-click Google Sign-In.'
-      );
+      setInfoMessage('Google OAuth is not configured on this server yet.');
     }
   };
 
   const handleGithubClick = () => {
     if (isGithubConfigured) {
-      // Redirect to GitHub OAuth
       window.location.href = `https://github.com/login/oauth/authorize?client_id=${import.meta.env.VITE_GITHUB_CLIENT_ID || ''}&scope=user:email`;
     } else {
-      setInfoMessage(
-        'GitHub OAuth: Setup ready! Add GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET to backend/.env when ready to enable.'
-      );
+      setInfoMessage('GitHub sign-in is coming soon.');
     }
   };
 
   const displayError = localError || authError;
 
+  const inputClass =
+    'w-full h-10 pl-9 pr-3 bg-ec-sunken border border-ec-hairline rounded-ec text-sm text-ec-ink placeholder:text-ec-ink-3 focus:outline-none focus:border-ec-ink transition-colors font-sans';
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in font-mono"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#0C0B0A]/65 animate-fade-in font-sans"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="relative w-full max-w-md rounded-2xl bg-[#090C12] border border-white/[0.16] shadow-[0_20px_60px_rgba(0,0,0,0.8),0_0_30px_rgba(168,85,247,0.12)] overflow-hidden">
-        {/* MacBook Window Header Bar */}
-        <div className="px-4 py-3 border-b border-white/[0.08] bg-[#0B0E14] flex items-center justify-between select-none">
-          <div className="flex items-center gap-3">
-            {/* macOS Traffic Lights */}
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={handleClose}
-                className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]/70 shadow-[0_0_8px_rgba(255,95,86,0.35)] flex items-center justify-center text-[8px] text-black/70 font-bold transition-transform hover:scale-110 cursor-pointer group"
-                title="Close (Escape)"
-              >
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity leading-none">✕</span>
-              </button>
-              <button
-                type="button"
-                onClick={handleClose}
-                className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]/70 shadow-[0_0_8px_rgba(255,189,46,0.35)] flex items-center justify-center text-[8px] text-black/70 font-bold transition-transform hover:scale-110 cursor-pointer group"
-                title="Minimize (Escape)"
-              >
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity leading-none">−</span>
-              </button>
-              <button
-                type="button"
-                className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]/70 shadow-[0_0_8px_rgba(39,201,63,0.35)] flex items-center justify-center text-[7px] text-black/70 font-bold transition-transform hover:scale-110 cursor-pointer group"
-                title="Active"
-              >
-                <span className="opacity-0 group-hover:opacity-100 transition-opacity leading-none">＋</span>
-              </button>
-            </div>
-
-            <span className="w-px h-3.5 bg-white/15" />
-
-            <h3 className="font-bold text-primary text-xs uppercase tracking-wider font-mono">
-              &gt; AUTH_TERMINAL.sys
-            </h3>
-          </div>
-
+      <div
+        className="relative w-full max-w-[420px] rounded-ec-md bg-ec-panel border border-ec-hairline-strong overflow-hidden"
+        style={{ boxShadow: '6px 6px 0px var(--ec-shadow-ink)' }}
+        role="dialog"
+        aria-modal="true"
+        aria-label={tab === 'signin' ? 'Sign in to EdgeCase' : 'Create EdgeCase account'}
+      >
+        {/* Clean Architectural Header */}
+        <div className="px-6 py-4 border-b border-ec-hairline bg-ec-rail flex items-center justify-between">
+          <BrandMark size="sm" />
           <button
             type="button"
             onClick={handleClose}
-            className="px-2 py-0.5 rounded bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-zinc-400 hover:text-white text-xs font-mono cursor-pointer transition-colors"
-            title="Close (Escape key)"
+            className="w-7 h-7 rounded-ec flex items-center justify-center text-ec-ink-2 hover:text-ec-ink hover:bg-ec-sunken transition-colors cursor-pointer"
+            aria-label="Close sign in dialog"
+            title="Close (Esc)"
           >
-            [ESC]
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="p-5 sm:p-6 bg-[#07090E]">
-          {/* Header */}
-          <div className="text-center mb-4">
-            <h2 className="text-base font-bold text-primary uppercase tracking-wide">
-              &gt; {tab === 'signin' ? 'AUTHENTICATE_SESSION' : 'REGISTER_NEW_OPERATOR'}
+        <div className="p-6 space-y-5">
+          {/* Heading */}
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-ec-ink tracking-[-0.025em]">
+              {tab === 'signin' ? 'Welcome back' : 'Create your account'}
+              <span className="font-serif italic font-normal text-ec-accent"> .</span>
             </h2>
-            <p className="text-[11px] text-zinc-400 mt-1">
-              Secure account persistence &amp; progress synchronization
+            <p className="text-xs text-ec-ink-2">
+              {tab === 'signin'
+                ? 'Sync your progress, notes, and spaced-repetition queue.'
+                : 'Start tracking 659 companies and 3,399 verified questions.'}
             </p>
           </div>
 
-          {/* Tab Switcher */}
-          <div className="flex rounded-lg bg-zinc-950 p-1 border border-white/10 mb-4">
-            <button
-              type="button"
-              onClick={() => {
-                setTab('signin');
-                setLocalError(null);
-                setAuthError(null);
-                setInfoMessage(null);
-              }}
-              className={`flex-1 py-1.5 text-xs font-bold rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                tab === 'signin'
-                  ? 'bg-primary text-black shadow-[0_0_12px_rgba(168,85,247,0.35)]'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              <LogIn className="w-3.5 h-3.5" />
-              [ SIGN_IN ]
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTab('signup');
-                setLocalError(null);
-                setAuthError(null);
-                setInfoMessage(null);
-              }}
-              className={`flex-1 py-1.5 text-xs font-bold rounded-md transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
-                tab === 'signup'
-                  ? 'bg-primary text-black shadow-[0_0_12px_rgba(168,85,247,0.35)]'
-                  : 'text-zinc-400 hover:text-white'
-              }`}
-            >
-              <UserPlus className="w-3.5 h-3.5" />
-              [ REGISTER ]
-            </button>
-          </div>
+          {/* Shared Sliding Tab Switcher */}
+          <SegmentedTabs
+            layoutId="auth-modal-tabs"
+            size="md"
+            className="w-full grid grid-cols-2"
+            value={tab}
+            onChange={(next) => {
+              sounds.playClick();
+              setTab(next);
+              setLocalError(null);
+              setAuthError(null);
+              setInfoMessage(null);
+            }}
+            items={[
+              { value: 'signin', label: 'Sign in' },
+              { value: 'signup', label: 'Create account' },
+            ]}
+          />
 
-          {/* Error Message Display */}
+          {/* Alerts */}
           {displayError && (
-            <div className="mb-3 p-2.5 rounded-lg bg-red-500/15 border border-red-500/40 text-red-400 text-xs font-mono font-bold flex items-start gap-2">
+            <div className="p-3 rounded-ec bg-ec-hard-bg border border-ec-hard/30 text-ec-hard text-xs font-medium flex items-start gap-2">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>&gt; ERROR: {displayError}</span>
+              <span>{displayError}</span>
             </div>
           )}
 
-          {/* Info Message Display */}
           {infoMessage && (
-            <div className="mb-3 p-2.5 rounded-lg bg-primary/10 border border-primary/30 text-primary text-xs font-mono flex items-start gap-2">
-              <Info className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>&gt; {infoMessage}</span>
+            <div className="p-3 rounded-ec bg-ec-accent-soft border border-ec-accent/30 text-ec-ink text-xs flex items-start gap-2">
+              <Info className="w-4 h-4 shrink-0 mt-0.5 text-ec-accent" />
+              <span>{infoMessage}</span>
             </div>
           )}
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="space-y-3">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
             {tab === 'signup' && (
-              <div>
-                <label className="block text-[11px] font-bold text-zinc-400 uppercase mb-1">
-                  &gt; OPERATOR_NAME
+              <div className="space-y-1">
+                <label className="block font-mono text-[11px] uppercase tracking-[0.06em] text-ec-ink-3 font-medium">
+                  Full name
                 </label>
                 <div className="relative">
-                  <UserIcon className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-2.5" />
+                  <UserIcon className="w-4 h-4 text-ec-ink-3 absolute left-3 top-3" />
                   <input
                     type="text"
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. John Doe"
-                    className="w-full pl-8 pr-3 py-1.5 bg-zinc-950 border border-white/10 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40"
+                    placeholder="Alex Rivera"
+                    className={inputClass}
                   />
                 </div>
               </div>
             )}
 
-            <div>
-              <label className="block text-[11px] font-bold text-zinc-400 uppercase mb-1">
-                &gt; EMAIL_ADDRESS
+            <div className="space-y-1">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.06em] text-ec-ink-3 font-medium">
+                Email
               </label>
               <div className="relative">
-                <Mail className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-2.5" />
+                <Mail className="w-4 h-4 text-ec-ink-3 absolute left-3 top-3" />
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="operator@domain.com"
-                  className="w-full pl-8 pr-3 py-1.5 bg-zinc-950 border border-white/10 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40"
+                  placeholder="you@domain.com"
+                  className={inputClass}
                 />
               </div>
             </div>
 
-            <div>
-              <div className="flex items-center justify-between mb-1">
-                <label className="text-[11px] font-bold text-zinc-400 uppercase">
-                  &gt; PASSWORD {tab === 'signup' && '(MIN 8 CHARS)'}
-                </label>
-              </div>
+            <div className="space-y-1">
+              <label className="block font-mono text-[11px] uppercase tracking-[0.06em] text-ec-ink-3 font-medium">
+                Password{tab === 'signup' ? ' · min 8 chars' : ''}
+              </label>
               <div className="relative">
-                <Lock className="w-3.5 h-3.5 text-zinc-400 absolute left-2.5 top-2.5" />
+                <Lock className="w-4 h-4 text-ec-ink-3 absolute left-3 top-3" />
                 <input
                   type={showPassword ? 'text' : 'password'}
                   required
@@ -389,109 +337,114 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onSuccess }) => {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-8 pr-12 py-1.5 bg-zinc-950 border border-white/10 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/40 font-mono"
+                  className={`${inputClass} pr-10 font-mono`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-2.5 top-2 text-[10px] font-mono text-zinc-400 hover:text-primary cursor-pointer"
+                  className="absolute right-2.5 top-2.5 p-0.5 text-ec-ink-3 hover:text-ec-ink cursor-pointer"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  {showPassword ? '[HIDE]' : '[SHOW]'}
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
             </div>
 
             {tab === 'signup' && (
-              <>
-                <div className="grid grid-cols-2 gap-2">
-                  <div>
-                    <label className="block text-[11px] font-bold text-zinc-400 uppercase mb-1">
-                      &gt; TARGET_COMPANY
-                    </label>
-                    <select
-                      value={targetCompany}
-                      onChange={(e) => setTargetCompany(e.target.value)}
-                      className="w-full px-2 py-1.5 bg-zinc-950 border border-white/10 rounded-lg text-xs text-white focus:outline-none focus:border-primary cursor-pointer"
-                    >
-                      <option value="google">GOOGLE</option>
-                      <option value="meta">META</option>
-                      <option value="amazon">AMAZON</option>
-                      <option value="microsoft">MICROSOFT</option>
-                      <option value="apple">APPLE</option>
-                      <option value="uber">UBER</option>
-                      <option value="bloomberg">BLOOMBERG</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-[11px] font-bold text-zinc-400 uppercase mb-1">
-                      &gt; LEETCODE_ID (OPTIONAL)
-                    </label>
-                    <input
-                      type="text"
-                      value={leetcodeUsername}
-                      onChange={(e) => setLeetcodeUsername(e.target.value)}
-                      placeholder="username"
-                      className="w-full px-2.5 py-1.5 bg-zinc-950 border border-white/10 rounded-lg text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-primary"
-                    />
-                  </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="block font-mono text-[11px] uppercase tracking-[0.06em] text-ec-ink-3 font-medium">
+                    Target
+                  </label>
+                  <select
+                    value={targetCompany}
+                    onChange={(e) => setTargetCompany(e.target.value)}
+                    className="w-full h-10 px-3 bg-ec-sunken border border-ec-hairline rounded-ec text-xs font-medium text-ec-ink focus:outline-none focus:border-ec-ink cursor-pointer"
+                  >
+                    <option value="google">Google</option>
+                    <option value="meta">Meta</option>
+                    <option value="amazon">Amazon</option>
+                    <option value="microsoft">Microsoft</option>
+                    <option value="apple">Apple</option>
+                    <option value="uber">Uber</option>
+                    <option value="bloomberg">Bloomberg</option>
+                  </select>
                 </div>
-              </>
+
+                <div className="space-y-1">
+                  <label className="block font-mono text-[11px] uppercase tracking-[0.06em] text-ec-ink-3 font-medium">
+                    LeetCode ID
+                  </label>
+                  <input
+                    type="text"
+                    value={leetcodeUsername}
+                    onChange={(e) => setLeetcodeUsername(e.target.value)}
+                    placeholder="Optional"
+                    className="w-full h-10 px-3 bg-ec-sunken border border-ec-hairline rounded-ec text-xs text-ec-ink placeholder:text-ec-ink-3 focus:outline-none focus:border-ec-ink"
+                  />
+                </div>
+              </div>
             )}
 
-            <button
+            <Button
               type="submit"
+              variant="tactile"
+              size="lg"
               disabled={isSubmitting}
-              className="w-full mt-2 py-2.5 px-4 rounded-lg bg-primary hover:bg-primaryHover text-black text-xs font-bold font-mono shadow-[0_0_16px_rgba(168,85,247,0.35)] flex items-center justify-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+              className="w-full mt-1"
             >
-              <span>{isSubmitting ? '[ PROCESSING... ]' : tab === 'signin' ? '[ EXECUTE_LOGIN ]' : '[ EXECUTE_REGISTRATION ]'}</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+              <span>
+                {isSubmitting
+                  ? 'Please wait...'
+                  : tab === 'signin'
+                  ? 'Sign in'
+                  : 'Create account'}
+              </span>
+              <ArrowRight className="w-4 h-4" />
+            </Button>
           </form>
 
-          {/* Social Authentication Bridges */}
-          <div className="relative my-4">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-white/10" />
-            </div>
-            <div className="relative flex justify-center text-[10px] uppercase">
-              <span className="bg-black px-2 text-zinc-500 font-mono">
-                // OAUTH_BRIDGES
-              </span>
-            </div>
+          {/* Divider */}
+          <div className="relative flex items-center py-0.5">
+            <div className="flex-1 border-t border-ec-hairline" />
+            <span className="px-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ec-ink-3">
+              or continue with
+            </span>
+            <div className="flex-1 border-t border-ec-hairline" />
           </div>
 
+          {/* OAuth */}
           <div className="space-y-2">
-            {/* Google Sign-In Button */}
-            <div className="flex flex-col items-center justify-center">
-              {googleClientId ? (
-                <div ref={googleButtonRef} className="w-full flex justify-center min-h-[38px]" />
-              ) : (
-                <button
-                  type="button"
-                  onClick={handleGoogleManualClick}
-                  className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-zinc-950 hover:bg-zinc-900 border border-white/10 hover:border-primary/50 text-xs font-bold font-mono text-white hover:text-primary transition-colors cursor-pointer"
-                >
-                  <Globe className="w-4 h-4 text-primary" />
-                  <span>[ SIGN_IN_WITH_GOOGLE ]</span>
-                </button>
-              )}
-            </div>
+            {googleClientId ? (
+              <div ref={googleButtonRef} className="w-full flex justify-center min-h-[40px]" />
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                size="md"
+                onClick={handleGoogleManualClick}
+                className="w-full"
+                icon={<Globe className="w-4 h-4 text-ec-accent" />}
+              >
+                Continue with Google
+              </Button>
+            )}
 
-            {/* GitHub Button (Architecture Ready) */}
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="md"
               onClick={handleGithubClick}
-              className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg bg-zinc-950 hover:bg-zinc-900 border border-white/10 hover:border-primary/50 text-xs font-bold font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer"
+              className="w-full border border-ec-hairline text-ec-ink-2 hover:text-ec-ink"
+              icon={<Code2 className="w-4 h-4" />}
             >
-              <Code2 className="w-4 h-4 text-zinc-400" />
-              <span>[ GITHUB_OAUTH ]</span>
+              <span>Continue with GitHub</span>
               {!isGithubConfigured && (
-                <span className="text-[9px] px-1 py-0.2 rounded bg-black border border-white/10 text-zinc-500">
-                  SOON
+                <span className="font-mono text-[9px] uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[3px] bg-ec-panel text-ec-ink-3">
+                  Soon
                 </span>
               )}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

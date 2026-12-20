@@ -39,7 +39,7 @@ export interface MockSessionResponse {
 export const mockApi = {
   getSessions: async (): Promise<MockSessionResponse[]> => {
     const res = await api.get<MockSessionResponse[]>('/mock/sessions');
-    return res.data;
+    return Array.isArray(res.data) ? res.data : (res.data as unknown as { sessions: MockSessionResponse[] }).sessions;
   },
 
   recordSession: async (data: CreateMockSessionInput): Promise<MockSessionResponse> => {

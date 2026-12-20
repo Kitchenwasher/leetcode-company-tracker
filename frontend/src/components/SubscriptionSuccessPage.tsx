@@ -54,7 +54,7 @@ export const SubscriptionSuccessPage: React.FC = () => {
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center p-4 sm:p-6 font-sans">
-      <div className="max-w-xl w-full bg-[#0E1217] border border-white/[0.12] rounded-3xl p-6 sm:p-10 shadow-2xl space-y-7 text-center relative overflow-hidden">
+      <div className="max-w-xl w-full bg-ec-panel border border-ec-hairline rounded-3xl p-6 sm:p-10 shadow-2xl space-y-7 text-center relative overflow-hidden">
         {/* Glow ambient background */}
         <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
@@ -69,8 +69,8 @@ export const SubscriptionSuccessPage: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5" />
             <span>Payment Succeeded • Pro Activated</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            Welcome to Cheat Code Pro!
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-ec-ink tracking-tight">
+            Welcome to EdgeCase Pro!
           </h1>
           <p className="text-xs sm:text-sm text-textSecondary max-w-md mx-auto">
             Your payment was securely confirmed by Stripe. All premium algorithmic tracks, company recency trends, and unlimited mock interviews are unlocked.
@@ -78,26 +78,26 @@ export const SubscriptionSuccessPage: React.FC = () => {
         </div>
 
         {/* Plan Breakdown Card */}
-        <div className="p-5 rounded-2xl bg-[#12161E] border border-white/[0.08] text-left space-y-3">
-          <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+        <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline text-left space-y-3">
+          <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
             <div className="flex items-center gap-2.5">
               <Crown className="w-4 h-4 text-primary" />
-              <span className="font-bold text-white text-sm">{planDetails.name}</span>
+              <span className="font-bold text-ec-ink text-sm">{planDetails.name}</span>
             </div>
             <span className="text-xs font-bold text-primary font-mono">{planDetails.price}</span>
           </div>
 
-          <p className="text-xs text-zinc-300 leading-relaxed font-sans">
+          <p className="text-xs text-ec-ink-2 leading-relaxed font-sans">
             {planDetails.note}
           </p>
 
           <div className="grid grid-cols-2 gap-2 pt-2 text-[11px] text-textSecondary">
             <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <ShieldCheck className="w-3.5 h-3.5 text-ec-easy" />
               <span>Full 659 Companies Unlocked</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Zap className="w-3.5 h-3.5 text-amber-400" />
+              <Zap className="w-3.5 h-3.5 text-ec-medium" />
               <span>Unlimited Mock Simulations</span>
             </div>
           </div>
@@ -110,7 +110,7 @@ export const SubscriptionSuccessPage: React.FC = () => {
               sounds.playClick();
               navigate('/dashboard');
             }}
-            className="w-full sm:flex-1 py-3 px-5 rounded-xl bg-primary hover:bg-purple-600 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-primary/20"
+            className="w-full sm:flex-1 py-3 px-5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-primary/20"
           >
             <span>Launch Dashboard</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -121,7 +121,7 @@ export const SubscriptionSuccessPage: React.FC = () => {
               sounds.playClick();
               navigate('/mock-interview');
             }}
-            className="w-full sm:flex-1 py-3 px-5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white font-medium text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-white/[0.08]"
+            className="w-full sm:flex-1 py-3 px-5 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken text-ec-ink font-medium text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer border border-ec-hairline"
           >
             <span>Start Mock Simulation</span>
           </button>

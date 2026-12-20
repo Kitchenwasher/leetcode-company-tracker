@@ -277,15 +277,15 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-white font-sans">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-ec-ink font-sans">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ec-hairline pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-textSecondary tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-ec-sunken/50 border border-ec-hairline text-[11px] font-medium text-textSecondary tracking-wider uppercase">
             <Sparkles className="w-3 h-3 text-primary" />
             <span>Saved & Revision</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 font-sans">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ec-ink tracking-tight mt-1 font-sans">
             Bookmarks & Review Queue
           </h1>
           <p className="text-xs sm:text-sm text-textSecondary mt-1 max-w-2xl">
@@ -300,9 +300,9 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                 sounds.playClick();
                 onOpenReviewDrill();
               }}
-              className="px-4 py-2.5 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer font-sans"
+              className="px-4 py-2.5 rounded-xl bg-ec-accent-soft hover:bg-ec-accent-soft text-ec-accent border border-ec-accent/40 font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer font-sans"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-purple-400" />
+              <RotateCcw className="w-3.5 h-3.5 text-ec-accent" />
               <span>Review Drill ({reviewQuestions.length} Due)</span>
             </button>
           )}
@@ -311,7 +311,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => handleExport('markdown')}
-                className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs text-zinc-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-3 py-2 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken border border-ec-hairline text-xs text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer flex items-center gap-1.5"
                 title="Export as Markdown"
               >
                 <Download className="w-3.5 h-3.5 text-textMuted" />
@@ -319,7 +319,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
               </button>
               <button
                 onClick={() => handleExport('csv')}
-                className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs text-zinc-300 hover:text-white transition-colors cursor-pointer flex items-center gap-1.5"
+                className="px-3 py-2 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken border border-ec-hairline text-xs text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer flex items-center gap-1.5"
                 title="Export as CSV"
               >
                 <Download className="w-3.5 h-3.5 text-textMuted" />
@@ -330,7 +330,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
 
           <button
             onClick={() => navigate('/questions')}
-            className="px-4 py-2.5 rounded-xl bg-primary hover:bg-purple-600 text-white font-semibold text-xs flex items-center gap-2 transition-all shadow-md shadow-primary/20 cursor-pointer font-sans shrink-0"
+            className="px-4 py-2.5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent font-semibold text-xs flex items-center gap-2 transition-all shadow-md shadow-primary/20 cursor-pointer font-sans shrink-0"
           >
             <span>Find More Problems</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -340,36 +340,36 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
 
       {/* Row 1: KPI Stats Strip */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08]">
+        <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline">
           <p className="text-xs text-textMuted uppercase font-medium">Starred Questions</p>
           <p className="text-2xl font-bold text-primary font-mono mt-1">
             {bookmarkedQuestions.length}
           </p>
           <p className="text-xs text-textSecondary mt-0.5">Saved for deep practice</p>
         </div>
-        <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08]">
+        <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline">
           <p className="text-xs text-textMuted uppercase font-medium">Due for Review</p>
-          <p className="text-2xl font-bold text-purple-400 font-mono mt-1">
+          <p className="text-2xl font-bold text-ec-accent font-mono mt-1">
             {reviewQuestions.length}
           </p>
           <p className="text-xs text-textSecondary mt-0.5">Spaced repetition queue</p>
         </div>
-        <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08]">
+        <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline">
           <p className="text-xs text-textMuted uppercase font-medium">Solved from Saved</p>
-          <p className="text-2xl font-bold text-emerald-400 font-mono mt-1">
+          <p className="text-2xl font-bold text-ec-easy font-mono mt-1">
             {solvedFromSavedCount}
           </p>
           <p className="text-xs text-textSecondary mt-0.5">Successfully closed</p>
         </div>
-        <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08]">
+        <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline">
           <p className="text-xs text-textMuted uppercase font-medium">Retention Index</p>
-          <p className="text-2xl font-bold text-white font-mono mt-1">{retentionIndex.pct}</p>
+          <p className="text-2xl font-bold text-ec-ink font-mono mt-1">{retentionIndex.pct}</p>
           <p className="text-xs text-textSecondary mt-0.5">{retentionIndex.label}</p>
         </div>
       </div>
 
       {/* Row 2: Filter & Search Bar */}
-      <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
           <Search className="w-4 h-4 text-textMuted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -378,12 +378,12 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search saved problems, topics, notes..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl bg-[#12161E] border border-white/[0.08] text-xs text-white placeholder-textMuted focus:outline-none focus:border-primary/50 transition-colors"
+            className="w-full pl-9 pr-4 py-2 rounded-xl bg-ec-panel border border-ec-hairline text-xs text-ec-ink placeholder-textMuted focus:outline-none focus:border-primary/50 transition-colors"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-textMuted hover:text-white"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-textMuted hover:text-ec-ink"
             >
               Clear
             </button>
@@ -393,7 +393,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
         {/* Filter Controls */}
         <div className="flex items-center gap-3 flex-wrap">
           {/* Status Tabs */}
-          <div className="flex items-center bg-[#12161E] p-1 rounded-xl border border-white/[0.08] text-xs">
+          <div className="flex items-center bg-ec-panel p-1 rounded-xl border border-ec-hairline text-xs">
             {[
               { id: 'all', label: 'All' },
               { id: 'due', label: 'Due for Review' },
@@ -408,8 +408,8 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                 }}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                   activeFilter === tab.id
-                    ? 'bg-primary text-white shadow-sm'
-                    : 'text-textSecondary hover:text-white'
+                    ? 'bg-primary text-ec-on-accent shadow-sm'
+                    : 'text-textSecondary hover:text-ec-ink'
                 }`}
               >
                 {tab.label}
@@ -428,8 +428,8 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                 }}
                 className={`px-2.5 py-1 rounded-lg border transition-all cursor-pointer font-medium ${
                   selectedDifficulty === diff
-                    ? 'bg-white/[0.1] border-white/30 text-white'
-                    : 'bg-white/[0.02] border-white/[0.06] text-textMuted hover:text-white'
+                    ? 'bg-white/[0.1] border-ec-hairline text-ec-ink'
+                    : 'bg-ec-sunken/50 border-ec-hairline text-textMuted hover:text-ec-ink'
                 }`}
               >
                 {diff === 'all' ? 'All Diff' : diff}
@@ -440,11 +440,11 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
       </div>
 
       {/* Row 3: Bookmarked Questions Table */}
-      <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+      <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
           <div className="flex items-center gap-2">
             <Bookmark className="w-4 h-4 text-primary fill-primary" />
-            <h2 className="text-base font-semibold text-white">Saved Problems</h2>
+            <h2 className="text-base font-semibold text-ec-ink">Saved Problems</h2>
           </div>
           <span className="text-xs text-textMuted font-mono">
             {filteredQuestions.length} of {bookmarkedQuestions.length} Problems
@@ -453,17 +453,17 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
 
         {bookmarkedQuestions.length === 0 ? (
           <div className="text-center py-16 space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-white/[0.03] border border-white/[0.08] flex items-center justify-center mx-auto text-textMuted">
+            <div className="w-12 h-12 rounded-2xl bg-ec-sunken/50 border border-ec-hairline flex items-center justify-center mx-auto text-textMuted">
               <Star className="w-6 h-6" />
             </div>
-            <h3 className="text-base font-semibold text-white">No Starred Questions Yet</h3>
+            <h3 className="text-base font-semibold text-ec-ink">No Starred Questions Yet</h3>
             <p className="text-xs text-textSecondary max-w-sm mx-auto leading-relaxed">
               Click the bookmark star on any problem in the Questions Explorer or Problem Workspace to organize it here.
             </p>
             <div className="pt-2">
               <button
                 onClick={() => navigate('/questions')}
-                className="px-4 py-2 rounded-xl bg-primary text-white font-semibold text-xs hover:bg-purple-600 transition-colors cursor-pointer font-sans"
+                className="px-4 py-2 rounded-xl bg-primary text-ec-on-accent font-semibold text-xs hover:bg-ec-accent transition-colors cursor-pointer font-sans"
               >
                 Browse All Questions
               </button>
@@ -471,7 +471,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
           </div>
         ) : filteredQuestions.length === 0 ? (
           <div className="text-center py-12 space-y-2">
-            <p className="text-sm font-semibold text-white">No questions match your current filters</p>
+            <p className="text-sm font-semibold text-ec-ink">No questions match your current filters</p>
             <p className="text-xs text-textSecondary">Try clearing your search query or reset status/difficulty filters.</p>
             <button
               onClick={() => {
@@ -479,7 +479,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                 setActiveFilter('all');
                 setSelectedDifficulty('all');
               }}
-              className="mt-2 px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-xs text-zinc-300 cursor-pointer"
+              className="mt-2 px-3 py-1.5 rounded-lg bg-ec-sunken/50 hover:bg-ec-sunken text-xs text-ec-ink-2 cursor-pointer"
             >
               Reset Filters
             </button>
@@ -488,7 +488,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
           <div className="overflow-x-auto min-h-[360px]">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="text-[11px] text-textMuted uppercase tracking-wider border-b border-white/[0.06]">
+                <tr className="text-[11px] text-textMuted uppercase tracking-wider border-b border-ec-hairline">
                   <th className="py-3 px-3 w-12 font-mono">#</th>
                   <th className="py-3 px-3 font-medium">Question Title</th>
                   <th className="py-3 px-3 font-medium">Difficulty</th>
@@ -497,7 +497,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                   <th className="py-3 px-3 font-medium text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/[0.04]">
+              <tbody className="divide-y divide-ec-hairline">
                 {filteredQuestions.map((q) => {
                   const p = store.progress[String(q.id)];
                   const status = (p?.status || 'todo') as ProblemStatus;
@@ -507,7 +507,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
 
                   return (
                     <React.Fragment key={q.id}>
-                      <tr className="hover:bg-white/[0.02] transition-colors group">
+                      <tr className="hover:bg-ec-sunken/50 transition-colors group">
                         <td className="py-3.5 px-3 font-mono text-textMuted text-xs">#{q.id}</td>
                         <td className="py-3.5 px-3">
                           <button
@@ -515,7 +515,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                               sounds.playClick();
                               onNavigateToProblem(q.id);
                             }}
-                            className="font-medium text-white hover:text-primary transition-colors text-left flex items-center gap-1.5"
+                            className="font-medium text-ec-ink hover:text-primary transition-colors text-left flex items-center gap-1.5"
                           >
                             <span>{q.title}</span>
                             <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-textMuted" />
@@ -529,7 +529,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                             {q.topics.slice(0, 2).map((t) => (
                               <span
                                 key={t}
-                                className="px-2 py-0.5 rounded text-[11px] bg-white/[0.03] text-textSecondary border border-white/[0.05]"
+                                className="px-2 py-0.5 rounded text-[11px] bg-ec-sunken/50 text-textSecondary border border-ec-hairline"
                               >
                                 {t}
                               </span>
@@ -574,8 +574,8 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                                 isNotesOpen
                                   ? 'bg-primary/20 border-primary/40 text-primary'
                                   : hasNotes
-                                  ? 'bg-white/[0.05] border-white/[0.1] text-amber-300 hover:text-white'
-                                  : 'border-transparent text-textMuted hover:text-white hover:bg-white/[0.04]'
+                                  ? 'bg-ec-sunken/50 border-ec-hairline text-ec-medium hover:text-ec-ink'
+                                  : 'border-transparent text-textMuted hover:text-ec-ink hover:bg-ec-sunken/50'
                               }`}
                               title={hasNotes ? 'View/Edit Notes' : 'Add Notes'}
                             >
@@ -588,7 +588,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                                 sounds.playClick();
                                 onToggleFavorite(q.id);
                               }}
-                              className="p-1.5 rounded-lg hover:bg-white/[0.06] text-primary transition-colors cursor-pointer"
+                              className="p-1.5 rounded-lg hover:bg-ec-sunken/50 text-primary transition-colors cursor-pointer"
                               title="Remove bookmark"
                             >
                               <Bookmark className="w-4 h-4 fill-primary" />
@@ -599,13 +599,13 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
 
                       {/* Expandable In-Place Notes Drawer */}
                       {isNotesOpen && (
-                        <tr className="bg-[#12161E]/80 border-b border-white/[0.06]">
+                        <tr className="bg-ec-panel border-b border-ec-hairline">
                           <td colSpan={6} className="p-4 sm:p-5">
                             <div className="space-y-3 max-w-3xl">
                               <div className="flex items-center justify-between">
                                 <div className="flex items-center gap-2">
                                   <Edit3 className="w-4 h-4 text-primary" />
-                                  <span className="text-xs font-semibold text-white">
+                                  <span className="text-xs font-semibold text-ec-ink">
                                     Study Notes • {q.title}
                                   </span>
                                 </div>
@@ -621,7 +621,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                                 value={noteDraft}
                                 onChange={(e) => setNoteDraft(e.target.value)}
                                 placeholder="Jot down time/space complexity notes, tricky edge cases, or optimal intuition..."
-                                className="w-full p-3 rounded-xl bg-[#0E1217] border border-white/[0.08] text-xs text-white placeholder-textMuted focus:outline-none focus:border-primary/50 resize-y"
+                                className="w-full p-3 rounded-xl bg-ec-panel border border-ec-hairline text-xs text-ec-ink placeholder-textMuted focus:outline-none focus:border-primary/50 resize-y"
                               />
 
                               <div className="flex items-center justify-between">
@@ -631,13 +631,13 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                                 <div className="flex items-center gap-2">
                                   <button
                                     onClick={() => setExpandedNotesId(null)}
-                                    className="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] text-xs text-zinc-400 hover:text-white transition-colors cursor-pointer"
+                                    className="px-3 py-1.5 rounded-lg bg-ec-sunken/50 hover:bg-ec-sunken text-xs text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer"
                                   >
                                     Close
                                   </button>
                                   <button
                                     onClick={() => handleSaveNotes(q.id)}
-                                    className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-purple-600 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+                                    className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-ec-accent text-ec-on-accent text-xs font-semibold shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
                                   >
                                     {justSavedNoteId === q.id ? (
                                       <>

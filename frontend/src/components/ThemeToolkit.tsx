@@ -54,21 +54,21 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
   };
 
   return (
-    <div className={`rounded-2xl border border-white/[0.08] bg-[#0E1217] p-6 shadow-xl space-y-6 ${className}`}>
+    <div className={`rounded-2xl border border-ec-hairline bg-ec-panel p-6 shadow-xl space-y-6 ${className}`}>
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-ec-hairline pb-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-accent">
+          <div className="w-8 h-8 rounded-lg bg-ec-sunken/50 border border-ec-hairline flex items-center justify-center text-accent">
             <Palette className="w-4 h-4" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-white tracking-tight font-sans flex items-center gap-2">
+            <h3 className="text-base font-bold text-ec-ink tracking-tight font-sans flex items-center gap-2">
               <span>Theme Accent Toolkit</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/[0.06] text-accent border border-accent/20">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-ec-sunken/50 text-accent border border-accent/20">
                 LIVE DYNAMIC
               </span>
             </h3>
-            <p className="text-xs text-zinc-400 font-sans mt-0.5">
+            <p className="text-xs text-ec-ink-2 font-sans mt-0.5">
               Switch themes between Stellar White, Cyber Yellow, Cosmic Purple, Electric Blue, or your own custom Hex code.
             </p>
           </div>
@@ -83,7 +83,7 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
             setSuccessMsg('Reset to default Stellar White');
             setTimeout(() => setSuccessMsg(null), 3000);
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-medium text-zinc-300 hover:text-white transition-all cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-ec-sunken/50 hover:bg-ec-sunken border border-ec-hairline text-xs font-medium text-ec-ink-2 hover:text-ec-ink transition-all cursor-pointer self-start sm:self-auto"
           title="Reset to default Stellar White"
         >
           <RotateCcw className="w-3.5 h-3.5" />
@@ -101,7 +101,7 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
 
       {/* Preset Theme Selection Grid */}
       <div className="space-y-3">
-        <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 font-mono">
+        <p className="text-xs font-semibold uppercase tracking-wider text-ec-ink-2 font-mono">
           Curated Space Presets
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -119,16 +119,16 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
                 className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer relative group flex flex-col justify-between ${
                   isSelected
                     ? 'border-accent bg-accent/10 shadow-md shadow-accent/10'
-                    : 'border-white/[0.08] bg-[#12161E] hover:border-white/[0.18] hover:bg-[#161C26]'
+                    : 'border-ec-hairline bg-ec-panel hover:border-ec-hairline hover:bg-ec-panel'
                 }`}
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className="w-4 h-4 rounded-full shrink-0 shadow-xs border border-white/20"
+                      className="w-4 h-4 rounded-full shrink-0 shadow-xs border border-ec-hairline"
                       style={{ backgroundColor: preset.color }}
                     />
-                    <span className="text-xs font-bold text-white font-sans">
+                    <span className="text-xs font-bold text-ec-ink font-sans">
                       {preset.name}
                     </span>
                   </div>
@@ -139,13 +139,13 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
                   )}
                 </div>
 
-                <p className="text-[11px] text-zinc-400 font-sans mt-2 line-clamp-2 leading-relaxed">
+                <p className="text-[11px] text-ec-ink-2 font-sans mt-2 line-clamp-2 leading-relaxed">
                   {preset.description}
                 </p>
 
-                <div className="mt-2.5 pt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                <div className="mt-2.5 pt-2 border-t border-ec-hairline flex items-center justify-between text-[10px] font-mono text-ec-ink-3">
                   <span>{preset.color}</span>
-                  <span className="group-hover:text-white transition-colors">&rarr;</span>
+                  <span className="group-hover:text-ec-ink transition-colors">&rarr;</span>
                 </div>
               </button>
             );
@@ -154,11 +154,11 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
       </div>
 
       {/* Custom Hex Code Studio */}
-      <div className="p-4 rounded-xl bg-[#12161E] border border-white/[0.08] space-y-3.5">
+      <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-3.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Sliders className="w-4 h-4 text-accent" />
-            <span className="text-xs font-bold text-white uppercase tracking-wider font-mono">
+            <span className="text-xs font-bold text-ec-ink uppercase tracking-wider font-mono">
               Custom Hex Code Input
             </span>
           </div>
@@ -169,13 +169,13 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
           )}
         </div>
 
-        <p className="text-xs text-zinc-400 leading-relaxed font-sans">
-          Type any 6-digit hex color code (e.g. <span className="font-mono text-zinc-300">#00E5FF</span>, <span className="font-mono text-zinc-300">#FF3366</span>) or choose directly with the native color picker. The entire interface updates immediately.
+        <p className="text-xs text-ec-ink-2 leading-relaxed font-sans">
+          Type any 6-digit hex color code (e.g. <span className="font-mono text-ec-ink-2">#00E5FF</span>, <span className="font-mono text-ec-ink-2">#FF3366</span>) or choose directly with the native color picker. The entire interface updates immediately.
         </p>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           {/* Native Color Picker Swatch */}
-          <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-white/20 shrink-0 cursor-pointer group shadow-sm">
+          <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-ec-hairline shrink-0 cursor-pointer group shadow-sm">
             <input
               type="color"
               value={accentColor.startsWith('#') && accentColor.length === 7 ? accentColor : '#FFFFFF'}
@@ -206,7 +206,7 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
               }}
               placeholder="#FFFFFF"
               maxLength={7}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0E14] border border-white/[0.12] focus:border-accent text-xs font-mono text-white outline-none transition-colors uppercase tracking-wider"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-ec-canvas border border-ec-hairline focus:border-accent text-xs font-mono text-ec-ink outline-none transition-colors uppercase tracking-wider"
             />
           </div>
 
@@ -222,21 +222,21 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
         </div>
 
         {inputError && (
-          <p className="text-xs text-rose-400 font-sans mt-1">{inputError}</p>
+          <p className="text-xs text-ec-hard font-sans mt-1">{inputError}</p>
         )}
       </div>
 
       {/* Live Interactive Component Preview */}
-      <div className="p-4 rounded-xl bg-[#090C10] border border-white/[0.06] space-y-3">
-        <div className="flex items-center gap-2 text-xs font-semibold text-zinc-400 uppercase tracking-wider font-mono">
+      <div className="p-4 rounded-xl bg-ec-canvas border border-ec-hairline space-y-3">
+        <div className="flex items-center gap-2 text-xs font-semibold text-ec-ink-2 uppercase tracking-wider font-mono">
           <Eye className="w-3.5 h-3.5 text-accent" />
           <span>Real-time Interface Preview</span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
           {/* Preview: Primary Action Button */}
-          <div className="p-3 rounded-lg bg-[#12161E] border border-white/[0.06] space-y-2">
-            <span className="text-[10px] text-zinc-500 font-mono">PRIMARY BUTTON</span>
+          <div className="p-3 rounded-lg bg-ec-panel border border-ec-hairline space-y-2">
+            <span className="text-[10px] text-ec-ink-3 font-mono">PRIMARY BUTTON</span>
             <button
               className="w-full py-2 px-3 rounded-lg font-semibold text-xs transition-all shadow-sm flex items-center justify-center gap-1.5"
               style={{ backgroundColor: accentColor, color: contrastTextColor }}
@@ -247,8 +247,8 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
           </div>
 
           {/* Preview: Active Nav Pill */}
-          <div className="p-3 rounded-lg bg-[#12161E] border border-white/[0.06] space-y-2">
-            <span className="text-[10px] text-zinc-500 font-mono">ACTIVE NAV PILL</span>
+          <div className="p-3 rounded-lg bg-ec-panel border border-ec-hairline space-y-2">
+            <span className="text-[10px] text-ec-ink-3 font-mono">ACTIVE NAV PILL</span>
             <div
               className="py-2 px-3 rounded-lg font-semibold text-xs border-l-2 flex items-center justify-between"
               style={{
@@ -263,8 +263,8 @@ export const ThemeToolkitCard: React.FC<{ className?: string }> = ({ className =
           </div>
 
           {/* Preview: Status Pill & Glow */}
-          <div className="p-3 rounded-lg bg-[#12161E] border border-white/[0.06] space-y-2">
-            <span className="text-[10px] text-zinc-500 font-mono">STATUS BADGE &amp; GLOW</span>
+          <div className="p-3 rounded-lg bg-ec-panel border border-ec-hairline space-y-2">
+            <span className="text-[10px] text-ec-ink-3 font-mono">STATUS BADGE &amp; GLOW</span>
             <div className="flex items-center gap-2">
               <span
                 className="px-2.5 py-1 rounded-full text-[10px] font-mono font-semibold border"
@@ -311,22 +311,22 @@ export const QuickThemePopover: React.FC<{
 
   return (
     <div
-      className="absolute right-0 mt-2 w-72 bg-[#11141A] border border-white/[0.12] rounded-xl shadow-2xl p-3.5 z-50 animate-fadeIn font-sans text-xs space-y-3"
+      className="absolute right-0 mt-2 w-72 bg-ec-panel border border-ec-hairline rounded-xl shadow-2xl p-3.5 z-50 animate-fadeIn font-sans text-xs space-y-3"
       onClick={(e) => e.stopPropagation()}
     >
-      <div className="flex items-center justify-between border-b border-white/[0.08] pb-2">
+      <div className="flex items-center justify-between border-b border-ec-hairline pb-2">
         <div className="flex items-center gap-2">
           <Palette className="w-3.5 h-3.5 text-accent" />
-          <span className="font-bold text-white text-xs">Accent Color Toolkit</span>
+          <span className="font-bold text-ec-ink text-xs">Accent Color Toolkit</span>
         </div>
-        <span className="text-[10px] font-mono text-zinc-400 uppercase">
+        <span className="text-[10px] font-mono text-ec-ink-2 uppercase">
           {isCustom ? 'Custom' : activePresetId}
         </span>
       </div>
 
       {/* Preset Swatches */}
       <div className="space-y-1.5">
-        <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider font-mono">
+        <span className="text-[10px] font-semibold text-ec-ink-3 uppercase tracking-wider font-mono">
           Quick Swatches
         </span>
         <div className="flex items-center justify-between gap-1.5">
@@ -343,7 +343,7 @@ export const QuickThemePopover: React.FC<{
                 className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer relative ${
                   isSelected
                     ? 'border-white scale-110 shadow-md ring-2 ring-white/20'
-                    : 'border-white/10 hover:border-white/40 hover:scale-105'
+                    : 'border-ec-hairline hover:border-ec-hairline-strong hover:scale-105'
                 }`}
                 style={{ backgroundColor: p.color }}
                 title={`${p.name} (${p.color})`}
@@ -357,7 +357,7 @@ export const QuickThemePopover: React.FC<{
 
       {/* Custom Hex Quick Bar */}
       <div className="space-y-1.5 pt-1">
-        <span className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider font-mono">
+        <span className="text-[10px] font-semibold text-ec-ink-3 uppercase tracking-wider font-mono">
           Custom Hex
         </span>
         <div className="flex items-center gap-2">
@@ -369,7 +369,7 @@ export const QuickThemePopover: React.FC<{
               setHexVal(v);
               setCustomHex(v);
             }}
-            className="w-8 h-8 rounded-lg overflow-hidden border border-white/20 cursor-pointer bg-transparent shrink-0"
+            className="w-8 h-8 rounded-lg overflow-hidden border border-ec-hairline cursor-pointer bg-transparent shrink-0"
             title="Choose Color"
           />
           <input
@@ -384,7 +384,7 @@ export const QuickThemePopover: React.FC<{
             }}
             placeholder="#38BDF8"
             maxLength={7}
-            className="flex-1 px-2.5 py-1.5 rounded-lg bg-[#0B0E14] border border-white/[0.1] text-[11px] font-mono text-white outline-none focus:border-accent"
+            className="flex-1 px-2.5 py-1.5 rounded-lg bg-ec-canvas border border-ec-hairline text-[11px] font-mono text-ec-ink outline-none focus:border-accent"
           />
           <button
             onClick={() => {
@@ -400,13 +400,13 @@ export const QuickThemePopover: React.FC<{
       </div>
 
       {/* Link to Full Studio */}
-      <div className="pt-2 border-t border-white/[0.08]">
+      <div className="pt-2 border-t border-ec-hairline">
         <button
           onClick={() => {
             onClose();
             onNavigateToSettings();
           }}
-          className="w-full flex items-center justify-between text-[11px] text-zinc-300 hover:text-white transition-colors cursor-pointer py-1"
+          className="w-full flex items-center justify-between text-[11px] text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer py-1"
         >
           <span>Full Customization Studio</span>
           <ChevronRight className="w-3.5 h-3.5" />

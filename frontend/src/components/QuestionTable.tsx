@@ -47,7 +47,7 @@ export const QuestionTable: React.FC<QuestionTableProps> = ({
         particleCount: 50,
         spread: 60,
         origin: { y: 0.8 },
-        colors: ['#FFFF00', '#FFF94D', '#B8B800'],
+        colors: ['#E84310', '#151310', '#EAE4D8'],
       });
     } else {
       sounds.playClick();

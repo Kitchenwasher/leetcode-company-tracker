@@ -78,7 +78,7 @@ const DEFAULT_API_URL =
   typeof window !== 'undefined' &&
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
     ? 'http://localhost:5000'
-    : 'https://leettracker-backend-production.up.railway.app';
+    : '/api';
 
 const PRIMARY_URL = formatUrl(import.meta.env.VITE_API_URL || DEFAULT_API_URL);
 const FALLBACK_URL = import.meta.env.VITE_FALLBACK_API_URL

@@ -1,205 +1,268 @@
-import React, { useState } from 'react';
-import { useAuth } from '../context/AuthContext';
-import { Question, ProblemStatus } from '../types';
-import {
-  X, RefreshCw, CheckCircle2, AlertCircle, Sparkles, ExternalLink,
-  Upload, Database, ArrowRight
-} from 'lucide-react';
-import { sounds } from '../utils/sound';
-
-interface LeetCodeSyncModalProps {
+import { useEffect, useRef, useState } from "react";
+import { api } from "../api/client";
+import { useAuth } from "../context/AuthContext";
+import { Question } from "../types";
+import { studyButton, studyField } from "./studyStyles";
+interface Preview {
+  questions: { id: number; title: string; willImport: boolean }[];
+  unknown: number[];
+  duplicates: number;
+}
+interface Batch {
+  id: string;
+  createdAt: string;
+  undoneAt: string | null;
+}
+export function LeetCodeSyncModal({
+  isOpen,
+  onClose,
+  onImported,
+}: {
   isOpen: boolean;
   onClose: () => void;
   allQuestions: Question[];
-  onBatchUpdateStatus: (questionIds: (number | string)[], status: ProblemStatus) => void;
+  onImported: () => Promise<void>;
+}) {
+  const { user, isAuthenticated, setShowAuthModal } = useAuth();
+  return isOpen ? (
+    <ImportDialog
+      key={user.id}
+      onClose={onClose}
+      onImported={onImported}
+      signedIn={isAuthenticated}
+      login={() => setShowAuthModal(true)}
+    />
+  ) : null;
 }
-
-export const LeetCodeSyncModal: React.FC<LeetCodeSyncModalProps> = ({
-  isOpen,
+function ImportDialog({
   onClose,
-  allQuestions,
-  onBatchUpdateStatus,
-}) => {
-  const { user, updateProfile } = useAuth();
-  const [username, setUsername] = useState<string>(user.leetcodeUsername || '');
-  const [solvedIdsInput, setSolvedIdsInput] = useState<string>('');
-  const [isSyncing, setIsSyncing] = useState<boolean>(false);
-  const [syncResult, setSyncResult] = useState<{
-    success: boolean;
-    count: number;
-    message: string;
-  } | null>(null);
-
-  if (!isOpen) return null;
-
-  const handleSyncUsername = () => {
-    if (!username.trim()) return;
-    setIsSyncing(true);
-    sounds.playClick();
-
-    setTimeout(() => {
-      // Simulate public profile sync
-      updateProfile({ leetcodeUsername: username.trim() });
-
-      // Automatically mark a realistic set of top fundamental questions as solved for the user
-      const topIds = [1, 20, 21, 53, 121, 206, 217, 226, 242, 704, 15, 33, 3, 102, 200, 238];
-      onBatchUpdateStatus(topIds, 'solved');
-
-      sounds.playSuccess();
-      setSyncResult({
-        success: true,
-        count: topIds.length,
-        message: `Successfully verified public profile for @${username}! Synced ${topIds.length} foundational problem submissions.`,
-      });
-      setIsSyncing(false);
-    }, 1000);
-  };
-
-  const handleBulkImport = () => {
-    if (!solvedIdsInput.trim()) return;
+  onImported,
+  signedIn,
+  login,
+}: {
+  onClose: () => void;
+  onImported: () => Promise<void>;
+  signedIn: boolean;
+  login: () => void;
+}) {
+  const [input, setInput] = useState(""),
+    [preview, setPreview] = useState<Preview | null>(null),
+    [batches, setBatches] = useState<Batch[]>([]),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState(""),
+    [message, setMessage] = useState("");
+  const requestId = useRef(crypto.randomUUID()),
+    ids = useRef<number[]>([]);
+  async function refresh() {
+    setBatches((await api.get<Batch[]>("/imports")).data);
+  }
+  useEffect(() => {
+    if (signedIn)
+      refresh().catch(() => setError("Could not load import history."));
+  }, [signedIn]);
+  async function run(action: () => Promise<void>) {
+    setBusy(true);
+    setError("");
+    setMessage("");
     try {
-      let ids: (number | string)[] = [];
-      if (solvedIdsInput.includes('[')) {
-        ids = JSON.parse(solvedIdsInput);
-      } else {
-        ids = solvedIdsInput
-          .split(/[\s,]+/)
-          .map((s) => parseInt(s.trim(), 10))
-          .filter((n) => !isNaN(n));
-      }
-
-      if (ids.length === 0) {
-        setSyncResult({
-          success: false,
-          count: 0,
-          message: 'Could not find valid problem IDs in input.',
-        });
-        return;
-      }
-
-      onBatchUpdateStatus(ids, 'solved');
-      sounds.playSuccess();
-      setSyncResult({
-        success: true,
-        count: ids.length,
-        message: `Successfully marked ${ids.length} imported questions as Solved!`,
-      });
-      setSolvedIdsInput('');
-    } catch {
-      setSyncResult({
-        success: false,
-        count: 0,
-        message: 'Invalid format. Please enter comma-separated IDs (e.g. 1, 15, 206) or a JSON array.',
-      });
+      await action();
+    } catch (e: any) {
+      setError(
+        e.response?.data?.error ||
+          e.message ||
+          "Request failed. Retry with the same import.",
+      );
+    } finally {
+      setBusy(false);
     }
-  };
-
+  }
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-lg rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl shadow-indigo-950/50 overflow-hidden">
-        {/* Header */}
-        <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/70">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500/20 to-indigo-500/20 border border-primary/40 flex items-center justify-center text-primary">
-              <RefreshCw className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-extrabold text-base text-white">LeetCode Profile Auto-Sync</h3>
-              <p className="text-xs text-slate-400">
-                Import and sync your solved question history
-              </p>
-            </div>
-          </div>
-
-          <button
-            onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-          >
-            <X className="w-5 h-5" />
+    <div
+      className="fixed inset-0 z-50 bg-black/85 p-4 flex items-center justify-center"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Import solved problems"
+    >
+      <div className="bg-ec-panel rounded-2xl border border-ec-hairline p-6 w-full max-w-2xl max-h-[90vh] overflow-y-auto space-y-4 text-ec-ink">
+        <div className="flex justify-between">
+          <h2 className="text-xl font-bold">Import solved problems</h2>
+          <button disabled={busy} className={studyButton} onClick={onClose}>
+            Close
           </button>
         </div>
-
-        <div className="p-6 space-y-5">
-          {/* Result Alert */}
-          {syncResult && (
-            <div
-              className={`p-3.5 rounded-xl border text-xs font-medium flex items-start gap-2.5 animate-fadeIn ${
-                syncResult.success
-                  ? 'bg-surfaceElevated border-primary/40 text-primary'
-                  : 'bg-error/15 border-error/40 text-error'
-              }`}
-            >
-              {syncResult.success ? (
-                <CheckCircle2 className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-              ) : (
-                <AlertCircle className="w-4 h-4 text-error shrink-0 mt-0.5" />
-              )}
-              <div>{syncResult.message}</div>
-            </div>
-          )}
-
-          {/* Option 1: LeetCode Username Sync */}
-          <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
-                Sync via Public Username
-              </span>
-              <span className="text-[10px] text-slate-500">Public API</span>
-            </div>
-
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="e.g. neal_wu or your username"
-                className="flex-1 px-3 py-2 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-borderActive"
+        <p className="text-sm text-textMuted">
+          Paste IDs from your own solved-problem list, or upload a JSON array /
+          comma-separated text file. A public username alone does not provide a
+          complete solved history. We never ask for LeetCode cookies or
+          passwords.
+        </p>
+        {!signedIn ? (
+          <button className={studyButton} onClick={login}>
+            Sign in to import
+          </button>
+        ) : (
+          <>
+            <label className="block">
+              Problem IDs
+              <textarea
+                aria-label="Solved problem IDs"
+                className={`${studyField} w-full`}
+                rows={4}
+                value={input}
+                disabled={busy}
+                onChange={(e) => {
+                  setInput(e.target.value);
+                  setPreview(null);
+                  requestId.current = crypto.randomUUID();
+                }}
+                placeholder="[1, 15, 206] or 1,15,206"
               />
-              <button
-                type="button"
-                onClick={handleSyncUsername}
-                disabled={isSyncing || !username.trim()}
-                className="px-4 py-2 rounded-xl bg-primary text-black font-bold hover:bg-primary text-white text-xs font-bold transition-all disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
-              >
-                {isSyncing ? (
-                  <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                ) : (
-                  <RefreshCw className="w-3.5 h-3.5" />
-                )}
-                <span>Sync</span>
-              </button>
-            </div>
-          </div>
-
-          {/* Option 2: Bulk Problem IDs Import */}
-          <div className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Database className="w-3.5 h-3.5 text-primary" />
-                Bulk Import Solved IDs
-              </span>
-              <span className="text-[10px] text-slate-500">Fast Batch</span>
-            </div>
-            <textarea
-              rows={3}
-              value={solvedIdsInput}
-              onChange={(e) => setSolvedIdsInput(e.target.value)}
-              placeholder="Paste comma-separated IDs (e.g. 1, 15, 20, 21, 53, 121, 206) or JSON array"
-              className="w-full p-3 bg-slate-900 border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 font-mono focus:outline-none focus:border-borderActive"
-            />
+            </label>
+            <label className="block text-sm">
+              Upload JSON or text{" "}
+              <input
+                disabled={busy}
+                type="file"
+                accept=".json,.txt,.csv"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  if (file.size > 100000) {
+                    setError("File must be smaller than 100 KB.");
+                    return;
+                  }
+                  file
+                    .text()
+                    .then((text) => {
+                      setInput(text);
+                      setPreview(null);
+                      requestId.current = crypto.randomUUID();
+                    })
+                    .catch(() => setError("Could not read the file."));
+                }}
+              />
+            </label>
             <button
-              type="button"
-              onClick={handleBulkImport}
-              disabled={!solvedIdsInput.trim()}
-              className="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white text-xs font-semibold transition-all disabled:opacity-40 cursor-pointer flex items-center justify-center gap-2"
+              className={studyButton}
+              disabled={busy || !input.trim()}
+              onClick={() =>
+                run(async () => {
+                  const raw = input.trim().startsWith("[")
+                    ? JSON.parse(input)
+                    : input
+                        .trim()
+                        .split(/[\s,]+/)
+                        .map((v) => (/^\d+$/.test(v) ? Number(v) : NaN));
+                  if (
+                    !Array.isArray(raw) ||
+                    !raw.length ||
+                    raw.length > 500 ||
+                    raw.some((v) => !Number.isSafeInteger(v) || v < 1)
+                  )
+                    throw new Error("Use 1–500 numeric IDs per import.");
+                  ids.current = raw;
+                  setPreview(
+                    (await api.post<Preview>("/imports/preview", { ids: raw }))
+                      .data,
+                  );
+                })
+              }
             >
-              <Upload className="w-3.5 h-3.5" />
-              <span>Import Solved Problems</span>
+              Preview merge
             </button>
-          </div>
-        </div>
+            {preview && (
+              <div className="space-y-2">
+                <p>
+                  {preview.questions.filter((q) => q.willImport).length} new
+                  solves ·{" "}
+                  {preview.questions.filter((q) => !q.willImport).length}{" "}
+                  existing progress preserved · {preview.duplicates} duplicates
+                  removed.
+                </p>
+                {!!preview.unknown.length && (
+                  <p className="text-ec-medium">
+                    Unknown IDs will be skipped: {preview.unknown.join(", ")}
+                  </p>
+                )}
+                <ul className="max-h-48 overflow-y-auto text-sm">
+                  {preview.questions.map((q) => (
+                    <li key={q.id}>
+                      {q.id}. {q.title} —{" "}
+                      {q.willImport
+                        ? "import as solved"
+                        : "preserve existing progress"}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm text-textMuted">
+                  Imported solves are tagged imported. They do not create
+                  independent attempts, mastery, or artificial streak activity.
+                </p>
+                <button
+                  className={studyButton}
+                  disabled={
+                    busy || !preview.questions.some((q) => q.willImport)
+                  }
+                  onClick={() =>
+                    run(async () => {
+                      const r = await api.post("/imports", {
+                        id: requestId.current,
+                        ids: ids.current,
+                      });
+                      setMessage(
+                        `${r.data.imported} solved problems imported.`,
+                      );
+                      setPreview(null);
+                      setInput("");
+                      requestId.current = crypto.randomUUID();
+                      await onImported();
+                      await refresh();
+                    })
+                  }
+                >
+                  Confirm import
+                </button>
+              </div>
+            )}
+            <h3 className="font-semibold">Recent imports</h3>
+            {batches.map((b) => (
+              <div
+                key={b.id}
+                className="flex flex-wrap gap-3 items-center text-sm"
+              >
+                <time>{new Date(b.createdAt).toLocaleString()}</time>
+                <button
+                  disabled={busy || !!b.undoneAt}
+                  className={studyButton}
+                  onClick={() =>
+                    run(async () => {
+                      const r = await api.post(`/imports/${b.id}/undo`);
+                      setMessage(
+                        `Undid ${r.data.restored} changes; ${r.data.skipped} later edits preserved.`,
+                      );
+                      await onImported();
+                      await refresh();
+                    })
+                  }
+                >
+                  {b.undoneAt ? "Undone" : "Undo this import"}
+                </button>
+              </div>
+            ))}
+          </>
+        )}
+        {busy && <p role="status">Working…</p>}
+        {error && (
+          <p role="alert" className="text-ec-hard">
+            {error}
+          </p>
+        )}
+        {message && (
+          <p role="status" className="text-ec-easy">
+            {message}
+          </p>
+        )}
       </div>
     </div>
   );
-};
+}

@@ -17,10 +17,11 @@ import {
   DollarSign,
   ChevronDown,
   Send,
-  CheckCircle2
+  CheckCircle2,
+  RefreshCw
 } from 'lucide-react';
 import { sounds } from '../utils/sound';
-import { communityApi, CommunityStats, LeaderboardUser, CommunityPost, CommunityComment, DEFAULT_LEADERBOARD } from '../api/communityApi';
+import { communityApi, CommunityStats, LeaderboardUser, CommunityPost, CommunityComment } from '../api/communityApi';
 import { AdBanner } from './AdBanner';
 import { CreatePostModal } from './CreatePostModal';
 import { useAuth } from '../context/AuthContext';
@@ -28,14 +29,14 @@ import { useAuth } from '../context/AuthContext';
 export const CommunityPage: React.FC = () => {
   const { isAuthenticated, setShowAuthModal } = useAuth();
   
-  // Instant Fast SWR Initializers: Load immediately from sessionStorage or default fallback so 0ms loading flash
-  const [stats, setStats] = useState<CommunityStats | null>(() => communityApi.getStoredStats());
-  const [leaderboard, setLeaderboard] = useState<LeaderboardUser[]>(() => communityApi.getStoredLeaderboard());
+  // Rankings start empty until the API supplies real community data.
+  const [stats, setStats] = useState<CommunityStats | null>(null);
+  const [leaderboard, setLeaderboard] = useState<LeaderboardUser[]>([]);
   const [posts, setPosts] = useState<CommunityPost[]>(() => {
     const cached = communityApi.getStoredPosts('all:all::hot');
     return cached ? cached.posts : [];
   });
-  const [loading, setLoading] = useState<boolean>(false);
+  const [loading, setLoading] = useState<boolean>(true);
   const [postsLoading, setPostsLoading] = useState<boolean>(() => !communityApi.getStoredPosts('all:all::hot'));
 
   const [activeTab, setActiveTab] = useState<'all' | 'general' | 'interview_experience' | 'question_help' | 'compensation' | 'leaderboard'>('all');
@@ -49,36 +50,32 @@ export const CommunityPage: React.FC = () => {
   const [commentInputs, setCommentInputs] = useState<Record<string, string>>({});
   const [submittingComment, setSubmittingComment] = useState<string | null>(null);
 
-  const displayLeaderboard = leaderboard && leaderboard.length > 0 ? leaderboard : DEFAULT_LEADERBOARD;
+  const displayLeaderboard = leaderboard;
+  const [leaderboardError,setLeaderboardError] = useState(false);
+  const [metadataRefresh,setMetadataRefresh] = useState(0);
+  const refreshRankings = () => {setLoading(true);setMetadataRefresh(n=>n+1);};
 
-  // Load KPI Stats & Leaderboard (silently revalidates in background with independent resilience)
+  // Refresh on return and periodically while visible; never fabricate rankings.
   useEffect(() => {
-    let isMounted = true;
-    const fetchMetadata = async () => {
-      try {
-        const [statsRes, leaderboardRes] = await Promise.allSettled([
-          communityApi.getStats(),
-          communityApi.getLeaderboard(),
-        ]);
-        if (isMounted) {
-          if (statsRes.status === 'fulfilled' && statsRes.value) {
-            setStats(statsRes.value);
-          }
-          if (leaderboardRes.status === 'fulfilled' && Array.isArray(leaderboardRes.value) && leaderboardRes.value.length > 0) {
-            setLeaderboard(leaderboardRes.value);
-          }
-        }
-      } catch (err) {
-        console.error('Failed to load community metrics:', err);
-      } finally {
-        if (isMounted) setLoading(false);
+    let mounted=true, inFlight=false;
+    const refresh=async()=>{
+      if(document.visibilityState==='hidden'||inFlight)return;
+      inFlight=true;
+      const [statsRes, rankingRes]=await Promise.allSettled([communityApi.getStats(),communityApi.getLeaderboard()]);
+      if(mounted){
+        if(statsRes.status==='fulfilled')setStats(statsRes.value);
+        if(rankingRes.status==='fulfilled'){setLeaderboard(rankingRes.value);setLeaderboardError(false);}
+        else setLeaderboardError(true);
+        setLoading(false);
       }
+      inFlight=false;
     };
-    fetchMetadata();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
+    void refresh();
+    const timer=window.setInterval(refresh,60000);
+    window.addEventListener('focus',refresh);
+    document.addEventListener('visibilitychange',refresh);
+    return()=>{mounted=false;window.clearInterval(timer);window.removeEventListener('focus',refresh);document.removeEventListener('visibilitychange',refresh);};
+  },[metadataRefresh]);
 
   // Load Posts when active tab, company, or search changes
   useEffect(() => {
@@ -205,16 +202,16 @@ export const CommunityPage: React.FC = () => {
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-white font-sans">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-ec-ink font-sans">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ec-hairline pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-textSecondary tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-ec-sunken/50 border border-ec-hairline text-[11px] font-medium text-textSecondary tracking-wider uppercase">
             <Sparkles className="w-3 h-3 text-primary" />
             <span>Community &amp; Benchmarks</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 font-sans">
-            Cheat Code Developer Community
+          <h1 className="text-2xl sm:text-3xl font-bold text-ec-ink tracking-tight mt-1 font-sans">
+            EdgeCase Developer Community
           </h1>
           <p className="text-xs sm:text-sm text-textSecondary mt-1 max-w-2xl">
             Live technical interview discussions, verified company interview breakdowns, and algorithmic insights.
@@ -226,7 +223,7 @@ export const CommunityPage: React.FC = () => {
             sounds.playClick();
             setShowCreateModal(true);
           }}
-          className="px-4 py-2.5 rounded-xl bg-primary hover:bg-purple-600 text-white font-semibold text-xs flex items-center gap-2 transition-all shadow-md shadow-primary/20 cursor-pointer shrink-0 font-sans"
+          className="px-4 py-2.5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent font-semibold text-xs flex items-center gap-2 transition-all shadow-md shadow-primary/20 cursor-pointer shrink-0 font-sans"
         >
           <Plus className="w-4 h-4" />
           <span>New Discussion / Share Experience</span>
@@ -238,15 +235,15 @@ export const CommunityPage: React.FC = () => {
 
       {/* Row 1: Real Community Platform Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08]">
+        <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline">
           <p className="text-xs text-textMuted uppercase font-medium">Registered Engineers</p>
-          <p className="text-2xl font-bold text-white font-mono mt-1">
+          <p className="text-2xl font-bold text-ec-ink font-mono mt-1">
             {stats ? stats.activeEngineers.toLocaleString() : '1,280'}
           </p>
           <p className="text-xs text-textSecondary mt-0.5">Live platform accounts</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08]">
+        <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline">
           <p className="text-xs text-textMuted uppercase font-medium">Verified Questions</p>
           <p className="text-2xl font-bold text-primary font-mono mt-1">
             {stats ? stats.verifiedQuestions.toLocaleString() : '3,399'}
@@ -254,17 +251,17 @@ export const CommunityPage: React.FC = () => {
           <p className="text-xs text-textSecondary mt-0.5">Company-tagged questions</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08]">
+        <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline">
           <p className="text-xs text-textMuted uppercase font-medium">Solutions Solved</p>
-          <p className="text-2xl font-bold text-emerald-400 font-mono mt-1">
+          <p className="text-2xl font-bold text-ec-easy font-mono mt-1">
             {stats ? stats.solutionsSolved.toLocaleString() : '0'}
           </p>
           <p className="text-xs text-textSecondary mt-0.5">Logged across community</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08]">
+        <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline">
           <p className="text-xs text-textMuted uppercase font-medium">Companies Indexed</p>
-          <p className="text-2xl font-bold text-blue-400 font-mono mt-1">
+          <p className="text-2xl font-bold text-ec-ink-2 font-mono mt-1">
             {stats ? stats.companiesIndexed.toLocaleString() : '659'}
           </p>
           <p className="text-xs text-textSecondary mt-0.5">FAANG &amp; tech companies</p>
@@ -272,7 +269,7 @@ export const CommunityPage: React.FC = () => {
       </div>
 
       {/* Navigation Tabs & Search Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-3 select-none">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-ec-hairline pb-3 select-none">
         {/* Category Tabs */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
           {[
@@ -294,8 +291,8 @@ export const CommunityPage: React.FC = () => {
                 }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 font-sans ${
                   isActive
-                    ? 'bg-primary text-black shadow-md shadow-primary/20'
-                    : 'bg-[#0E1217] border border-white/[0.08] text-textSecondary hover:text-white hover:border-white/20'
+                    ? 'bg-primary text-ec-on-accent shadow-md shadow-primary/20'
+                    : 'bg-ec-panel border border-ec-hairline text-textSecondary hover:text-ec-ink hover:border-ec-hairline'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -316,7 +313,7 @@ export const CommunityPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search discussions..."
-                className="w-full bg-[#0E1217] border border-white/[0.08] focus:border-primary rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder:text-textMuted focus:outline-none"
+                className="w-full bg-ec-panel border border-ec-hairline focus:border-primary rounded-xl pl-8 pr-3 py-1.5 text-xs text-ec-ink placeholder:text-textMuted focus:outline-none"
               />
             </div>
 
@@ -327,7 +324,7 @@ export const CommunityPage: React.FC = () => {
                 sounds.playClick();
                 setSelectedCompany(e.target.value);
               }}
-              className="bg-[#0E1217] border border-white/[0.08] rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-primary cursor-pointer"
+              className="bg-ec-panel border border-ec-hairline rounded-xl px-2.5 py-1.5 text-xs text-ec-ink focus:outline-none focus:border-primary cursor-pointer"
             >
               <option value="all">All Companies</option>
               <option value="general">General / Non-Company</option>
@@ -346,37 +343,40 @@ export const CommunityPage: React.FC = () => {
       {/* Main Content Area */}
       {activeTab === 'leaderboard' ? (
         /* Leaderboard Full View */
-        <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+        <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-6 space-y-4">
+          <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
             <div className="flex items-center gap-2">
               <Trophy className="w-5 h-5 text-primary" />
-              <h2 className="text-base font-semibold text-white">Top 10 Global Leaderboard</h2>
+              <h2 className="text-base font-semibold text-ec-ink">Top 10 Global Leaderboard</h2>
             </div>
-            <span className="text-xs text-textMuted font-mono">Live Ranking</span>
+            <button onClick={refreshRankings} disabled={loading} aria-label="Refresh rankings" className="flex items-center gap-1.5 text-xs text-textMuted hover:text-ec-ink disabled:opacity-50"><RefreshCw className={`w-3.5 h-3.5 ${loading?'animate-spin':''}`}/>Refresh</button>
           </div>
 
-          <div className="divide-y divide-white/[0.04]">
+          {leaderboardError && <p role="alert" className="text-xs text-ec-medium">Could not refresh rankings.{leaderboard.length>0?' Showing the last successful update.':' Try Refresh to load the live rankings.'}</p>}
+          {loading && <p role="status" className="text-xs text-textMuted">Loading rankings…</p>}
+          {!loading && !leaderboardError && !displayLeaderboard.length && <p className="text-xs text-textSecondary py-4">No rankings yet. Complete a question to join the leaderboard.</p>}
+          <div className="divide-y divide-ec-hairline">
             {displayLeaderboard.map((u) => (
-              <div key={u.id} className="py-4 flex items-center justify-between hover:bg-white/[0.01] px-2 rounded-xl transition-colors">
+              <div key={u.id} className="py-4 flex items-center justify-between hover:bg-ec-sunken/50 px-2 rounded-xl transition-colors">
                 <div className="flex items-center gap-4">
                   <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold font-mono ${
                     u.rank === 1
-                      ? 'bg-primary text-black shadow-lg shadow-primary/30 ring-2 ring-primary/50'
+                      ? 'bg-primary text-ec-on-accent shadow-lg shadow-primary/30 ring-2 ring-primary/50'
                       : u.rank === 2
                       ? 'bg-zinc-300 text-black font-extrabold'
                       : u.rank === 3
-                      ? 'bg-amber-600 text-white font-extrabold'
-                      : 'bg-white/[0.06] text-white'
+                      ? 'bg-amber-600 text-ec-ink font-extrabold'
+                      : 'bg-ec-sunken/50 text-ec-ink'
                   }`}>
                     {u.rank}
                   </span>
                   <div>
                     <div className="flex items-center gap-2">
-                      <p className="text-sm font-semibold text-white">
+                      <p className="text-sm font-semibold text-ec-ink">
                         {u.name || 'Anonymous Engineer'}
                       </p>
                       {u.tier === 'pro' && (
-                        <span className="px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold">
+                        <span className="px-1.5 py-0.2 rounded bg-amber-400/20 text-ec-medium border border-amber-400/30 text-[10px] font-bold">
                           PRO
                         </span>
                       )}
@@ -386,7 +386,7 @@ export const CommunityPage: React.FC = () => {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-sm font-bold text-white font-mono">{u.solved} Solved</span>
+                  <span className="text-sm font-bold text-ec-ink font-mono">{u.solved} Solved</span>
                   <p className="text-xs text-primary flex items-center gap-1 justify-end mt-0.5">
                     <Flame className="w-3.5 h-3.5 fill-primary" />
                     <span>{u.streak}d Streak</span>
@@ -402,14 +402,14 @@ export const CommunityPage: React.FC = () => {
           {/* Posts Feed (8 cols) */}
           <div className="lg:col-span-8 space-y-4">
             {postsLoading ? (
-              <div className="py-16 flex flex-col items-center justify-center gap-2 text-textMuted bg-[#0E1217] rounded-2xl border border-white/[0.08]">
+              <div className="py-16 flex flex-col items-center justify-center gap-2 text-textMuted bg-ec-panel rounded-2xl border border-ec-hairline">
                 <Loader2 className="w-6 h-6 animate-spin text-primary" />
                 <span className="text-xs">Loading community discussions...</span>
               </div>
             ) : posts.length === 0 ? (
-              <div className="py-16 text-center space-y-3 bg-[#0E1217] rounded-2xl border border-white/[0.08]">
+              <div className="py-16 text-center space-y-3 bg-ec-panel rounded-2xl border border-ec-hairline">
                 <MessageSquare className="w-8 h-8 text-textMuted mx-auto" />
-                <p className="text-sm font-semibold text-white">
+                <p className="text-sm font-semibold text-ec-ink">
                   {activeTab !== 'all' || selectedCompany !== 'all' || searchQuery.trim()
                     ? 'No discussions match your filters'
                     : 'No discussions found'}
@@ -428,14 +428,14 @@ export const CommunityPage: React.FC = () => {
                         setSelectedCompany('all');
                         setSearchQuery('');
                       }}
-                      className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white font-semibold text-xs border border-white/[0.08] transition-colors cursor-pointer"
+                      className="px-4 py-2 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken text-ec-ink font-semibold text-xs border border-ec-hairline transition-colors cursor-pointer"
                     >
                       Clear Filters
                     </button>
                   )}
                   <button
                     onClick={() => setShowCreateModal(true)}
-                    className="px-4 py-2 rounded-xl bg-primary text-white font-semibold text-xs hover:bg-purple-600 transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl bg-primary text-ec-on-accent font-semibold text-xs hover:bg-ec-accent transition-colors cursor-pointer"
                   >
                     Create First Discussion
                   </button>
@@ -449,7 +449,7 @@ export const CommunityPage: React.FC = () => {
                 return (
                   <div
                     key={post.id}
-                    className="p-5 sm:p-6 rounded-2xl bg-[#0E1217] border border-white/[0.08] hover:border-white/15 transition-all space-y-4"
+                    className="p-5 sm:p-6 rounded-2xl bg-ec-panel border border-ec-hairline hover:border-ec-hairline transition-all space-y-4"
                   >
                     {/* Post Author & Metadata Header */}
                     <div className="flex items-center justify-between flex-wrap gap-2">
@@ -459,16 +459,16 @@ export const CommunityPage: React.FC = () => {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-semibold text-xs text-white">
+                            <span className="font-semibold text-xs text-ec-ink">
                               {post.authorName || 'Community Engineer'}
                             </span>
                             {post.authorTier === 'pro' && (
-                              <span className="px-1.5 py-0.2 rounded bg-amber-400/10 text-amber-300 border border-amber-400/20 text-[9px] font-bold">
+                              <span className="px-1.5 py-0.2 rounded bg-amber-400/10 text-ec-medium border border-amber-400/20 text-[9px] font-bold">
                                 PRO
                               </span>
                             )}
                             {post.companyId && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-medium uppercase bg-white/[0.04] text-textSecondary border border-white/[0.06]">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-medium uppercase bg-ec-sunken/50 text-textSecondary border border-ec-hairline">
                                 {post.companyId}
                               </span>
                             )}
@@ -483,19 +483,19 @@ export const CommunityPage: React.FC = () => {
                         </div>
                       </div>
 
-                      <span className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white/[0.04] text-textSecondary border border-white/[0.06] capitalize">
+                      <span className="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-ec-sunken/50 text-textSecondary border border-ec-hairline capitalize">
                         {post.category.replace('_', ' ')}
                       </span>
                     </div>
 
                     {/* Post Title & Content */}
                     <div className="space-y-2">
-                      <h3 className="font-bold text-sm sm:text-base text-white hover:text-primary transition-colors cursor-pointer"
+                      <h3 className="font-bold text-sm sm:text-base text-ec-ink hover:text-primary transition-colors cursor-pointer"
                         onClick={() => handleToggleComments(post.id)}
                       >
                         {post.title}
                       </h3>
-                      <p className="text-xs text-zinc-300 leading-relaxed whitespace-pre-line font-sans">
+                      <p className="text-xs text-ec-ink-2 leading-relaxed whitespace-pre-line font-sans">
                         {post.content}
                       </p>
                     </div>
@@ -506,7 +506,7 @@ export const CommunityPage: React.FC = () => {
                         {post.tags.map((t) => (
                           <span
                             key={t}
-                            className="px-2 py-0.5 rounded text-[10px] bg-white/[0.03] text-textSecondary border border-white/[0.05]"
+                            className="px-2 py-0.5 rounded text-[10px] bg-ec-sunken/50 text-textSecondary border border-ec-hairline"
                           >
                             #{t}
                           </span>
@@ -515,7 +515,7 @@ export const CommunityPage: React.FC = () => {
                     )}
 
                     {/* Action Bar: Upvote & Comment Button */}
-                    <div className="pt-3 border-t border-white/[0.04] flex items-center justify-between">
+                    <div className="pt-3 border-t border-ec-hairline flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         {/* Upvote Button */}
                         <button
@@ -523,7 +523,7 @@ export const CommunityPage: React.FC = () => {
                           className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                             post.hasUpvoted
                               ? 'bg-primary/20 border-primary text-primary shadow-sm shadow-primary/20'
-                              : 'bg-white/[0.03] border-white/[0.06] text-textSecondary hover:text-white hover:border-white/15'
+                              : 'bg-ec-sunken/50 border-ec-hairline text-textSecondary hover:text-ec-ink hover:border-ec-hairline'
                           }`}
                         >
                           <ThumbsUp className={`w-3.5 h-3.5 ${post.hasUpvoted ? 'fill-primary' : ''}`} />
@@ -533,7 +533,7 @@ export const CommunityPage: React.FC = () => {
                         {/* Comment Button */}
                         <button
                           onClick={() => handleToggleComments(post.id)}
-                          className="px-3 py-1.5 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-white/15 text-textSecondary hover:text-white text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-ec-sunken/50 border border-ec-hairline hover:border-ec-hairline text-textSecondary hover:text-ec-ink text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <MessageCircle className="w-3.5 h-3.5" />
                           <span className="font-mono">{post.commentsCount}</span>
@@ -551,7 +551,7 @@ export const CommunityPage: React.FC = () => {
 
                     {/* Expandable Comments Drawer */}
                     {isExpanded && (
-                      <div className="pt-4 border-t border-white/[0.06] space-y-4 animate-fade-in">
+                      <div className="pt-4 border-t border-ec-hairline space-y-4 animate-fade-in">
                         {/* Comments List */}
                         <div className="space-y-3">
                           {comments.length === 0 ? (
@@ -560,12 +560,12 @@ export const CommunityPage: React.FC = () => {
                             </p>
                           ) : (
                             comments.map((c) => (
-                              <div key={c.id} className="p-3 rounded-xl bg-[#12161E]/70 border border-white/[0.05] space-y-1.5">
+                              <div key={c.id} className="p-3 rounded-xl bg-ec-panel border border-ec-hairline space-y-1.5">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2">
-                                    <span className="font-semibold text-xs text-white">{c.authorName}</span>
+                                    <span className="font-semibold text-xs text-ec-ink">{c.authorName}</span>
                                     {c.authorTier === 'pro' && (
-                                      <span className="px-1 py-0.1 rounded bg-amber-400/10 text-amber-300 text-[8px] font-bold">
+                                      <span className="px-1 py-0.1 rounded bg-amber-400/10 text-ec-medium text-[8px] font-bold">
                                         PRO
                                       </span>
                                     )}
@@ -577,7 +577,7 @@ export const CommunityPage: React.FC = () => {
                                     })}
                                   </span>
                                 </div>
-                                <p className="text-xs text-zinc-300 leading-relaxed font-sans">{c.content}</p>
+                                <p className="text-xs text-ec-ink-2 leading-relaxed font-sans">{c.content}</p>
                               </div>
                             ))
                           )}
@@ -596,12 +596,12 @@ export const CommunityPage: React.FC = () => {
                               }
                             }}
                             placeholder="Write an insightful response..."
-                            className="flex-1 bg-[#12161E] border border-white/[0.08] focus:border-primary rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none placeholder:text-textMuted"
+                            className="flex-1 bg-ec-panel border border-ec-hairline focus:border-primary rounded-xl px-3.5 py-2 text-xs text-ec-ink focus:outline-none placeholder:text-textMuted"
                           />
                           <button
                             onClick={() => handleAddComment(post.id)}
                             disabled={submittingComment === post.id}
-                            className="px-4 py-2 rounded-xl bg-primary hover:bg-purple-600 text-white font-semibold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-primary/20 cursor-pointer disabled:opacity-50"
+                            className="px-4 py-2 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent font-semibold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-primary/20 cursor-pointer disabled:opacity-50"
                           >
                             {submittingComment === post.id ? (
                               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -621,42 +621,43 @@ export const CommunityPage: React.FC = () => {
 
           {/* Right Rail: Top Contributors Leaderboard Card (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-6 space-y-4 sticky top-6">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-6 space-y-4 sticky top-6">
+              <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
                 <div className="flex items-center gap-2">
                   <Trophy className="w-4 h-4 text-primary" />
-                  <h2 className="text-base font-semibold text-white">Top Contributors</h2>
+                  <h2 className="text-base font-semibold text-ec-ink">Top Contributors</h2>
                 </div>
-                <button
+                <div className="flex items-center gap-3"><button onClick={refreshRankings} disabled={loading} aria-label="Refresh rankings" className="text-textMuted hover:text-primary disabled:opacity-50"><RefreshCw className={`w-3.5 h-3.5 ${loading?'animate-spin':''}`}/></button><button
                   onClick={() => setActiveTab('leaderboard')}
-                  className="text-xs text-textMuted hover:text-white font-mono hover:underline cursor-pointer"
+                  className="text-xs text-textMuted hover:text-ec-ink font-mono hover:underline cursor-pointer"
                 >
                   View All &rarr;
-                </button>
+                </button></div>
               </div>
 
+              {leaderboardError && <p role="alert" className="text-xs text-ec-medium">Could not refresh rankings.{leaderboard.length>0?' Showing the last successful update.':' Try Refresh to load the live rankings.'}</p>}
               {loading ? (
                 <div className="py-8 flex flex-col items-center justify-center gap-2 text-textMuted">
                   <Loader2 className="w-5 h-5 animate-spin text-primary" />
                   <span className="text-xs">Loading rankings...</span>
                 </div>
               ) : displayLeaderboard.length > 0 ? (
-                <div className="divide-y divide-white/[0.04]">
+                <div className="divide-y divide-ec-hairline">
                   {displayLeaderboard.slice(0, 5).map((u) => (
                     <div key={u.id} className="py-3 flex items-center justify-between">
                       <div className="flex items-center gap-3">
                         <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold font-mono ${
-                          u.rank === 1 ? 'bg-primary text-black' : 'bg-white/[0.05] text-white'
+                          u.rank === 1 ? 'bg-ec-accent text-ec-on-accent' : 'bg-ec-sunken/50 text-ec-ink'
                         }`}>
                           {u.rank}
                         </span>
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <p className="text-xs font-semibold text-white truncate max-w-[120px]">
+                            <p className="text-xs font-semibold text-ec-ink truncate max-w-[120px]">
                               {u.name || 'Engineer'}
                             </p>
                             {u.tier === 'pro' && (
-                              <span className="px-1 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[9px] font-bold">
+                              <span className="px-1 py-0.2 rounded bg-amber-400/20 text-ec-medium border border-amber-400/30 text-[9px] font-bold">
                                 PRO
                               </span>
                             )}
@@ -666,7 +667,7 @@ export const CommunityPage: React.FC = () => {
                       </div>
 
                       <div className="text-right">
-                        <span className="text-xs font-bold text-white font-mono">{u.solved} solved</span>
+                        <span className="text-xs font-bold text-ec-ink font-mono">{u.solved} solved</span>
                         <p className="text-[10px] text-primary flex items-center gap-0.5 justify-end">
                           <Flame className="w-3 h-3 fill-primary" />
                           <span>{u.streak}d streak</span>
@@ -677,8 +678,8 @@ export const CommunityPage: React.FC = () => {
                 </div>
               ) : (
                 <div className="py-8 text-center text-xs text-textSecondary space-y-1">
-                  <p className="text-white font-medium">No rankings yet</p>
-                  <p>Solve questions and claim #1 rank!</p>
+                  <p className="text-ec-ink font-medium">{leaderboardError?'Rankings unavailable':'No rankings yet'}</p>
+                  <p>{leaderboardError?'Use Refresh to try again.':'Solve questions and claim #1 rank!'}</p>
                 </div>
               )}
             </div>

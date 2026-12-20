@@ -178,17 +178,17 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
   const elapsedMinutes = Math.max(1, Math.round((totalSeconds - secondsRemaining) / 60));
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md animate-fade-in font-sans">
-      <div className="relative w-full max-w-7xl h-[95vh] flex flex-col bg-[#0B0F14] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85  animate-fade-in font-sans">
+      <div className="relative w-full max-w-7xl h-[95vh] flex flex-col bg-ec-canvas border border-ec-hairline rounded-2xl shadow-2xl overflow-hidden">
         {/* Top Header Bar */}
-        <div className="p-3.5 sm:p-4 bg-[#0E1217] border-b border-white/[0.08] flex items-center justify-between gap-4">
+        <div className="p-3.5 sm:p-4 bg-ec-panel border-b border-ec-hairline flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
               <Zap className="w-4 h-4 fill-primary text-primary" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-bold text-white font-sans">
+                <h2 className="text-sm sm:text-base font-bold text-ec-ink font-sans">
                   {durationMinutes}-Minute Speed Run Sprint
                 </h2>
                 <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30">
@@ -202,15 +202,15 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
           </div>
 
           {/* Center Timer Controls */}
-          <div className="flex items-center gap-2 sm:gap-3 bg-[#080B0F] px-3 py-1.5 rounded-xl border border-white/[0.08]">
+          <div className="flex items-center gap-2 sm:gap-3 bg-ec-canvas px-3 py-1.5 rounded-xl border border-ec-hairline">
             <Clock className="w-4 h-4 text-primary" />
             <span
               className={`text-lg sm:text-xl font-bold font-mono tracking-wider ${
                 secondsRemaining < 120
-                  ? 'text-rose-400 animate-pulse'
+                  ? 'text-ec-hard animate-pulse'
                   : secondsRemaining < 300
-                  ? 'text-amber-400'
-                  : 'text-white'
+                  ? 'text-ec-medium'
+                  : 'text-ec-ink'
               }`}
             >
               {formatTime(secondsRemaining)}
@@ -221,7 +221,7 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
                 sounds.playClick();
                 setIsRunning(!isRunning);
               }}
-              className="p-1 rounded-lg hover:bg-white/[0.08] text-textSecondary hover:text-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg hover:bg-ec-sunken text-textSecondary hover:text-ec-ink transition-colors cursor-pointer"
               title={isRunning ? 'Pause' : 'Resume'}
             >
               {isRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
@@ -232,7 +232,7 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
                 setIsRunning(false);
                 setSecondsRemaining(totalSeconds);
               }}
-              className="p-1 rounded-lg hover:bg-white/[0.08] text-textSecondary hover:text-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg hover:bg-ec-sunken text-textSecondary hover:text-ec-ink transition-colors cursor-pointer"
               title="Reset Timer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -243,14 +243,14 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={handleFinishSprint}
-              className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-purple-600 text-white text-xs font-bold shadow-md shadow-primary/20 transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent text-xs font-bold shadow-md shadow-primary/20 transition-all cursor-pointer flex items-center gap-1.5"
             >
-              <Award className="w-3.5 h-3.5 fill-white text-white" />
+              <Award className="w-3.5 h-3.5 fill-white text-ec-ink" />
               <span>Finish Sprint</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-textMuted hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-textMuted hover:text-ec-ink hover:bg-ec-sunken/50 transition-colors cursor-pointer"
               title="Close modal"
             >
               <X className="w-4 h-4" />
@@ -259,7 +259,7 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
         </div>
 
         {/* Dynamic Countdown Progress Bar */}
-        <div className="w-full h-1 bg-white/[0.05]">
+        <div className="w-full h-1 bg-ec-sunken/50">
           <div
             className={`h-full transition-all duration-300 ${
               secondsRemaining < 120
@@ -273,7 +273,7 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
         </div>
 
         {/* Question Selector Tabs */}
-        <div className="flex items-center gap-2 px-4 py-2 bg-[#0E1217]/80 border-b border-white/[0.06] overflow-x-auto select-none">
+        <div className="flex items-center gap-2 px-4 py-2 bg-ec-panel border-b border-ec-hairline overflow-x-auto select-none">
           {sprintQuestions.map((q, idx) => {
             const isSolved = solvedInSession.has(q.id);
             return (
@@ -285,14 +285,14 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
                 }}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs transition-all cursor-pointer shrink-0 font-medium ${
                   activeIndex === idx
-                    ? 'bg-primary/15 border-primary/50 text-white shadow-sm'
-                    : 'bg-[#12161E]/60 border-white/[0.06] text-textSecondary hover:text-white hover:border-white/15'
+                    ? 'bg-primary/15 border-primary/50 text-ec-ink shadow-sm'
+                    : 'bg-ec-panel border-ec-hairline text-textSecondary hover:text-ec-ink hover:border-ec-hairline'
                 }`}
               >
                 <span>P{idx + 1}: {q.title}</span>
                 <DifficultyBadge difficulty={q.difficulty} />
                 {isSolved && (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400/20" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-ec-easy fill-emerald-400/20" />
                 )}
               </button>
             );
@@ -304,22 +304,22 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
           {activeQ ? (
             <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden h-full">
               {/* Left Column: Problem details (5 cols) */}
-              <div className="lg:col-span-5 h-full overflow-y-auto p-4 space-y-4 border-r border-white/[0.08] bg-[#0E1217]/40">
-                <div className="p-4 rounded-xl bg-[#12161E] border border-white/[0.06] space-y-3">
+              <div className="lg:col-span-5 h-full overflow-y-auto p-4 space-y-4 border-r border-ec-hairline bg-ec-panel">
+                <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono text-textMuted">
                       Problem {activeIndex + 1} of {sprintQuestions.length} • LeetCode #{activeQ.id}
                     </span>
                     <DifficultyBadge difficulty={activeQ.difficulty} />
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-white">
+                  <h3 className="text-base sm:text-lg font-bold text-ec-ink">
                     {activeQ.title}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {activeQ.topics.map((t) => (
                       <span
                         key={t}
-                        className="px-2 py-0.5 text-[11px] rounded-md bg-white/[0.04] text-textSecondary border border-white/[0.06]"
+                        className="px-2 py-0.5 text-[11px] rounded-md bg-ec-sunken/50 text-textSecondary border border-ec-hairline"
                       >
                         {t}
                       </span>
@@ -336,14 +336,14 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
                       <ExternalLink className="w-3 h-3" />
                     </a>
                     {solvedInSession.has(activeQ.id) ? (
-                      <span className="inline-flex items-center gap-1 text-xs text-emerald-400 font-semibold">
+                      <span className="inline-flex items-center gap-1 text-xs text-ec-easy font-semibold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Solved</span>
                       </span>
                     ) : (
                       <button
                         onClick={() => handleMarkSolved(activeQ.id)}
-                        className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-primary hover:bg-purple-600 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-primary hover:bg-ec-accent text-ec-on-accent text-xs font-semibold shadow-sm transition-all cursor-pointer"
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Mark Solved</span>
@@ -354,17 +354,17 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
 
                 {/* Description */}
                 {descriptionData?.content ? (
-                  <div className="p-4 rounded-xl bg-[#12161E]/60 border border-white/[0.06] space-y-2 text-xs text-zinc-300 leading-relaxed max-h-96 overflow-y-auto">
+                  <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-2 text-xs text-ec-ink-2 leading-relaxed max-h-96 overflow-y-auto">
                     <h4 className="text-[11px] font-semibold text-textMuted uppercase tracking-wider">
                       Problem Description
                     </h4>
                     <div
-                      className="prose prose-invert prose-xs max-w-none text-zinc-300 space-y-2"
+                      className="prose prose-invert prose-xs max-w-none text-ec-ink-2 space-y-2"
                       dangerouslySetInnerHTML={{ __html: descriptionData.content }}
                     />
                   </div>
                 ) : (
-                  <div className="p-4 rounded-xl bg-[#12161E]/60 border border-white/[0.06] text-xs text-textSecondary">
+                  <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline text-xs text-textSecondary">
                     {isLoadingDescription ? (
                       <p>Loading problem description...</p>
                     ) : (
@@ -381,14 +381,14 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
                     <Zap className="w-3.5 h-3.5 text-primary" />
                     <span>Sprint Speed Rule</span>
                   </div>
-                  <p className="text-[11px] text-zinc-300">
+                  <p className="text-[11px] text-ec-ink-2">
                     Aim to identify the optimal pattern within 90 seconds. If stuck past 5 minutes, implement the working brute force first, then optimize!
                   </p>
                 </div>
               </div>
 
               {/* Right Column: Monaco Code Editor & Runner (7 cols) */}
-              <div className="lg:col-span-7 h-full flex flex-col min-h-0 bg-[#080B0F]">
+              <div className="lg:col-span-7 h-full flex flex-col min-h-0 bg-ec-canvas">
                 <CodeEditorRunner
                   question={activeQ}
                   descriptionData={descriptionData}
@@ -404,7 +404,7 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
         </div>
 
         {/* Footer Navigation Bar */}
-        <div className="p-3 bg-[#0E1217] border-t border-white/[0.08] flex items-center justify-between px-4">
+        <div className="p-3 bg-ec-panel border-t border-ec-hairline flex items-center justify-between px-4">
           <div className="flex items-center gap-2 text-xs text-textSecondary">
             <span>
               Problem {activeIndex + 1} of {sprintQuestions.length}
@@ -421,7 +421,7 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
                 sounds.playClick();
                 setActiveIndex((prev) => Math.max(0, prev - 1));
               }}
-              className="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] disabled:opacity-30 disabled:cursor-not-allowed text-xs text-white transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken disabled:opacity-30 disabled:cursor-not-allowed text-xs text-ec-ink transition-colors cursor-pointer"
             >
               Previous
             </button>
@@ -431,7 +431,7 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
                   sounds.playClick();
                   setActiveIndex((prev) => Math.min(sprintQuestions.length - 1, prev + 1));
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-purple-600 text-xs font-semibold text-white transition-colors cursor-pointer flex items-center gap-1"
+                className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-ec-accent text-xs font-semibold text-ec-on-accent transition-colors cursor-pointer flex items-center gap-1"
               >
                 <span>Next</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -439,7 +439,7 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
             ) : (
               <button
                 onClick={handleFinishSprint}
-                className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-purple-600 text-xs font-bold text-white shadow-md shadow-primary/20 transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-ec-accent text-xs font-bold text-ec-on-accent shadow-md shadow-primary/20 transition-all cursor-pointer flex items-center gap-1.5"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Finish Sprint</span>
@@ -451,8 +451,8 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
 
       {/* Completion Scorecard Modal */}
       {isFinished && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in font-sans">
-          <div className="w-full max-w-lg bg-[#0E1217] border border-white/[0.1] rounded-2xl p-6 sm:p-7 shadow-2xl text-center space-y-6">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/85  animate-fade-in font-sans">
+          <div className="w-full max-w-lg bg-ec-panel border border-ec-hairline rounded-2xl p-6 sm:p-7 shadow-2xl text-center space-y-6">
             <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/25 flex items-center justify-center mx-auto text-primary">
               <Trophy className="w-8 h-8" />
             </div>
@@ -461,7 +461,7 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
               <span className="text-xs font-bold uppercase tracking-wider text-textSecondary">
                 Sprint Completed
               </span>
-              <h3 className="text-2xl font-bold text-white font-sans">
+              <h3 className="text-2xl font-bold text-ec-ink font-sans">
                 {durationMinutes}-Min Speed Run Scorecard
               </h3>
               <p className="text-xs text-textSecondary">
@@ -470,45 +470,45 @@ export const SprintSessionModal: React.FC<SprintSessionModalProps> = ({
             </div>
 
             {/* Score Ring */}
-            <div className="py-4 bg-[#12161E] rounded-xl border border-white/[0.06] space-y-2">
+            <div className="py-4 bg-ec-panel rounded-xl border border-ec-hairline space-y-2">
               <div className="text-5xl font-black font-mono text-primary">
                 {sprintQuestions.length > 0
                   ? Math.round((solvedInSession.size / sprintQuestions.length) * 100)
                   : 0}
                 %
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/[0.05]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-ec-sunken/50">
                 {solvedInSession.size === sprintQuestions.length ? (
-                  <span className="text-emerald-400">Speed Demon • 100% Cleared</span>
+                  <span className="text-ec-easy">Speed Demon • 100% Cleared</span>
                 ) : solvedInSession.size > 0 ? (
                   <span className="text-primary">Solid Pacing</span>
                 ) : (
-                  <span className="text-rose-400">Needs More Acceleration</span>
+                  <span className="text-ec-hard">Needs More Acceleration</span>
                 )}
               </div>
             </div>
 
             {/* Stats */}
             <div className="grid grid-cols-3 gap-2 text-xs">
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+              <div className="p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
                 <p className="text-textMuted">Time</p>
-                <p className="font-bold text-white mt-0.5">{elapsedMinutes}m / {durationMinutes}m</p>
+                <p className="font-bold text-ec-ink mt-0.5">{elapsedMinutes}m / {durationMinutes}m</p>
               </div>
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+              <div className="p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
                 <p className="text-textMuted">Solved</p>
-                <p className="font-bold text-white mt-0.5">
+                <p className="font-bold text-ec-ink mt-0.5">
                   {solvedInSession.size}/{sprintQuestions.length}
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+              <div className="p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
                 <p className="text-textMuted">Status</p>
-                <p className="font-bold text-emerald-400 mt-0.5">Logged</p>
+                <p className="font-bold text-ec-easy mt-0.5">Logged</p>
               </div>
             </div>
 
             <button
               onClick={onClose}
-              className="w-full py-3 rounded-xl bg-primary hover:bg-purple-600 text-white font-bold text-sm shadow-lg shadow-primary/25 transition-all cursor-pointer"
+              className="w-full py-3 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent font-bold text-sm shadow-lg shadow-primary/25 transition-all cursor-pointer"
             >
               Return to Practice Hub
             </button>

@@ -64,7 +64,7 @@ export const ClickSpark: React.FC<ClickSparkProps> = ({
       let color = sparkColor;
       if (!color) {
         const rootStyle = getComputedStyle(document.documentElement);
-        color = rootStyle.getPropertyValue('--theme-accent').trim() || '#A855F7';
+        color = rootStyle.getPropertyValue('--ec-accent').trim() || '#E84310';
       }
 
       // Filter and draw active sparks

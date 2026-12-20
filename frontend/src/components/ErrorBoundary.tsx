@@ -38,13 +38,13 @@ export class ErrorBoundary extends Component<Props, State> {
 
       return (
         <div className="min-h-[50vh] flex flex-col items-center justify-center p-6 text-center space-y-4 font-sans">
-          <div className="p-3 bg-rose-500/10 border border-rose-500/30 rounded-2xl text-rose-400">
+          <div className="p-3 bg-ec-hard-bg border border-ec-hard/30 rounded-2xl text-ec-hard">
             <AlertCircle className="w-8 h-8" />
           </div>
-          <h2 className="text-xl font-bold text-white tracking-tight">
+          <h2 className="text-xl font-bold text-ec-ink tracking-tight">
             Something went wrong rendering this view
           </h2>
-          <p className="text-xs text-zinc-400 max-w-md font-mono">
+          <p className="text-xs text-ec-ink-2 max-w-md font-mono">
             {this.state.error?.message || 'Unexpected application error'}
           </p>
           <button

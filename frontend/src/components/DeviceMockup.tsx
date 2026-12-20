@@ -35,7 +35,7 @@ export const DeviceMockup: React.FC = () => {
   const getHeatClass = (val: number) => {
     switch (val) {
       case 3:
-        return 'bg-primary shadow-[0_0_4px_rgba(255,255,0,0.4)]';
+        return 'bg-ec-accent';
       case 2:
         return 'bg-primaryDim/80';
       case 1:
@@ -48,7 +48,7 @@ export const DeviceMockup: React.FC = () => {
   return (
     <div className="relative w-full mx-auto select-none font-mono">
       {/* Laptop Screen Bezel */}
-      <div className="relative rounded-t-xl sm:rounded-t-2xl border border-border bg-[#0d0d0d] shadow-2xl p-2 sm:p-3 overflow-hidden">
+      <div className="relative rounded-t-xl sm:rounded-t-2xl border border-ec-contrast-border bg-ec-contrast p-2 sm:p-3 overflow-hidden">
         {/* Screen Top Bar / Bezel Notch / Camera */}
         <div className="flex items-center justify-between px-2 pb-2 text-[10px] text-textMuted border-b border-border/60">
           <div className="flex items-center gap-1.5">
@@ -58,7 +58,7 @@ export const DeviceMockup: React.FC = () => {
           </div>
           <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-[2px] bg-background border border-border text-[10px] text-textSecondary">
             <Search className="w-2.5 h-2.5 text-textMuted" />
-            <span className="truncate max-w-[140px] sm:max-w-[200px]">cheatcode.sys // dashboard</span>
+            <span className="truncate max-w-[140px] sm:max-w-[200px]">edgecase.cheat-code.in/dashboard</span>
           </div>
           <div className="flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
@@ -72,11 +72,11 @@ export const DeviceMockup: React.FC = () => {
           <div className="hidden md:flex flex-col justify-between w-40 border-r border-border/60 pr-3 shrink-0">
             <div className="space-y-3">
               <div className="flex items-center gap-1.5 pb-2 border-b border-border/40">
-                <span className="text-primary font-bold text-xs tracking-wider">&gt; CHEAT_CODE</span>
-                <span className="text-[8px] font-bold px-1 py-0.2 bg-primary text-black rounded-[2px]">[PRO]</span>
+                <span className="text-primary font-bold text-xs tracking-wider">&gt; EDGECASE</span>
+                <span className="text-[8px] font-bold px-1 py-0.2 bg-primary text-ec-on-accent rounded-[2px]">[PRO]</span>
               </div>
               <div className="space-y-1 text-[11px]">
-                <div className="flex items-center gap-2 px-2 py-1.5 rounded-[2px] bg-primary text-black font-bold">
+                <div className="flex items-center gap-2 px-2 py-1.5 rounded-[2px] bg-primary text-ec-on-accent font-bold">
                   <LayoutDashboard className="w-3.5 h-3.5" />
                   <span>Dashboard</span>
                 </div>
@@ -217,8 +217,8 @@ export const DeviceMockup: React.FC = () => {
       </div>
 
       {/* Laptop Keyboard Base & Hinge */}
-      <div className="relative mx-auto w-full max-w-[96%] h-3 sm:h-4 bg-[#141414] rounded-b-xl sm:rounded-b-2xl border-x border-b border-border shadow-xl flex items-center justify-center">
-        <div className="w-16 sm:w-24 h-1 rounded-full bg-[#2a2a2a]" />
+      <div className="relative mx-auto w-full max-w-[96%] h-3 sm:h-4 bg-ec-panel rounded-b-xl sm:rounded-b-2xl border-x border-b border-border shadow-xl flex items-center justify-center">
+        <div className="w-16 sm:w-24 h-1 rounded-full bg-ec-sunken" />
       </div>
       {/* Laptop Shadow Beneath */}
       <div className="w-4/5 mx-auto h-2 bg-primary/5 blur-md rounded-full mt-1" />

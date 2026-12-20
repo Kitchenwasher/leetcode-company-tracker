@@ -6,6 +6,7 @@ import { WhiteboardCanvas } from './WhiteboardCanvas';
 import { CodeEditorRunner } from './CodeEditorRunner';
 import { useAuth } from '../context/AuthContext';
 import { AdBanner } from './AdBanner';
+import { AttemptNotebook } from './AttemptNotebook';
 import {
   ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, Star, CheckCircle2,
   Clock, RotateCcw, Award, Circle, Code2, FileText, Calendar, Copy, Check,
@@ -425,7 +426,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
     }
     const lines = text.split('\n');
     return lines.map((line, i) => {
-      if (line.startsWith('# ')) return <h1 key={i} className="text-base font-bold text-white mb-2">{line.slice(2)}</h1>;
+      if (line.startsWith('# ')) return <h1 key={i} className="text-base font-bold text-ec-ink mb-2">{line.slice(2)}</h1>;
       if (line.startsWith('## ')) return <h2 key={i} className="text-sm font-bold text-primary mb-1.5">{line.slice(3)}</h2>;
       if (line.startsWith('### ')) return <h3 key={i} className="text-xs font-semibold text-primaryDim mb-1">{line.slice(4)}</h3>;
       if (line.startsWith('- ') || line.startsWith('* ')) {
@@ -450,7 +451,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surfaceElevated hover:bg-border border border-border text-textSecondary hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-surfaceElevated hover:bg-border border border-border text-textSecondary hover:text-ec-ink text-xs font-semibold transition-colors cursor-pointer"
             title="Back to Questions List"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
@@ -464,7 +465,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
             <button
               onClick={() => prevQuestion && onNavigateToProblem(prevQuestion.id)}
               disabled={!prevQuestion}
-              className="p-1.5 rounded-lg bg-surfaceElevated hover:bg-border border border-border text-textMuted hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              className="p-1.5 rounded-lg bg-surfaceElevated hover:bg-border border border-border text-textMuted hover:text-ec-ink disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               title={prevQuestion ? `Previous: #${prevQuestion.id} ${prevQuestion.title}` : 'First Question'}
             >
               <ChevronLeft className="w-4 h-4" />
@@ -472,7 +473,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
             <button
               onClick={() => nextQuestion && onNavigateToProblem(nextQuestion.id)}
               disabled={!nextQuestion}
-              className="p-1.5 rounded-lg bg-surfaceElevated hover:bg-border border border-border text-textMuted hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              className="p-1.5 rounded-lg bg-surfaceElevated hover:bg-border border border-border text-textMuted hover:text-ec-ink disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               title={nextQuestion ? `Next: #${nextQuestion.id} ${nextQuestion.title}` : 'Last Question'}
             >
               <ChevronRight className="w-4 h-4" />
@@ -484,7 +485,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
             <span className="font-mono text-xs font-extrabold text-primary shrink-0">
               #{q.id}
             </span>
-            <h1 className="text-sm font-extrabold text-white truncate max-w-[180px] sm:max-w-xs md:max-w-md">
+            <h1 className="text-sm font-extrabold text-ec-ink truncate max-w-[180px] sm:max-w-xs md:max-w-md">
               {q.title}
             </h1>
             <span
@@ -515,7 +516,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                 onClick={() => handleSetStatus(st)}
                 className={`px-2 py-1 text-[11px] font-semibold rounded-lg capitalize transition-all ${
                   status === st
-                    ? st === 'solved' ? 'bg-primary text-black font-bold shadow-terminal-glow' : st === 'mastered' ? 'bg-primary text-black font-bold shadow-terminal-glow' : st === 'in-progress' ? 'bg-medium text-black font-bold' : st === 'review' ? 'bg-hard text-black font-bold' : 'bg-surfaceElevated text-textPrimary'
+                    ? st === 'solved' ? 'bg-primary text-ec-on-accent font-bold ' : st === 'mastered' ? 'bg-primary text-ec-on-accent font-bold ' : st === 'in-progress' ? 'bg-medium text-black font-bold' : st === 'review' ? 'bg-hard text-black font-bold' : 'bg-surfaceElevated text-textPrimary'
                     : 'text-textMuted hover:text-textPrimary'
                 }`}
               >
@@ -530,7 +531,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
             <span>{formatTime(timerSeconds)}</span>
             <button
               onClick={() => setIsTimerRunning(!isTimerRunning)}
-              className="p-1 hover:text-white"
+              className="p-1 hover:text-ec-ink"
               title={isTimerRunning ? 'Pause timer' : 'Start stopwatch'}
             >
               {isTimerRunning ? <Pause className="w-3 h-3 text-primary" /> : <Play className="w-3 h-3 text-primary" />}
@@ -579,7 +580,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
               <button
                 onClick={() => setLeftTab('description')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  leftTab === 'description' ? 'bg-primary text-black font-bold shadow-terminal-glow' : 'text-textMuted hover:text-white'
+                  leftTab === 'description' ? 'bg-primary text-ec-on-accent font-bold ' : 'text-textMuted hover:text-ec-ink'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" />
@@ -589,7 +590,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
               <button
                 onClick={() => setLeftTab('theory')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  leftTab === 'theory' ? 'bg-primary text-black font-bold shadow-terminal-glow' : 'text-textMuted hover:text-white'
+                  leftTab === 'theory' ? 'bg-primary text-ec-on-accent font-bold ' : 'text-textMuted hover:text-ec-ink'
                 }`}
               >
                 <Lightbulb className="w-3.5 h-3.5" />
@@ -604,7 +605,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
               <button
                 onClick={() => setLeftTab('notes')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  leftTab === 'notes' ? 'bg-primary text-black font-bold shadow-terminal-glow' : 'text-textMuted hover:text-white'
+                  leftTab === 'notes' ? 'bg-primary text-ec-on-accent font-bold ' : 'text-textMuted hover:text-ec-ink'
                 }`}
               >
                 <FileText className="w-3.5 h-3.5" />
@@ -619,7 +620,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
               <button
                 onClick={() => setLeftTab('srs')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  leftTab === 'srs' ? 'bg-primary text-black font-bold shadow-terminal-glow' : 'text-textMuted hover:text-white'
+                  leftTab === 'srs' ? 'bg-primary text-ec-on-accent font-bold ' : 'text-textMuted hover:text-ec-ink'
                 }`}
               >
                 <Calendar className="w-3.5 h-3.5 text-primary" />
@@ -629,7 +630,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
               <button
                 onClick={() => setLeftTab('companies')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  leftTab === 'companies' ? 'bg-primary text-black font-bold shadow-terminal-glow' : 'text-textMuted hover:text-white'
+                  leftTab === 'companies' ? 'bg-primary text-ec-on-accent font-bold ' : 'text-textMuted hover:text-ec-ink'
                 }`}
               >
                 <Building2 className="w-3.5 h-3.5" />
@@ -650,7 +651,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                 {/* Problem Title, ID, Difficulty, and Topic Tags */}
                 <div className="space-y-3 pb-4 border-b border-border">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h2 className="text-base sm:text-lg font-extrabold text-white flex items-center gap-2">
+                    <h2 className="text-base sm:text-lg font-extrabold text-ec-ink flex items-center gap-2">
                       <span className="text-primary font-mono">#{q.id}.</span>
                       <span>{descriptionData?.title || q.title}</span>
                     </h2>
@@ -716,7 +717,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                       <BookOpen className="w-6 h-6" />
                     </div>
                     <div className="space-y-1">
-                      <h3 className="text-sm font-bold text-white">{q.title}</h3>
+                      <h3 className="text-sm font-bold text-ec-ink">{q.title}</h3>
                       <p className="text-xs text-textMuted leading-relaxed max-w-sm mx-auto">
                         Solve on LeetCode or study the multi-approach verified editorial right here in cheatcode.
                       </p>
@@ -726,14 +727,14 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                         href={q.url || (q?.title ? `https://leetcode.com/problems/${q.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}` : 'https://leetcode.com')}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-black font-bold text-xs shadow-terminal-glow"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary text-ec-on-accent font-bold text-xs "
                       >
                         <span>Open on LeetCode</span>
                         <ExternalLink className="w-3.5 h-3.5" />
                       </a>
                       <button
                         onClick={() => setLeftTab('theory')}
-                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface hover:bg-border text-white text-xs font-semibold border border-border cursor-pointer"
+                        className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-surface hover:bg-border text-ec-ink text-xs font-semibold border border-border cursor-pointer"
                       >
                         <Lightbulb className="w-3.5 h-3.5 text-primary" />
                         <span>View Editorial</span>
@@ -750,7 +751,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                     </div>
                     <button
                       onClick={() => setLeftTab('theory')}
-                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-primary hover:bg-primaryHover text-black text-xs font-bold shadow-terminal-glow transition-all cursor-pointer"
+                      className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-primary hover:bg-primaryHover text-ec-on-accent text-xs font-bold  transition-all cursor-pointer"
                     >
                       <Lightbulb className="w-3.5 h-3.5" />
                       <span>View Editorial & Solutions ({solutionData?.approaches?.length || 'Optimal'})</span>
@@ -791,10 +792,10 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                       solutionData.model?.includes('nemotron') ||
                       solutionData.approaches.some((a) => a.source === 'openrouter' || a.model?.includes('nemotron')) ? (
                         <span
-                          className="flex items-center gap-1.5 text-[11px] font-semibold text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2.5 py-1 rounded-lg shadow-sm"
+                          className="flex items-center gap-1.5 text-[11px] font-semibold text-ec-accent bg-ec-accent-soft border border-ec-accent/40 px-2.5 py-1 rounded-lg shadow-sm"
                           title="Synthesized live by Nvidia Nemotron 3 Ultra 550B via OpenRouter"
                         >
-                          <Sparkles className="w-3.5 h-3.5 text-purple-400" />
+                          <Sparkles className="w-3.5 h-3.5 text-ec-accent" />
                           <span>AI Generated (Nemotron 550B)</span>
                         </span>
                       ) : solutionData.source === 'curated' ||
@@ -805,18 +806,18 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                               a.intuition.includes('Before presenting the optimal solution')
                           )) ? (
                         <span
-                          className="flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-lg"
+                          className="flex items-center gap-1.5 text-[11px] font-semibold text-ec-easy bg-ec-easy-bg border border-ec-easy/30 px-2.5 py-1 rounded-lg"
                           title="Verified authentic LeetCode solutions curated from GitHub community repository"
                         >
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          <Check className="w-3.5 h-3.5 text-ec-easy" />
                           <span>Curated Editorial (GitHub)</span>
                         </span>
                       ) : (
                         <span
-                          className="flex items-center gap-1.5 text-[11px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded-lg"
+                          className="flex items-center gap-1.5 text-[11px] font-semibold text-ec-medium bg-ec-medium-bg border border-ec-medium/30 px-2.5 py-1 rounded-lg"
                           title="Algorithmic fallback template. Click 'Regenerate with AI' for live Nemotron synthesis."
                         >
-                          <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+                          <AlertTriangle className="w-3.5 h-3.5 text-ec-medium" />
                           <span>Algorithmic Baseline</span>
                         </span>
                       )}
@@ -826,14 +827,14 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
 
                 {/* AI Error Alert with Retry */}
                 {aiError && !isGeneratingAi && (
-                  <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between gap-3">
+                  <div className="p-4 rounded-2xl bg-ec-hard-bg border border-ec-hard/30 text-ec-hard text-xs flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+                      <AlertTriangle className="w-4 h-4 text-ec-hard shrink-0" />
                       <span>{aiError}</span>
                     </div>
                     <button
                       onClick={handleGenerateWithAi}
-                      className="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition-all cursor-pointer shrink-0"
+                      className="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-ec-ink text-xs font-bold transition-all cursor-pointer shrink-0"
                     >
                       Try Again
                     </button>
@@ -850,7 +851,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <h3 className="text-sm font-bold text-white">Nvidia Nemotron Editorial Synthesizer</h3>
+                            <h3 className="text-sm font-bold text-ec-ink">Nvidia Nemotron Editorial Synthesizer</h3>
                             <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30 animate-pulse">
                               NEMOTRON 550B
                             </span>
@@ -866,9 +867,9 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                     </div>
 
                     {/* Glowing Progress Bar */}
-                    <div className="w-full bg-[#12161E] rounded-full h-2.5 overflow-hidden border border-white/[0.08]">
+                    <div className="w-full bg-ec-panel rounded-full h-2.5 overflow-hidden border border-ec-hairline">
                       <div
-                        className="h-full bg-gradient-to-r from-primary via-purple-400 to-emerald-400 transition-all duration-300 ease-out rounded-full shadow-terminal-glow"
+                        className="h-full bg-gradient-to-r from-primary from-ec-panel to-emerald-400 transition-all duration-300 ease-out rounded-full "
                         style={{ width: `${Math.min(100, Math.round(aiProgressPercent))}%` }}
                       />
                     </div>
@@ -888,26 +889,26 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                             key={idx}
                             className={`p-3 rounded-xl border transition-all flex items-start gap-2.5 ${
                               isDone
-                                ? 'bg-emerald-500/5 border-emerald-500/20 text-white'
+                                ? 'bg-emerald-500/5 border-ec-easy/30 text-ec-ink'
                                 : isCurrent
-                                ? 'bg-primary/10 border-primary/30 text-white shadow-sm'
-                                : 'bg-[#12161E]/60 border-white/[0.05] text-textMuted opacity-60'
+                                ? 'bg-primary/10 border-primary/30 text-ec-ink shadow-sm'
+                                : 'bg-ec-panel border-ec-hairline text-textMuted opacity-60'
                             }`}
                           >
                             <div className="mt-0.5 shrink-0">
                               {isDone ? (
-                                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                                <CheckCircle2 className="w-4 h-4 text-ec-easy" />
                               ) : isCurrent ? (
                                 <Loader2 className="w-4 h-4 text-primary animate-spin" />
                               ) : (
-                                <div className="w-4 h-4 rounded-full border border-white/20" />
+                                <div className="w-4 h-4 rounded-full border border-ec-hairline" />
                               )}
                             </div>
                             <div className="space-y-0.5">
-                              <p className={`text-xs font-semibold ${isDone ? 'text-emerald-300' : isCurrent ? 'text-primary' : 'text-zinc-400'}`}>
+                              <p className={`text-xs font-semibold ${isDone ? 'text-ec-easy' : isCurrent ? 'text-primary' : 'text-ec-ink-2'}`}>
                                 {step.title}
                               </p>
-                              <p className="text-[11px] text-zinc-500 leading-tight">{step.desc}</p>
+                              <p className="text-[11px] text-ec-ink-3 leading-tight">{step.desc}</p>
                             </div>
                           </div>
                         );
@@ -923,7 +924,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                       <Sparkles className={`w-6 h-6 ${isLoadingSolution ? 'animate-spin' : ''}`} />
                     </div>
                     <div className="space-y-1 max-w-md">
-                      <h3 className="text-sm font-bold text-white">
+                      <h3 className="text-sm font-bold text-ec-ink">
                         {isLoadingSolution
                           ? 'Retrieving Problem Solution...'
                           : 'No Pre-Baked Solution Available'}
@@ -940,7 +941,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                         disabled={isGeneratingAi}
                         className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer disabled:opacity-50 ${
                           isPro
-                            ? 'bg-primary hover:bg-primaryHover text-black shadow-terminal-glow'
+                            ? 'bg-primary hover:bg-primaryHover text-ec-on-accent '
                             : 'bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-black shadow-lg shadow-amber-400/20'
                         }`}
                       >
@@ -971,7 +972,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                         }}
                         className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer ${
                           selectedApproachIndex === idx
-                            ? 'bg-primary text-black font-bold shadow-md border border-primary'
+                            ? 'bg-primary text-ec-on-accent font-bold shadow-md border border-primary'
                             : 'bg-surfaceElevated hover:bg-border border border-border text-textMuted hover:text-textPrimary'
                         }`}
                       >
@@ -1064,7 +1065,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                                   }}
                                   className={`px-2.5 py-0.5 rounded text-[10px] font-semibold transition-all cursor-pointer ${
                                     solutionLanguage === lang
-                                      ? 'bg-primary text-black font-bold shadow-sm'
+                                      ? 'bg-primary text-ec-on-accent font-bold shadow-sm'
                                       : hasLang
                                       ? 'text-textMuted hover:text-textPrimary'
                                       : 'text-textMuted/40 hover:text-textMuted'
@@ -1079,7 +1080,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
 
                         <button
                           onClick={() => handleCopySolutionCode(getActiveApproachCode(currentApproach))}
-                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface hover:bg-slate-700 text-textSecondary text-xs transition-colors cursor-pointer"
+                          className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface hover:bg-ec-sunken text-textSecondary text-xs transition-colors cursor-pointer"
                         >
                           {copiedSolutionCode ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5" />}
                           <span>{copiedSolutionCode ? 'Copied' : 'Copy'}</span>
@@ -1150,6 +1151,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
             {/* TAB 2: PERSONAL NOTES & TAGS */}
             {leftTab === 'notes' && (
               <div className="space-y-4">
+                <AttemptNotebook questionId={Number(q.id)} />
                 {/* Custom Tags Bar */}
                 <div className="p-3 rounded-xl bg-surfaceElevated border border-border space-y-2">
                   <div className="flex items-center justify-between text-xs font-semibold text-textMuted">
@@ -1184,13 +1186,13 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                         onChange={(e) => setTagInput(e.target.value)}
                         onKeyDown={handleAddTag}
                         placeholder="+ Add tag (Enter)"
-                        className="px-2.5 py-1 bg-surface border border-border rounded-lg text-xs text-white placeholder-slate-500 font-mono focus:outline-none focus:border-borderActive"
+                        className="px-2.5 py-1 bg-surface border border-border rounded-lg text-xs text-ec-ink placeholder-slate-500 font-mono focus:outline-none focus:border-borderActive"
                       />
                       {tagInput.trim() && (
                         <button
                           type="button"
                           onClick={handleAddTag}
-                          className="p-1 rounded-lg bg-primary hover:bg-primary text-white text-xs cursor-pointer"
+                          className="p-1 rounded-lg bg-primary hover:bg-primary text-ec-on-accent text-xs cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                         </button>
@@ -1206,7 +1208,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                       <button
                         onClick={() => setNotesView('edit')}
                         className={`px-2 py-1 rounded-md text-xs font-semibold ${
-                          notesView === 'edit' ? 'bg-primary text-black font-bold' : 'text-textMuted hover:text-white'
+                          notesView === 'edit' ? 'bg-primary text-ec-on-accent font-bold' : 'text-textMuted hover:text-ec-ink'
                         }`}
                       >
                         Edit Markdown
@@ -1214,7 +1216,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                       <button
                         onClick={() => setNotesView('preview')}
                         className={`px-2 py-1 rounded-md text-xs font-semibold ${
-                          notesView === 'preview' ? 'bg-primary text-black font-bold' : 'text-textMuted hover:text-white'
+                          notesView === 'preview' ? 'bg-primary text-ec-on-accent font-bold' : 'text-textMuted hover:text-ec-ink'
                         }`}
                       >
                         Preview Formatted
@@ -1246,7 +1248,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                 <div className="p-4 rounded-xl bg-surfaceElevated border border-border space-y-3">
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-primary" />
-                    <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+                    <h4 className="text-xs font-bold text-ec-ink uppercase tracking-wider">
                       Spaced Repetition Review Schedule
                     </h4>
                   </div>
@@ -1267,25 +1269,25 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
                     <button
                       onClick={() => handleScheduleReview(1)}
-                      className="p-2 rounded-xl bg-surface hover:bg-primary text-textSecondary hover:text-white text-xs font-semibold border border-border transition-colors"
+                      className="p-2 rounded-xl bg-surface hover:bg-primary text-textSecondary hover:text-ec-on-accent text-xs font-semibold border border-border transition-colors"
                     >
                       Tomorrow (+1d)
                     </button>
                     <button
                       onClick={() => handleScheduleReview(3)}
-                      className="p-2 rounded-xl bg-surface hover:bg-primary text-textSecondary hover:text-white text-xs font-semibold border border-border transition-colors"
+                      className="p-2 rounded-xl bg-surface hover:bg-primary text-textSecondary hover:text-ec-on-accent text-xs font-semibold border border-border transition-colors"
                     >
                       In 3 Days (+3d)
                     </button>
                     <button
                       onClick={() => handleScheduleReview(7)}
-                      className="p-2 rounded-xl bg-surface hover:bg-primary text-textSecondary hover:text-white text-xs font-semibold border border-border transition-colors"
+                      className="p-2 rounded-xl bg-surface hover:bg-primary text-textSecondary hover:text-ec-on-accent text-xs font-semibold border border-border transition-colors"
                     >
                       In 1 Week (+7d)
                     </button>
                     <button
                       onClick={() => handleScheduleReview(30)}
-                      className="p-2 rounded-xl bg-surface hover:bg-primary text-textSecondary hover:text-white text-xs font-semibold border border-border transition-colors"
+                      className="p-2 rounded-xl bg-surface hover:bg-primary text-textSecondary hover:text-ec-on-accent text-xs font-semibold border border-border transition-colors"
                     >
                       In 1 Month (+30d)
                     </button>
@@ -1298,7 +1300,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
             {leftTab === 'companies' && (
               <div className="space-y-3">
                 <p className="text-xs text-textMuted">
-                  This question has been asked by <strong className="text-white">{askingCompanies.length}</strong> companies in recent interview rounds:
+                  This question has been asked by <strong className="text-ec-ink">{askingCompanies.length}</strong> companies in recent interview rounds:
                 </p>
                 <div
                   className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-96 overflow-y-auto p-1"
@@ -1338,7 +1340,7 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
               <button
                 onClick={() => setRightTab('code')}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  rightTab === 'code' ? 'bg-primary text-black font-bold shadow-terminal-glow' : 'text-textMuted hover:text-white'
+                  rightTab === 'code' ? 'bg-primary text-ec-on-accent font-bold ' : 'text-textMuted hover:text-ec-ink'
                 }`}
               >
                 <Code2 className="w-3.5 h-3.5" />
@@ -1355,13 +1357,13 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                   setRightTab('whiteboard');
                 }}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  rightTab === 'whiteboard' ? 'bg-primary text-black font-bold shadow-terminal-glow' : 'text-textMuted hover:text-white'
+                  rightTab === 'whiteboard' ? 'bg-primary text-ec-on-accent font-bold ' : 'text-textMuted hover:text-ec-ink'
                 }`}
               >
                 <Palette className="w-3.5 h-3.5 text-primary" />
                 <span>Whiteboard Canvas</span>
                 {!isPro && (
-                  <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                  <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400/20 text-ec-medium border border-amber-400/30">
                     <Lock className="w-2.5 h-2.5" />
                     PRO
                   </span>
@@ -1393,15 +1395,15 @@ export const ProblemWorkspacePage: React.FC<ProblemWorkspacePageProps> = ({
                 <WhiteboardCanvas questionId={q.id} height={560} isActive={rightTab === 'whiteboard'} />
               ) : (
                 <div className="h-full flex flex-col items-center justify-center p-6 text-center bg-surfaceElevated border border-border rounded-xl space-y-4">
-                  <div className="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400 shadow-xl">
+                  <div className="w-14 h-14 rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-ec-medium shadow-xl">
                     <Palette className="w-7 h-7" />
                   </div>
                   <div className="space-y-1.5 max-w-md">
-                    <div className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/30 mb-1">
+                    <div className="inline-flex items-center gap-1 text-[10px] font-bold text-ec-medium bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/30 mb-1">
                       <Lock className="w-3 h-3" />
                       CHEATCODE PRO EXCLUSIVE
                     </div>
-                    <h3 className="text-base font-bold text-white tracking-tight">
+                    <h3 className="text-base font-bold text-ec-ink tracking-tight">
                       Interactive Interview Whiteboard Canvas
                     </h3>
                     <p className="text-xs text-textMuted leading-relaxed">

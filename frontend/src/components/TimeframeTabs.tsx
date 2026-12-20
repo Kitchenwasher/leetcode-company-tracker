@@ -64,30 +64,30 @@ export const TimeframeTabs: React.FC<TimeframeTabsProps> = ({
             key={id}
             onClick={() => handleTabClick(id)}
             title={isLocked ? 'Pro Exclusive: Unlock 30d/90d recency frequency filters' : label}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] text-xs font-bold transition-all whitespace-nowrap border cursor-pointer ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-ec text-xs font-medium transition-colors whitespace-nowrap cursor-pointer ${
               isSelected
-                ? 'bg-primary text-black border-borderActive shadow-terminal-glow'
+                ? 'bg-ec-panel text-ec-ink font-semibold'
                 : isLocked
-                ? 'border-transparent text-textMuted/70 hover:text-amber-400 hover:bg-amber-400/5'
-                : 'border-transparent text-textSecondary hover:text-primaryDim hover:bg-surfaceElevated'
+                ? 'text-ec-ink-3 hover:text-ec-medium'
+                : 'text-ec-ink-2 hover:text-ec-ink hover:bg-ec-sunken/70'
             }`}
           >
             {isLocked ? (
-              <Lock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+              <Lock className="w-3.5 h-3.5 text-ec-medium shrink-0" />
             ) : (
-              <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-black' : id === 'thirty-days' ? 'text-medium' : 'text-textMuted'}`} />
+              <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-ec-accent' : id === 'thirty-days' ? 'text-ec-medium' : 'text-ec-ink-3'}`} />
             )}
-            <span className="hidden sm:inline">[{label.toUpperCase()}]</span>
-            <span className="sm:hidden">[{shortLabel.toUpperCase()}]</span>
+            <span className="hidden sm:inline">{label}</span>
+            <span className="sm:hidden">{shortLabel}</span>
             {isLocked && (
-              <span className="text-[9px] px-1 py-0.2 rounded bg-amber-400/20 text-amber-400 font-extrabold uppercase tracking-wider">
+              <span className="font-mono text-[9px] px-1 py-0.5 rounded-[2px] bg-ec-medium-bg text-ec-medium font-semibold uppercase tracking-wider">
                 PRO
               </span>
             )}
             {count !== null && count > 0 && !isLocked && (
               <span
-                className={`text-[10px] px-1 py-0.2 rounded-[1px] font-mono font-bold ${
-                  isSelected ? 'bg-black text-primary' : 'bg-surfaceElevated text-textMuted'
+                className={`font-mono text-[10px] font-tabular px-1.5 py-0.5 rounded-[2px] ${
+                  isSelected ? 'bg-ec-contrast text-ec-on-contrast' : 'bg-ec-sunken text-ec-ink-3'
                 }`}
               >
                 {count}

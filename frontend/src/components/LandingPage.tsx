@@ -1,76 +1,89 @@
 import React from 'react';
+import { useLenis } from 'lenis/react';
 import {
-  Briefcase,
-  Clock,
-  BrainCircuit,
-  Timer,
-  Sparkles,
-  ShieldCheck,
-  CheckCircle2,
-  Check,
-  ChevronRight,
   ArrowRight,
-  Building2,
-  Search,
-  Zap,
-  BarChart3,
-  Users,
-  Code2,
-  Terminal,
-  FileCheck2,
-  TrendingUp,
+  ArrowUpRight,
+  Sun,
+  Moon,
+  Clock,
   RotateCcw,
-  Rocket,
-  Award,
-  ExternalLink
+  Target,
+  BarChart2,
+  Building2,
+  Check,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useThemeAccent } from '../context/ThemeAccentContext';
 import { sounds } from '../utils/sound';
-import EvilEye from './ui/EvilEye';
 import { openGoogleConsentSettings } from '../utils/consent';
-
-const MacWindowBar: React.FC<{
-  title: string;
-  rightText?: string;
-}> = ({ title, rightText }) => (
-  <div className="w-full px-5 sm:px-8 py-3.5 sm:py-4 border-b border-white/[0.08] bg-white/[0.02] backdrop-blur-md flex items-center justify-between gap-3 relative z-10 select-none">
-    <div className="flex items-center gap-3 sm:gap-4">
-      {/* macOS Traffic Lights */}
-      <div className="flex items-center gap-2 group cursor-pointer" title="macOS Window Controls">
-        <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]/70 shadow-[0_0_8px_rgba(255,95,86,0.35)] flex items-center justify-center text-[8px] text-black/70 font-bold transition-transform group-hover:scale-105">
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity leading-none">✕</span>
-        </span>
-        <span className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]/70 shadow-[0_0_8px_rgba(255,189,46,0.35)] flex items-center justify-center text-[8px] text-black/70 font-bold transition-transform group-hover:scale-105">
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity leading-none">−</span>
-        </span>
-        <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]/70 shadow-[0_0_8px_rgba(39,201,63,0.35)] flex items-center justify-center text-[7px] text-black/70 font-bold transition-transform group-hover:scale-105">
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity leading-none">＋</span>
-        </span>
-      </div>
-
-      <span className="w-px h-3.5 bg-white/15 hidden sm:inline-block" />
-
-      <span className="text-xs font-semibold text-primary tracking-wider uppercase font-mono">
-        {title}
-      </span>
-    </div>
-
-    {rightText && (
-      <span className="text-xs text-textSecondary italic hidden sm:inline-block font-sans">
-        {rightText}
-      </span>
-    )}
-  </div>
-);
-
+import { BrandMark } from './ui/BrandMark';
+import { Button } from './ui/Button';
 
 interface LandingPageProps {
   onGetStarted: () => void;
   onSignIn: () => void;
 }
 
+const COMPANY_TICKER = [
+  { name: 'GOOGLE', count: '142 Q' },
+  { name: 'AMAZON', count: '128 Q' },
+  { name: 'META', count: '96 Q' },
+  { name: 'MICROSOFT', count: '88 Q' },
+  { name: 'APPLE', count: '74 Q' },
+  { name: 'STRIPE', count: '52 Q' },
+  { name: 'UBER', count: '61 Q' },
+  { name: 'BLOOMBERG', count: '84 Q' },
+  { name: 'NETFLIX', count: '43 Q' },
+  { name: 'AIRBNB', count: '39 Q' },
+];
+
+const PIPELINE_STEPS = [
+  {
+    index: '01',
+    title: 'Pick your target company',
+    body: 'Filter 3,399 verified questions by exact recency window — 30 days, 3 months, 6 months, or all time — across 659 engineering teams.',
+    meta: '659 COMPANIES INDEXED',
+  },
+  {
+    index: '02',
+    title: 'Retain with spaced repetition',
+    body: 'Log personal notes, confidence, and optimal trade-offs. EdgeCase surfaces problems right before your recall curve drops.',
+    meta: 'SM-2 REVIEW QUEUE',
+  },
+  {
+    index: '03',
+    title: 'Drill under real clock pressure',
+    body: 'Run timed coding, behavioral, or mixed mock rounds matched to your company difficulty distribution with structured debriefs.',
+    meta: '45:00 TIMED SESSIONS',
+  },
+];
+
+const TOP_COMPANIES_TABLE = [
+  { rank: '01', name: 'Google', questions: 142, recency: '94% active', topPattern: 'Graphs · DP', diff: 'Hard' },
+  { rank: '02', name: 'Amazon', questions: 128, recency: '91% active', topPattern: 'Arrays · Trees', diff: 'Medium' },
+  { rank: '03', name: 'Meta', questions: 96, recency: '93% active', topPattern: 'BFS · Two Pointers', diff: 'Medium' },
+  { rank: '04', name: 'Microsoft', questions: 88, recency: '86% active', topPattern: 'Strings · Design', diff: 'Medium' },
+  { rank: '05', name: 'Stripe', questions: 52, recency: '89% active', topPattern: 'Parsing · Hash Map', diff: 'Hard' },
+  { rank: '06', name: 'Uber', questions: 61, recency: '84% active', topPattern: 'Shortest Path · Heaps', diff: 'Medium' },
+];
+
 export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted, onSignIn }) => {
-  const { isAuthenticated, user, setShowAuthModal } = useAuth();
+  const { isAuthenticated, setShowAuthModal } = useAuth();
+  const { themeMode, toggleThemeMode } = useThemeAccent();
+  const lenis = useLenis();
+
+  const handleAnchorScroll = (e: React.MouseEvent<HTMLAnchorElement>, selector: string) => {
+    e.preventDefault();
+    sounds.playClick();
+    const el = document.querySelector(selector);
+    if (!el) return;
+    if (lenis) {
+      lenis.scrollTo(el as HTMLElement, { offset: -56, duration: 1.05 });
+    } else {
+      const top = el.getBoundingClientRect().top + window.scrollY - 56;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
 
   const handleLaunch = () => {
     sounds.playClick();
@@ -80,667 +93,402 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onGetStarted, onSignIn
       setShowAuthModal(true);
     }
   };
+
   return (
-    <div className="min-h-screen bg-background text-textPrimary flex flex-col font-sans selection:bg-primary/20 selection:text-primary relative overflow-x-hidden">
+    <div className="min-h-screen bg-ec-canvas text-ec-ink flex flex-col font-sans overflow-x-hidden transition-colors duration-150">
+      {/* Calm Architectural Header */}
+      <header className="sticky top-0 z-40 h-14 bg-ec-canvas/95 border-b border-ec-hairline px-5 sm:px-8 lg:px-12">
+        <div className="max-w-[1280px] mx-auto h-full flex items-center justify-between gap-6">
+          <a href="#hero" onClick={(e) => handleAnchorScroll(e, '#hero')} className="flex items-center">
+            <BrandMark showBadge />
+          </a>
 
-      {/* Navigation Header */}
-      <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#080B0F]/60 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          {/* Brand Wordmark */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2">
-              <span className="text-white font-bold text-base tracking-tight font-sans">Cheat Code</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-primary text-white">
-                BETA
-              </span>
-            </div>
-            <span className="text-xs text-textMuted hidden sm:inline">• Technical Interview Platform</span>
-          </div>
-
-          {/* Center Nav Anchors */}
-          <nav className="hidden md:flex items-center gap-7 text-xs text-textSecondary font-medium">
-            <a href="#hero" className="hover:text-primary transition-colors">Overview</a>
-            <a href="#features" className="hover:text-primary transition-colors">Why Cheat Code</a>
-            <a href="#companies" className="hover:text-primary transition-colors">Companies</a>
-            <a href="#how-it-works" className="hover:text-primary transition-colors">Pipeline</a>
-            <a href="#cta" className="hover:text-primary transition-colors">Get Started</a>
+          <nav className="hidden md:flex items-center gap-7 text-[13px] font-medium text-ec-ink-2">
+            <a href="#companies" onClick={(e) => handleAnchorScroll(e, '#companies')} className="hover:text-ec-ink transition-colors">
+              Companies
+            </a>
+            <a href="#pipeline" onClick={(e) => handleAnchorScroll(e, '#pipeline')} className="hover:text-ec-ink transition-colors">
+              Method
+            </a>
+            <a href="#features" onClick={(e) => handleAnchorScroll(e, '#features')} className="hover:text-ec-ink transition-colors">
+              Workspace
+            </a>
+            <a href="#pricing" onClick={(e) => handleAnchorScroll(e, '#pricing')} className="hover:text-ec-ink transition-colors">
+              Access
+            </a>
           </nav>
 
-          {/* Right Action Links */}
-          <div className="flex items-center gap-2 sm:gap-3 text-xs">
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playClick();
+                toggleThemeMode();
+              }}
+              className="w-8 h-8 rounded-ec bg-ec-panel hover:bg-ec-sunken flex items-center justify-center text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer"
+              title={themeMode === 'dark' ? 'Switch to Warm Stone' : 'Switch to Anodized Charcoal'}
+              aria-label="Toggle theme mode"
+            >
+              {themeMode === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
             {isAuthenticated ? (
-              <button
-                onClick={handleLaunch}
-                className="px-4 py-2 rounded-xl bg-primary hover:bg-purple-600 text-white font-semibold shadow-md shadow-primary/20 transition-all flex items-center gap-1.5 cursor-pointer font-sans"
-              >
-                <span>Enter Dashboard</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
+              <Button variant="tactile" size="sm" onClick={handleLaunch}>
+                <span>Open Dashboard</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Button>
             ) : (
               <>
                 <button
+                  type="button"
                   onClick={() => {
                     sounds.playClick();
                     onSignIn();
                   }}
-                  className="px-3.5 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-white hover:text-primary transition-colors cursor-pointer hidden sm:block font-medium"
+                  className="hidden sm:inline-flex items-center px-3 h-8 rounded-ec text-[13px] font-medium text-ec-ink-2 hover:text-ec-ink hover:bg-ec-sunken/70 transition-colors cursor-pointer"
                 >
-                  Sign In
+                  Sign in
                 </button>
-                <button
-                  onClick={handleLaunch}
-                  className="px-4 py-2 rounded-xl bg-primary hover:bg-purple-600 text-white font-semibold shadow-md shadow-primary/20 transition-all flex items-center gap-1.5 cursor-pointer font-sans"
-                >
-                  <span>Launch Platform</span>
-                  <ChevronRight className="w-4 h-4" />
-                </button>
+                <Button variant="tactile" size="sm" onClick={handleLaunch}>
+                  <span>Start Preparing</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </Button>
               </>
             )}
           </div>
         </div>
       </header>
 
-      {/* Fixed GPU-Accelerated Background Canvas with EvilEye */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <EvilEye
-          eyeColor="#7C3AED"
-          intensity={1.5}
-          pupilSize={0.6}
-          irisWidth={0.25}
-          glowIntensity={0.35}
-          scale={0.8}
-          noiseScale={1.0}
-          pupilFollow={1.0}
-          flameSpeed={1.0}
-          backgroundColor="#000000"
-        />
+      {/* HERO SECTION */}
+      <section id="hero" className="relative px-5 sm:px-8 lg:px-12 pt-12 sm:pt-16 lg:pt-20 pb-14 lg:pb-20">
+        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Copy Column */}
+          <div className="lg:col-span-6 space-y-7">
+            <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ec-ink-2">
+              <span className="w-2 h-2 rounded-full bg-ec-accent" />
+              <span>659 Companies · 3,399 Verified Questions</span>
+            </div>
+
+            <h1 className="text-[42px] sm:text-[56px] lg:text-[64px] font-bold text-ec-ink leading-[1.02] tracking-[-0.04em]">
+              Know what they ask.
+              <br />
+              Master every{' '}
+              <span className="font-serif italic font-normal text-[1.12em] text-ec-accent tracking-[-0.01em] whitespace-nowrap">
+                edge case.
+              </span>
+            </h1>
+
+            <p className="text-base sm:text-[17px] text-ec-ink-2 leading-relaxed max-w-lg">
+              Company-wise technical interview intelligence, spaced-repetition review queues, and timed mock rounds — crafted like an engineering field manual, not a noisy grind tracker.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <Button variant="tactile" size="lg" onClick={handleLaunch}>
+                <span>{isAuthenticated ? 'Enter Dashboard' : 'Start Preparing'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </Button>
+              <a
+                href="#companies"
+                onClick={(e) => handleAnchorScroll(e, '#companies')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-ec border border-ec-hairline-strong text-sm font-semibold text-ec-ink hover:bg-ec-sunken/70 transition-colors"
+              >
+                <Building2 className="w-4 h-4 text-ec-ink-2" />
+                <span>Explore Index</span>
+              </a>
+            </div>
+
+            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-ec-hairline max-w-md font-tabular">
+              <div>
+                <p className="font-mono text-xl sm:text-2xl font-semibold text-ec-ink">659</p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ec-ink-3 mt-0.5">
+                  Companies
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-xl sm:text-2xl font-semibold text-ec-ink">3,399</p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ec-ink-3 mt-0.5">
+                  Questions
+                </p>
+              </div>
+              <div>
+                <p className="font-mono text-xl sm:text-2xl font-semibold text-ec-accent">30D</p>
+                <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-ec-ink-3 mt-0.5">
+                  Recency Signal
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Editorial Plate — Daylight <-> Late-Night Desk-Lamp Animation */}
+          <div className="lg:col-span-6">
+            <figure
+              className={`rounded-ec-md overflow-hidden bg-ec-contrast border border-ec-contrast-border transition-colors duration-700 ${
+                themeMode === 'dark' ? 'ec-plate-night' : 'ec-plate-day'
+              }`}
+            >
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-ec-panel transition-colors duration-700">
+                {/* Base studio photo with smooth exposure & contrast shift */}
+                <img
+                  src="/images/landing/swiss-lab-hero.jpg"
+                  alt="EdgeCase drafting desk with binary tree diagram and mechanical timer"
+                  className="ec-plate-img w-full h-full object-cover select-none"
+                />
+
+                {/* Light mode: warm stone glaze + slow drifting morning sunbeam */}
+                <div className="ec-plate-stone-wash absolute inset-0 pointer-events-none" />
+                <div className="ec-plate-sunbeam absolute -inset-y-1/2 -left-1/4 w-[70%] pointer-events-none" />
+
+                {/* Dark mode: deep charcoal vignette melting edges + breathing warm desk-lamp cone */}
+                <div className="ec-plate-vignette absolute inset-0 pointer-events-none" />
+                <div className="ec-plate-lamp absolute inset-0 pointer-events-none" />
+
+                {/* Dark mode: subtle orange focus glow pulsing on the circled edge-case node */}
+                <div
+                  className="ec-plate-node-glow absolute w-24 h-24 rounded-full pointer-events-none -translate-x-1/2 -translate-y-1/2"
+                  style={{ left: '68.5%', top: '57.5%' }}
+                />
+              </div>
+              <figcaption className="px-4 py-3 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.07em] text-ec-on-contrast bg-ec-contrast">
+                <span>
+                  FIG. 01 — Binary Tree Edge Case /{' '}
+                  <span className="text-ec-contrast-muted">
+                    {themeMode === 'dark' ? 'Night Study' : 'Timed Drill'}
+                  </span>
+                </span>
+                <span className="text-ec-accent shrink-0 font-tabular">45:00</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* KINETIC CHARCOAL COMPANY TICKER */}
+      <div className="w-full bg-ec-contrast text-ec-on-contrast border-y border-ec-contrast-border overflow-hidden py-3.5 select-none">
+        <div className="ec-marquee-track flex items-center gap-10 px-6">
+          {[...COMPANY_TICKER, ...COMPANY_TICKER].map((co, idx) => (
+            <span
+              key={`${co.name}-${idx}`}
+              className="inline-flex items-center gap-3 font-mono text-xs tracking-[0.09em] whitespace-nowrap"
+            >
+              <span className="text-ec-on-contrast font-medium">{co.name}</span>
+              <span className="text-ec-contrast-muted font-tabular">{co.count}</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-ec-accent" />
+            </span>
+          ))}
+        </div>
       </div>
 
-      {/* Main Narrative Canvas */}
-      <main className="flex-1 relative z-10 py-6 sm:py-10 px-4 sm:px-6">
-        <div className="max-w-7xl mx-auto flex flex-col gap-8 sm:gap-12">
-          
-          {/* SECTION 1: HERO & PRODUCT OVERVIEW (MacBook Window Frame) */}
-          <section
-            id="hero"
-            className="rounded-2xl sm:rounded-3xl border border-white/[0.08] bg-[#080B0F]/40 relative overflow-hidden backdrop-blur-md shadow-2xl flex flex-col justify-between"
-          >
-            <MacWindowBar
-              title="Intelligent Interview Preparation"
-              rightText="From Preparation to Opportunity ↗"
-            />
-
-            {/* Inner Content Area */}
-            <div className="p-6 sm:p-10 lg:p-12 pt-6 sm:pt-8 flex flex-col justify-between flex-1 relative z-10">
-              {/* Internal 2-Column Hero */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
-              {/* Left Column: Headline, Description & CTAs */}
-              <div className="lg:col-span-6 xl:col-span-7 flex flex-col justify-center space-y-6">
-                <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08] font-sans">
-                  Know what <br />
-                  they ask. <br />
-                  <span className="text-primary tracking-normal">Be ready when it counts.</span>
-                </h1>
-
-                <p className="text-sm sm:text-base text-textSecondary leading-relaxed max-w-xl font-sans">
-                  Track verified, company-tagged coding questions, see recency trends, practice with spaced repetition, and simulate timed mock interviews — all in one modern SaaS workspace.
-                </p>
-
-                {/* Dual CTAs */}
-                <div className="flex flex-wrap items-center gap-3 pt-1">
-                  <button
-                    onClick={handleLaunch}
-                    className="px-6 py-3.5 rounded-xl bg-primary hover:bg-purple-600 text-white text-sm font-semibold tracking-wide shadow-lg shadow-primary/20 transition-all flex items-center gap-2 cursor-pointer font-sans"
-                  >
-                    <span>{isAuthenticated ? 'Enter Dashboard' : 'Get Started'}</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                  <a
-                    href="#companies"
-                    className="px-5 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-white hover:text-primary text-sm font-semibold transition-colors flex items-center gap-2 font-sans"
-                  >
-                    <Building2 className="w-4 h-4 text-primary" />
-                    <span>Explore Companies</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-textMuted" />
-                  </a>
-                </div>
-
-                {/* Small Verified Caption */}
-                <div className="text-xs text-textMuted tracking-wider uppercase pt-1 font-medium">
-                  Real Questions • Real Patterns • Real Progress
-                </div>
-              </div>
-
-              {/* Right Column: 3D TECH INTELLIGENCE ILLUSTRATION */}
-              <div className="lg:col-span-6 xl:col-span-5 w-full flex items-center justify-center">
-                <div className="relative w-full max-w-xl mx-auto flex items-center justify-center group">
-                  {/* Ambient Purple Glow */}
-                  <div className="absolute inset-0 bg-purple-600/30 rounded-full blur-3xl pointer-events-none -z-10" />
-                  <img
-                    src="/images/landing/hero-illustration.webp"
-                    alt="Cheat Code Technical Interview Platform"
-                    className="w-full h-auto object-contain drop-shadow-[0_25px_60px_rgba(168,85,247,0.40)] select-none transition-transform duration-500 hover:scale-[1.03]"
-                  />
-                </div>
-              </div>
+      {/* SECTION: 3-COLUMN FEATURE ROW */}
+      <section id="features" className="scroll-mt-14 px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-ec-hairline">
+        <div className="max-w-[1280px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 md:divide-x divide-ec-hairline">
+          <div className="md:pr-10 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ec-accent">
+              <BarChart2 className="w-4 h-4" />
+              <span>01 · Signal</span>
             </div>
-
-            {/* 3 Feature Callouts */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8 border-t border-white/[0.06] mt-8 relative z-10">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                  <Search className="w-4 h-4 text-primary" />
-                  <span>Company Insights</span>
-                </div>
-                <p className="text-xs text-textSecondary leading-normal">
-                  See patterns and focus on what really matters.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                  <Zap className="w-4 h-4 text-primary" />
-                  <span>Smarter Practice</span>
-                </div>
-                <p className="text-xs text-textSecondary leading-normal">
-                  Spaced repetition and active retention tracking.
-                </p>
-              </div>
-              <div className="space-y-1">
-                <div className="flex items-center gap-2 text-xs font-semibold text-white">
-                  <BarChart3 className="w-4 h-4 text-primary" />
-                  <span>Real Interview Mode</span>
-                </div>
-                <p className="text-xs text-textSecondary leading-normal">
-                  Timed mocks, company sets, and telemetry.
-                </p>
-              </div>
-            </div>
+            <h2 className="text-xl font-bold text-ec-ink tracking-[-0.02em]">
+              Company Frequency Index
+            </h2>
+            <p className="text-sm text-ec-ink-2 leading-relaxed">
+              Stop solving random problems. Rank exact questions asked by your target team over the last 30 days, 3 months, or 6 months with cross-company overlap.
+            </p>
           </div>
-        </section>
 
-          {/* SECTION 2: WHY CHEAT CODE? (MacBook Window Frame) */}
-          <section
-            id="features"
-            className="rounded-2xl sm:rounded-3xl border border-white/[0.08] bg-[#080B0F]/40 backdrop-blur-md relative overflow-hidden shadow-2xl flex flex-col justify-between"
-          >
-            <MacWindowBar
-              title="Why Cheat Code? • Capabilities"
-              rightText="Discipline Creates Opportunities ↗"
-            />
-
-            <div className="p-6 sm:p-10 lg:p-12 pt-6 sm:pt-8 flex flex-col justify-between flex-1 relative z-10">
-              <div>
-                <h2 className="text-2xl sm:text-4xl font-bold font-sans text-white leading-snug">
-                  Built for serious <span className="text-primary">problem solvers.</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-textSecondary max-w-2xl mt-2 font-sans">
-                  Everything you need to systematically prepare for technical interviews at top engineering companies.
-                </p>
-              </div>
-
-              {/* 4 Feature Cards Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-8 mt-4">
-                <div className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] backdrop-blur-sm space-y-2 hover:border-purple-500/40 transition-all">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <Building2 className="w-4 h-4 text-primary" />
-                    <span>Company-wise Questions</span>
-                  </div>
-                  <p className="text-xs text-textSecondary leading-relaxed">
-                    Curated and verified questions from 659+ companies.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] backdrop-blur-sm space-y-2 hover:border-purple-500/40 transition-all">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <Clock className="w-4 h-4 text-primary" />
-                    <span>Recency Tracking</span>
-                  </div>
-                  <p className="text-xs text-textSecondary leading-relaxed">
-                    Focus on what's being asked in current interview loops.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] backdrop-blur-sm space-y-2 hover:border-purple-500/40 transition-all">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <BrainCircuit className="w-4 h-4 text-primary" />
-                    <span>Spaced Repetition</span>
-                  </div>
-                  <p className="text-xs text-textSecondary leading-relaxed">
-                    Remember core algorithmic patterns when you need them.
-                  </p>
-                </div>
-
-                <div className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] backdrop-blur-sm space-y-2 hover:border-purple-500/40 transition-all">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-white">
-                    <Timer className="w-4 h-4 text-primary" />
-                    <span>Mock Interviews</span>
-                  </div>
-                  <p className="text-xs text-textSecondary leading-relaxed">
-                    Simulate real interviews with live countdown timers.
-                  </p>
-                </div>
-              </div>
+          <div className="md:px-10 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ec-accent">
+              <RotateCcw className="w-4 h-4" />
+              <span>02 · Retention</span>
             </div>
-          </section>
-
-          {/* SECTION 3: TRUSTED BY QUESTIONS FROM TOP COMPANIES (MacBook Window Frame) */}
-          <section
-            id="companies"
-            className="rounded-2xl sm:rounded-3xl border border-white/[0.08] bg-[#080B0F]/40 backdrop-blur-md shadow-2xl relative overflow-hidden flex flex-col justify-between"
-          >
-            <MacWindowBar
-              title="Verified Company Intelligence • 659+ Teams"
-              rightText="Direct Question Mapping ↗"
-            />
-
-            <div className="p-6 sm:p-10 lg:p-12 pt-6 sm:pt-8 flex flex-col justify-between flex-1 relative z-10 space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/[0.06] pb-4">
-                <div>
-                  <span className="text-xs font-semibold text-primary tracking-wider uppercase">
-                    VERIFIED COMPANY INTELLIGENCE
-                  </span>
-                  <h2 className="text-xl sm:text-2xl font-bold font-sans text-white mt-1">
-                    Questions Mapped Directly to <span className="text-primary">Top Tech Teams</span>
-                  </h2>
-                </div>
-                <span className="text-xs text-textSecondary italic hidden sm:inline-block self-end">
-                  Real interview questions indexed from verified public sources.
-                </span>
-              </div>
-
-              {/* Native Cyber Graphic Banner: Top Tech Company Logos and Names */}
-              <div
-                onClick={handleLaunch}
-                className="group relative rounded-2xl border border-white/[0.12] bg-gradient-to-b from-[#0B0E14] via-[#090C12] to-[#06080C] p-6 sm:p-8 lg:p-10 shadow-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:border-primary/50 hover:shadow-primary/10"
-              >
-                {/* Cyber Grid Lines Background */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:32px_32px] pointer-events-none" />
-
-                {/* Subtle Ambient Radial Glow */}
-                <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-primary/10 blur-3xl pointer-events-none rounded-full" />
-
-                <div className="relative z-10 space-y-8 sm:space-y-10">
-                  {/* Terminal Header */}
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2 text-[#EAB308] font-mono text-xs sm:text-sm font-semibold tracking-wider">
-                      <span>&gt;</span>
-                      <span>TRUSTED BY QUESTIONS FROM TOP COMPANIES</span>
-                    </div>
-                    <h3 className="text-white font-mono font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-wider">
-                      659+ COMPANIES INDEXED
-                    </h3>
-                  </div>
-
-                  {/* Row 1: Google, amazon, Microsoft, Meta, Uber */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 items-center justify-items-center">
-                    {/* Google */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex items-center py-2">
-                      <span className="font-sans font-bold text-2xl sm:text-3xl tracking-tight">
-                        <span className="text-[#4285F4]">G</span>
-                        <span className="text-[#EA4335]">o</span>
-                        <span className="text-[#FBBC05]">o</span>
-                        <span className="text-[#4285F4]">g</span>
-                        <span className="text-[#34A853]">l</span>
-                        <span className="text-[#EA4335]">e</span>
-                      </span>
-                    </div>
-
-                    {/* Amazon */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex flex-col items-center justify-center py-2">
-                      <span className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-none font-sans">
-                        amazon
-                      </span>
-                      <svg className="w-16 sm:w-20 h-3 text-[#FF9900] -mt-0.5" viewBox="0 0 100 22" fill="none">
-                        <path
-                          d="M8 8C35 22 75 22 92 8"
-                          stroke="#FF9900"
-                          strokeWidth="3.5"
-                          strokeLinecap="round"
-                        />
-                        <path
-                          d="M84 4L94 9L88 16Z"
-                          fill="#FF9900"
-                        />
-                      </svg>
-                    </div>
-
-                    {/* Microsoft */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex items-center justify-center gap-2.5 py-2">
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 grid grid-cols-2 gap-0.5 shrink-0">
-                        <div className="bg-[#F25022] rounded-[1px]" />
-                        <div className="bg-[#7FBA00] rounded-[1px]" />
-                        <div className="bg-[#00A4EF] rounded-[1px]" />
-                        <div className="bg-[#FFB900] rounded-[1px]" />
-                      </div>
-                      <span className="text-xl sm:text-2xl font-semibold text-white tracking-tight font-sans">
-                        Microsoft
-                      </span>
-                    </div>
-
-                    {/* Meta */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex items-center justify-center gap-2.5 py-2">
-                      <svg className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                          fill="#0081FB"
-                          d="M16.995 6C14.622 6 13.107 7.227 12 8.358C10.893 7.227 9.378 6 7.005 6C3.768 6 1 8.788 1 12.278C1 15.767 3.768 18.555 7.005 18.555C9.645 18.555 11.082 16.993 12 15.688C12.918 16.993 14.355 18.555 16.995 18.555C20.232 18.555 23 15.767 23 12.278C23 8.788 20.232 6 16.995 6ZM7.005 16.273C4.94 16.273 3.327 14.432 3.327 12.278C3.327 10.123 4.94 8.282 7.005 8.282C9.07 8.282 10.457 10.23 11.272 11.666C10.442 13.344 9.172 16.273 7.005 16.273ZM16.995 16.273C14.93 16.273 13.66 13.344 12.83 11.666C13.645 10.23 15.032 8.282 17.097 8.282C19.162 8.282 20.775 10.123 20.775 12.278C20.775 14.432 19.06 16.273 16.995 16.273Z"
-                        />
-                      </svg>
-                      <span className="text-xl sm:text-2xl font-bold text-white tracking-tight font-sans">
-                        Meta
-                      </span>
-                    </div>
-
-                    {/* Uber */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex items-center justify-center py-2">
-                      <span className="text-2xl sm:text-3xl font-bold text-white tracking-tight font-sans">
-                        Uber
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Row 2: Adobe, Apple, NETFLIX, Flipkart, Codeforces */}
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 sm:gap-8 items-center justify-items-center">
-                    {/* Adobe */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex items-center justify-center gap-2.5 py-2">
-                      <svg className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-[#ED2224]" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M13.966 22h3.044L24 2H16.633l-2.667 7.027zm-3.932 0H6.99L0 2h7.367l2.667 7.027zM12 11.516l2.167 5.75H9.833z"/>
-                      </svg>
-                      <span className="text-xl sm:text-2xl font-bold text-white tracking-tight font-sans">
-                        Adobe
-                      </span>
-                    </div>
-
-                    {/* Apple */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex items-center justify-center gap-2.5 py-2">
-                      <svg className="w-5 h-5 sm:w-6 sm:h-6 shrink-0 text-white fill-current" viewBox="0 0 170 170">
-                        <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.16-1.9-14.42-6.08-3.69-3.04-7.6-7.85-11.75-14.43-6.52-10.4-11.5-22.37-14.94-35.91-3.44-13.55-5.16-26.06-5.16-37.53 0-14.54 3.73-26.69 11.2-36.46 7.47-9.76 16.89-14.73 28.26-14.92 5.06 0 10.46 1.34 16.2 4.02 5.74 2.68 9.61 4.07 11.61 4.17 1.83 0 5.86-1.46 12.09-4.39 6.23-2.92 11.67-4.24 16.32-3.95 12.39.78 22.3 5.48 29.74 14.1-10.88 6.64-16.17 15.76-15.86 27.35.31 9.4 3.99 17.29 11.04 23.68 7.05 6.39 15.34 10.02 24.87 10.89-2.22 6.94-4.87 14.1-7.94 21.46zM119.22 31.84c0-7.39 2.65-14.28 7.95-20.67 5.3-6.39 11.78-10.37 19.45-11.95.2 1.4.3 2.7.3 3.9 0 7.39-2.82 14.37-8.47 20.94-5.65 6.57-12.28 10.48-19.89 11.73-.2-1.3-.34-2.61-.34-3.95z"/>
-                      </svg>
-                      <span className="text-xl sm:text-2xl font-semibold text-white tracking-tight font-sans">
-                        Apple
-                      </span>
-                    </div>
-
-                    {/* NETFLIX */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex items-center justify-center py-2">
-                      <span className="text-2xl sm:text-3xl font-black text-[#E50914] tracking-widest uppercase font-sans">
-                        NETFLIX
-                      </span>
-                    </div>
-
-                    {/* Flipkart */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex items-center justify-center gap-2.5 py-2">
-                      <div className="w-6 h-7 sm:w-7 sm:h-8 rounded bg-white p-0.5 flex flex-col items-center justify-center relative shadow-sm shrink-0">
-                        <div className="w-2.5 h-1 border-t-2 border-l-2 border-r-2 border-zinc-500 rounded-t-sm -mt-1 mb-0.5" />
-                        <span className="text-[#2874F0] font-black text-sm sm:text-base italic leading-none font-sans">
-                          f
-                        </span>
-                        <div className="absolute -bottom-0.5 right-0.5 flex gap-0.5">
-                          <div className="w-1.5 h-0.5 bg-[#FFE500] rounded-full" />
-                        </div>
-                      </div>
-                      <span className="text-xl sm:text-2xl font-bold text-white tracking-tight font-sans italic">
-                        Flipkart
-                      </span>
-                    </div>
-
-                    {/* Codeforces */}
-                    <div className="transition-transform duration-200 hover:scale-105 select-none inline-flex items-center justify-center gap-2.5 py-2">
-                      <div className="flex items-end gap-1 h-6 shrink-0">
-                        <div className="w-1.5 h-3.5 bg-[#318CE7] rounded-sm" />
-                        <div className="w-1.5 h-6 bg-[#FFD700] rounded-sm" />
-                        <div className="w-1.5 h-4.5 bg-[#E53935] rounded-sm" />
-                      </div>
-                      <span className="text-xl sm:text-2xl font-semibold text-white tracking-tight font-sans">
-                        Codeforces
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Bottom Right "... and many more" */}
-                  <div className="flex justify-end pt-2 pr-2">
-                    <span className="text-xs sm:text-sm text-zinc-400 italic font-sans group-hover:text-primary transition-colors">
-                      ... and many more
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Creators Quote */}
-              <div className="pt-4 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-                <span className="text-textSecondary italic text-center sm:text-left">
-                  "Built to help students and engineers crack technical interviews — one verified question at a time."
-                </span>
-                <span className="text-primary shrink-0 font-semibold">
-                  — Bismeet &amp; Abhinav Sharma, Creators
-                </span>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 4: HOW IT WORKS PIPELINE (MacBook Window Frame) */}
-          <section
-            id="how-it-works"
-            className="rounded-2xl sm:rounded-3xl border border-white/[0.08] bg-[#080B0F]/40 backdrop-blur-md shadow-2xl relative overflow-hidden flex flex-col justify-between"
-          >
-            <MacWindowBar
-              title="How It Works • Preparation Pipeline"
-              rightText="Same Questions. Smarter Preparation ↗"
-            />
-
-            <div className="p-6 sm:p-10 lg:p-12 pt-6 sm:pt-8 flex flex-col justify-between flex-1 relative z-10 space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-white/[0.06] pb-4">
-                <div>
-                  <span className="text-xs font-semibold text-primary tracking-wider uppercase">
-                    Execution Strategy
-                  </span>
-                  <h2 className="text-2xl sm:text-3xl font-bold font-sans text-white mt-1">
-                    Your journey from questions to{' '}
-                    <span className="text-primary">opportunities</span>
-                  </h2>
-                </div>
-                <span className="text-xs text-textSecondary italic hidden md:inline-block self-end">
-                  5-Stage Continuous Feedback Loop
-                </span>
-              </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 pt-2">
-              <div className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] backdrop-blur-sm flex flex-col justify-between space-y-3 transition-all">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/30 text-primary flex items-center justify-center font-bold text-xs font-mono">
-                  1
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                    <Building2 className="w-3.5 h-3.5 text-primary" />
-                    <span>Index Companies</span>
-                  </h4>
-                  <p className="text-xs text-textSecondary mt-1 leading-relaxed">
-                    We index verified questions from public interview reports across 659+ tech firms.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] backdrop-blur-sm flex flex-col justify-between space-y-3 transition-all">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/30 text-primary flex items-center justify-center font-bold text-xs font-mono">
-                  2
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                    <FileCheck2 className="w-3.5 h-3.5 text-primary" />
-                    <span>Parse &amp; Verify</span>
-                  </h4>
-                  <p className="text-xs text-textSecondary mt-1 leading-relaxed">
-                    Clean, tag, and verify questions with metadata (company, topic, date).
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] backdrop-blur-sm flex flex-col justify-between space-y-3 transition-all">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/30 text-primary flex items-center justify-center font-bold text-xs font-mono">
-                  3
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                    <TrendingUp className="w-3.5 h-3.5 text-primary" />
-                    <span>Track &amp; Analyze</span>
-                  </h4>
-                  <p className="text-xs text-textSecondary mt-1 leading-relaxed">
-                    Identify patterns, frequency trends, and recency across companies.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] backdrop-blur-sm flex flex-col justify-between space-y-3 transition-all">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/30 text-primary flex items-center justify-center font-bold text-xs font-mono">
-                  4
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                    <RotateCcw className="w-3.5 h-3.5 text-primary" />
-                    <span>Practice Smarter</span>
-                  </h4>
-                  <p className="text-xs text-textSecondary mt-1 leading-relaxed">
-                    Use spaced repetition and take mock interviews with real constraints.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-5 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] backdrop-blur-sm flex flex-col justify-between space-y-3 transition-all">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/30 text-primary flex items-center justify-center font-bold text-xs font-mono">
-                  5
-                </div>
-                <div>
-                  <h4 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                    <Rocket className="w-3.5 h-3.5 text-primary" />
-                    <span>Get Offer Ready</span>
-                  </h4>
-                  <p className="text-xs text-textSecondary mt-1 leading-relaxed">
-                    Build confidence and crack your next top tier technical opportunity.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Pipeline Footer */}
-            <div className="pt-4 border-t border-white/[0.06]">
-              <div className="flex items-center justify-between text-xs font-semibold text-textMuted tracking-wider uppercase mb-2">
-                <span className="text-purple-400">Collect</span>
-                <span>Process</span>
-                <span>Analyze</span>
-                <span>Practice</span>
-                <span className="text-purple-400">Succeed</span>
-              </div>
-              <div className="w-full h-1 bg-white/[0.06] rounded-full overflow-hidden flex items-center">
-                <div className="w-full h-full bg-gradient-to-r from-[#7C3AED] via-purple-500 to-indigo-400 shadow-[0_0_12px_rgba(124,58,237,0.6)]" />
-              </div>
-            </div>
+            <h2 className="text-xl font-bold text-ec-ink tracking-[-0.02em]">
+              Spaced Repetition Queue
+            </h2>
+            <p className="text-sm text-ec-ink-2 leading-relaxed">
+              Save insights, complexity notes, and confidence ratings inside your problem notebook. EdgeCase schedules reviews before hard patterns fade.
+            </p>
           </div>
-        </section>
 
-          {/* SECTION 5: FINAL CTA (MacBook Window Frame) */}
-          <section
-            id="cta"
-            className="rounded-2xl sm:rounded-3xl border border-white/[0.08] bg-[#080B0F]/40 backdrop-blur-md shadow-2xl relative overflow-hidden min-h-[380px] flex flex-col justify-between"
-          >
-            <MacWindowBar
-              title="Get Started • Cheat Code Platform"
-              rightText="Instant Access • Zero Paywalls ↗"
-            />
-
-            <div className="p-6 sm:p-10 lg:p-12 pt-6 sm:pt-8 flex flex-col justify-between flex-1 relative z-10">
-              <div className="max-w-2xl">
-                <span className="text-xs font-semibold text-primary tracking-wider uppercase">
-                  Ready to Start?
-                </span>
-                <h2 className="text-3xl sm:text-5xl font-bold font-sans text-white leading-tight mt-2">
-                  Turn questions into <span className="text-primary">opportunities.</span>
-                </h2>
-                <p className="text-xs sm:text-sm text-textSecondary mt-3 leading-relaxed font-sans">
-                  Join the developer community. Track, practice, and get one step closer to your target role. Built for serious problem solvers.
-                </p>
-              </div>
-
-              <div className="space-y-6 pt-6">
-                <div>
-                  <button
-                    onClick={handleLaunch}
-                    className="w-full sm:w-auto px-8 py-4 rounded-xl bg-primary hover:bg-purple-600 text-white text-sm sm:text-base font-semibold tracking-wide shadow-lg shadow-primary/20 transition-all flex items-center justify-center gap-2 cursor-pointer font-sans"
-                  >
-                    <span>{isAuthenticated ? 'Enter Dashboard' : 'Launch Cheat Code'}</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {/* 4 Trust Badges */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/[0.08] text-xs text-textSecondary">
-                  <div className="flex items-center gap-2">
-                    <ShieldCheck className="w-4 h-4 text-primary shrink-0" />
-                    <span>Free to use</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Code2 className="w-4 h-4 text-primary shrink-0" />
-                    <span>Curated Practice</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Users className="w-4 h-4 text-primary shrink-0" />
-                    <span>Community driven</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-primary shrink-0" />
-                    <span>Built for students</span>
-                  </div>
-                </div>
-              </div>
+          <div className="md:pl-10 space-y-3">
+            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-ec-accent">
+              <Clock className="w-4 h-4" />
+              <span>03 · Composure</span>
             </div>
-          </section>
-
+            <h2 className="text-xl font-bold text-ec-ink tracking-[-0.02em]">
+              Timed Mock Simulator
+            </h2>
+            <p className="text-sm text-ec-ink-2 leading-relaxed">
+              Simulate realistic coding, behavioral, and mixed rounds under a live clock, complete with post-session debriefs and speed benchmarks.
+            </p>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* SECTION: COMPANY FREQUENCY SAMPLE TABLE */}
+      <section id="companies" className="scroll-mt-14 px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-ec-hairline">
+        <div className="max-w-[1280px] mx-auto space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ec-ink-3">
+                Index Preview
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-bold text-ec-ink tracking-[-0.03em]">
+                High-signal teams,{' '}
+                <span className="font-serif italic font-normal text-ec-ink-2">sorted by recency.</span>
+              </h2>
+            </div>
+            <Button variant="outline" size="sm" onClick={handleLaunch}>
+              <span>Browse all 659 companies</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Button>
+          </div>
+
+          <div className="rounded-ec-md bg-ec-panel overflow-x-auto">
+            <table className="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr className="border-b border-ec-hairline font-mono text-[11px] uppercase tracking-[0.06em] text-ec-ink-3">
+                  <th className="py-3 px-5 font-medium w-16">Rank</th>
+                  <th className="py-3 px-5 font-medium">Company</th>
+                  <th className="py-3 px-5 font-medium">Verified Q</th>
+                  <th className="py-3 px-5 font-medium">Top Patterns</th>
+                  <th className="py-3 px-5 font-medium">Recency</th>
+                  <th className="py-3 px-5 font-medium text-right">Bar</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ec-hairline text-sm">
+                {TOP_COMPANIES_TABLE.map((row) => (
+                  <tr
+                    key={row.name}
+                    onClick={handleLaunch}
+                    className="h-12 hover:bg-ec-sunken/50 transition-colors cursor-pointer"
+                  >
+                    <td className="px-5 font-mono text-xs text-ec-ink-3 font-tabular">{row.rank}</td>
+                    <td className="px-5 font-semibold text-ec-ink">{row.name}</td>
+                    <td className="px-5 font-mono text-xs text-ec-ink font-tabular">{row.questions}</td>
+                    <td className="px-5 text-xs text-ec-ink-2">{row.topPattern}</td>
+                    <td className="px-5 font-mono text-xs text-ec-ink-2 font-tabular">{row.recency}</td>
+                    <td className="px-5 text-right">
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-xs font-medium ${
+                          row.diff === 'Hard' ? 'text-ec-hard' : 'text-ec-medium'
+                        }`}
+                      >
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${
+                            row.diff === 'Hard' ? 'bg-ec-hard' : 'bg-ec-medium'
+                          }`}
+                        />
+                        {row.diff}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION: PIPELINE */}
+      <section id="pipeline" className="scroll-mt-14 px-5 sm:px-8 lg:px-12 py-16 lg:py-20 border-b border-ec-hairline">
+        <div className="max-w-[1280px] mx-auto space-y-10">
+          <div className="space-y-1.5">
+            <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ec-ink-3">
+              The Method
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-ec-ink tracking-[-0.03em]">
+              Three steps from prep{' '}
+              <span className="font-serif italic font-normal text-ec-ink-2">to offer.</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PIPELINE_STEPS.map((step) => (
+              <div key={step.index} className="rounded-ec-md bg-ec-panel p-6 flex flex-col justify-between gap-8">
+                <div className="space-y-3">
+                  <p className="font-mono text-xs text-ec-accent font-semibold tracking-[0.08em]">
+                    STEP {step.index}
+                  </p>
+                  <h3 className="text-lg font-bold text-ec-ink tracking-[-0.02em]">{step.title}</h3>
+                  <p className="text-sm text-ec-ink-2 leading-relaxed">{step.body}</p>
+                </div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.07em] text-ec-ink-3 pt-4 border-t border-ec-hairline">
+                  {step.meta}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION: FINAL CHARCOAL CTA MODULE */}
+      <section id="pricing" className="scroll-mt-14 px-5 sm:px-8 lg:px-12 py-16 lg:py-20">
+        <div className="max-w-[1280px] mx-auto">
+          <div className="rounded-ec-md bg-ec-contrast text-ec-on-contrast p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+            <div className="space-y-3 max-w-xl">
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-ec-accent">
+                Free to start · Warm Stone &amp; Dark Modes Included
+              </p>
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-[-0.03em] leading-tight">
+                Stop grinding blind.{' '}
+                <span className="font-serif italic font-normal text-ec-contrast-muted">
+                  Prepare with signal.
+                </span>
+              </h2>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-2 text-xs text-ec-contrast-muted font-sans">
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-ec-accent" />
+                  3,399 verified questions
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-ec-accent" />
+                  Multi-language solutions
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Check className="w-3.5 h-3.5 text-ec-accent" />
+                  Spaced repetition &amp; mocks
+                </span>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={handleLaunch}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-ec bg-ec-accent text-ec-on-accent font-sans font-semibold text-sm hover:bg-ec-accent-hover transition-colors cursor-pointer"
+              >
+                <Target className="w-4 h-4" />
+                <span>{isAuthenticated ? 'Go to Dashboard' : 'Create Free Account'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Footer */}
-      <footer className="border-t border-white/[0.08] bg-[#080B0F]/60 backdrop-blur-md py-8 px-4 sm:px-6 relative z-10 text-xs text-textMuted">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 flex-wrap text-center md:text-left">
-            <span className="text-white font-bold">Cheat Code</span>
-            <span>•</span>
-            <span>659 Companies • 3,399 Questions</span>
-            <span className="hidden sm:inline">•</span>
-            <span className="text-textSecondary">Created by Abhinav Sharma &amp; Bismeet</span>
+      <footer className="mt-auto border-t border-ec-hairline px-5 sm:px-8 lg:px-12 py-6">
+        <div className="max-w-[1280px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ec-ink-3 font-sans">
+          <div className="flex items-center gap-3">
+            <BrandMark size="sm" />
+            <span>·</span>
+            <span className="font-mono text-[11px]">edgecase.cheat-code.in</span>
           </div>
-
-          <div className="flex items-center gap-3.5 text-xs flex-wrap justify-center md:justify-end">
-            <button
-              onClick={handleLaunch}
-              className="text-textSecondary hover:text-primary transition-colors cursor-pointer"
-            >
-              Dashboard
-            </button>
-            <span>•</span>
-            <a href="#companies" className="text-textSecondary hover:text-primary transition-colors">
-              Companies
+          <div className="flex items-center gap-5">
+            <a href="/privacy" className="hover:text-ec-ink transition-colors">
+              Privacy
             </a>
-            <span>•</span>
-            <a href="/privacy" className="text-textSecondary hover:text-primary transition-colors">
-              Privacy Policy
+            <a href="/terms" className="hover:text-ec-ink transition-colors">
+              Terms
             </a>
-            <span>•</span>
-            <a href="/terms" className="text-textSecondary hover:text-primary transition-colors">
-              Terms of Service
-            </a>
-            <span>•</span>
             <button
               type="button"
-              onClick={openGoogleConsentSettings}
-              className="text-textSecondary hover:text-primary transition-colors cursor-pointer text-xs"
+              onClick={() => openGoogleConsentSettings()}
+              className="hover:text-ec-ink transition-colors cursor-pointer"
             >
-              Cookie Settings
+              Ad Preferences
             </button>
-            <span>•</span>
-            <span>All rights reserved</span>
           </div>
         </div>
       </footer>
     </div>
   );
 };
-
-export default LandingPage;

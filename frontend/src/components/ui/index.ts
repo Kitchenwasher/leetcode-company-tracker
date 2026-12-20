@@ -1,9 +1,14 @@
 export { Button } from './Button';
+export { BrandMark } from './BrandMark';
 export { DifficultyBadge } from './DifficultyBadge';
+export { StatusBadge } from './StatusBadge';
 export { EmptyState } from './EmptyState';
-export { MetricCard } from './MetricCard';
+export { MetricCard, MetricStrip } from './MetricCard';
 export { PageHeader } from './PageHeader';
 export { ProgressBar } from './ProgressBar';
+export { SegmentedTabs } from './SegmentedTabs';
+export type { SegmentedTabItem } from './SegmentedTabs';
+export { CommandPalette } from './CommandPalette';
 export { default as GlideSelect } from './GlideSelect';
 export type { GlideSelectOption, GlideSelectProps } from './GlideSelect';
 export { default as EvilEye } from './EvilEye';

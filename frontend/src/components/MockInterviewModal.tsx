@@ -3,6 +3,7 @@ import { Question, CompanyMeta, ProblemStatus, MockSessionConfig } from '../type
 import { BehavioralQuestion, getBehavioralQuestions } from '../data/behavioralQuestions';
 import { CodeEditorRunner } from './CodeEditorRunner';
 import { mockApi } from '../api/mockApi';
+import { MockDebrief } from './MockDebrief';
 import { saveMockInterview } from '../utils/mockInterviewStorage';
 import { QuestionDescription } from '../types/solution';
 import {
@@ -64,6 +65,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
   const [isFinished, setIsFinished] = useState<boolean>(false);
   const [calculatedScore, setCalculatedScore] = useState<number>(0);
   const [isSavingSession, setIsSavingSession] = useState<boolean>(false);
+  const [savedSessionId, setSavedSessionId] = useState('');
 
   const timerRef = useRef<number | null>(null);
 
@@ -354,7 +356,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
     if (isAuthenticated && user?.id && user.id !== 'guest') {
       try {
         setIsSavingSession(true);
-        await mockApi.recordSession({
+        const savedSession = await mockApi.recordSession({
           company: targetComp,
           role: 'SWE Candidate',
           type: config?.type || 'Coding',
@@ -372,6 +374,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
             timeSpentSeconds: Math.round(elapsedSecs / items.length),
           })),
         });
+        setSavedSessionId(savedSession.id);
       } catch (err) {
         console.warn('Failed to persist mock session to Neon DB:', err);
       } finally {
@@ -391,24 +394,24 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
   const targetCompany = config?.company || companyMeta?.name || company;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md animate-fade-in font-sans">
-      <div className="relative w-full max-w-7xl h-[95vh] flex flex-col bg-[#0B0F14] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85  animate-fade-in font-sans">
+      <div className="relative w-full max-w-7xl h-[95vh] flex flex-col bg-ec-canvas border border-ec-hairline rounded-2xl shadow-2xl overflow-hidden">
         {/* Top Header Bar */}
-        <div className="p-3.5 sm:p-4 bg-[#0E1217] border-b border-white/[0.08] flex items-center justify-between gap-4">
+        <div className="p-3.5 sm:p-4 bg-ec-panel border-b border-ec-hairline flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-sm sm:text-base font-bold text-white font-sans">
+                <h2 className="text-sm sm:text-base font-bold text-ec-ink font-sans">
                   {targetCompany} Mock Interview
                 </h2>
                 <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30">
                   {config?.type || 'Coding'}
                 </span>
                 {config?.difficulty && (
-                  <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/[0.05] text-zinc-300 border border-white/[0.08]">
+                  <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-ec-sunken/50 text-ec-ink-2 border border-ec-hairline">
                     {config.difficulty}
                   </span>
                 )}
@@ -420,14 +423,14 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
           </div>
 
           {/* Center Timer Controls */}
-          <div className="flex items-center gap-2 sm:gap-3 bg-[#080B0F] px-3 py-1.5 rounded-xl border border-white/[0.08]">
+          <div className="flex items-center gap-2 sm:gap-3 bg-ec-canvas px-3 py-1.5 rounded-xl border border-ec-hairline">
             <Clock className="w-4 h-4 text-primary" />
             <span
               className={`text-lg sm:text-xl font-bold font-mono tracking-wider ${
                 secondsRemaining < 300
-                  ? 'text-rose-400 animate-pulse'
+                  ? 'text-ec-hard animate-pulse'
                   : secondsRemaining < 900
-                  ? 'text-amber-400'
+                  ? 'text-ec-medium'
                   : 'text-primary'
               }`}
             >
@@ -439,7 +442,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                 sounds.playClick();
                 setIsRunning(!isRunning);
               }}
-              className="p-1 rounded-lg hover:bg-white/[0.08] text-textSecondary hover:text-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg hover:bg-ec-sunken text-textSecondary hover:text-ec-ink transition-colors cursor-pointer"
               title={isRunning ? 'Pause' : 'Resume'}
             >
               {isRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 fill-current" />}
@@ -450,7 +453,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                 setIsRunning(false);
                 setSecondsRemaining(totalSeconds);
               }}
-              className="p-1 rounded-lg hover:bg-white/[0.08] text-textSecondary hover:text-white transition-colors cursor-pointer"
+              className="p-1 rounded-lg hover:bg-ec-sunken text-textSecondary hover:text-ec-ink transition-colors cursor-pointer"
               title="Reset Timer"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -461,14 +464,14 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
           <div className="flex items-center gap-2">
             <button
               onClick={handleFinishSession}
-              className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-purple-600 text-white text-xs font-semibold shadow-md shadow-primary/20 transition-all cursor-pointer flex items-center gap-1.5"
+              className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent text-xs font-semibold shadow-md shadow-primary/20 transition-all cursor-pointer flex items-center gap-1.5"
             >
               <Award className="w-3.5 h-3.5" />
               <span>Finish Session</span>
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-textMuted hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+              className="p-1.5 rounded-lg text-textMuted hover:text-ec-ink hover:bg-ec-sunken/50 transition-colors cursor-pointer"
               title="Close modal"
             >
               <X className="w-4 h-4" />
@@ -477,7 +480,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
         </div>
 
         {/* Dynamic Countdown Progress Bar */}
-        <div className="w-full h-1 bg-white/[0.05]">
+        <div className="w-full h-1 bg-ec-sunken/50">
           <div
             className={`h-full transition-all duration-300 ${
               secondsRemaining < 300
@@ -491,7 +494,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
         </div>
 
         {/* Question Selector Navigation Tabs */}
-        <div className="flex items-center gap-2 px-4 py-2 bg-[#0E1217]/80 border-b border-white/[0.06] overflow-x-auto select-none">
+        <div className="flex items-center gap-2 px-4 py-2 bg-ec-panel border-b border-ec-hairline overflow-x-auto select-none">
           {items.map((item, idx) => {
             const isSolved = item.type === 'coding' && item.codingQuestion ? solvedInSession.has(item.codingQuestion.id) : false;
             const title = item.codingQuestion?.title || item.behavioralQuestion?.title || `Item ${idx + 1}`;
@@ -504,21 +507,21 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                 }}
                 className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs transition-all cursor-pointer shrink-0 font-medium ${
                   activeIndex === idx
-                    ? 'bg-primary/15 border-primary/50 text-white shadow-sm'
-                    : 'bg-[#12161E]/60 border-white/[0.06] text-textSecondary hover:text-white hover:border-white/15'
+                    ? 'bg-primary/15 border-primary/50 text-ec-ink shadow-sm'
+                    : 'bg-ec-panel border-ec-hairline text-textSecondary hover:text-ec-ink hover:border-ec-hairline'
                 }`}
               >
                 {item.type === 'coding' ? (
                   <Code2 className="w-3.5 h-3.5 text-primary" />
                 ) : (
-                  <MessageSquare className="w-3.5 h-3.5 text-cyan-400" />
+                  <MessageSquare className="w-3.5 h-3.5 text-ec-ink-2" />
                 )}
                 <span>Q{idx + 1}: {title}</span>
                 {item.type === 'coding' && item.codingQuestion && (
                   <DifficultyBadge difficulty={item.codingQuestion.difficulty} />
                 )}
                 {isSolved && (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400/20" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-ec-easy fill-emerald-400/20" />
                 )}
               </button>
             );
@@ -530,22 +533,22 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
           {activeItem?.type === 'coding' && activeItem.codingQuestion ? (
             <div className="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden h-full">
               {/* Left Column: Problem details & Rubric Checklist (5 cols) */}
-              <div className="lg:col-span-5 h-full overflow-y-auto p-4 space-y-4 border-r border-white/[0.08] bg-[#0E1217]/40">
-                <div className="p-4 rounded-xl bg-[#12161E] border border-white/[0.06] space-y-3">
+              <div className="lg:col-span-5 h-full overflow-y-auto p-4 space-y-4 border-r border-ec-hairline bg-ec-panel">
+                <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-mono text-textMuted">
                       Problem {activeIndex + 1} of {items.length} • LeetCode #{activeItem.codingQuestion.id}
                     </span>
                     <DifficultyBadge difficulty={activeItem.codingQuestion.difficulty} />
                   </div>
-                  <h3 className="text-base sm:text-lg font-bold text-white">
+                  <h3 className="text-base sm:text-lg font-bold text-ec-ink">
                     {activeItem.codingQuestion.title}
                   </h3>
                   <div className="flex flex-wrap gap-1.5">
                     {activeItem.codingQuestion.topics.map((t) => (
                       <span
                         key={t}
-                        className="px-2 py-0.5 text-[11px] rounded-md bg-white/[0.04] text-textSecondary border border-white/[0.06]"
+                        className="px-2 py-0.5 text-[11px] rounded-md bg-ec-sunken/50 text-textSecondary border border-ec-hairline"
                       >
                         {t}
                       </span>
@@ -562,14 +565,14 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                       <ExternalLink className="w-3 h-3" />
                     </a>
                     {solvedInSession.has(activeItem.codingQuestion.id) ? (
-                      <span className="inline-flex items-center gap-1 text-xs text-emerald-400 font-semibold">
+                      <span className="inline-flex items-center gap-1 text-xs text-ec-easy font-semibold">
                         <CheckCircle2 className="w-3.5 h-3.5" />
                         <span>Solved in Session</span>
                       </span>
                     ) : (
                       <button
                         onClick={() => handleMarkCodingSolved(activeItem.codingQuestion!.id)}
-                        className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-white cursor-pointer hover:underline"
+                        className="inline-flex items-center gap-1 text-xs text-ec-ink-2 hover:text-ec-ink cursor-pointer hover:underline"
                       >
                         <CheckCircle className="w-3.5 h-3.5" />
                         <span>Mark as Solved</span>
@@ -580,17 +583,17 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
 
                 {/* Problem Description Snippet */}
                 {descriptionData?.content ? (
-                  <div className="p-4 rounded-xl bg-[#12161E]/60 border border-white/[0.06] space-y-2 text-xs text-zinc-300 leading-relaxed max-h-72 overflow-y-auto">
+                  <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-2 text-xs text-ec-ink-2 leading-relaxed max-h-72 overflow-y-auto">
                     <h4 className="text-[11px] font-semibold text-textMuted uppercase tracking-wider">
                       Problem Description
                     </h4>
                     <div
-                      className="prose prose-invert prose-xs max-w-none text-zinc-300 space-y-2"
+                      className="prose prose-invert prose-xs max-w-none text-ec-ink-2 space-y-2"
                       dangerouslySetInnerHTML={{ __html: descriptionData.content }}
                     />
                   </div>
                 ) : (
-                  <div className="p-4 rounded-xl bg-[#12161E]/60 border border-white/[0.06] text-xs text-textSecondary">
+                  <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline text-xs text-textSecondary">
                     {isLoadingDescription ? (
                       <p>Loading authentic problem statement...</p>
                     ) : (
@@ -602,9 +605,9 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                 )}
 
                 {/* Live Technical Evaluation Rubric */}
-                <div className="p-4 rounded-xl bg-[#12161E]/60 border border-white/[0.06] space-y-3">
+                <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-3">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-semibold text-white uppercase tracking-wider flex items-center gap-2">
+                    <h4 className="text-xs font-semibold text-ec-ink uppercase tracking-wider flex items-center gap-2">
                       <ShieldCheck className="w-4 h-4 text-primary" />
                       <span>Technical Rubric Checklist</span>
                     </h4>
@@ -630,12 +633,12 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                           className={`w-full p-2.5 rounded-xl border flex items-center gap-2.5 text-left transition-all cursor-pointer ${
                             isChecked
                               ? 'bg-primary/10 border-primary/40 text-primary font-medium'
-                              : 'bg-[#12161E] border-white/[0.06] text-textSecondary hover:text-white'
+                              : 'bg-ec-panel border-ec-hairline text-textSecondary hover:text-ec-ink'
                           }`}
                         >
                           <div
                             className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
-                              isChecked ? 'bg-primary border-primary text-black' : 'border-zinc-600'
+                              isChecked ? 'bg-primary border-primary text-black' : 'border-ec-hairline'
                             }`}
                           >
                             {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
@@ -649,7 +652,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
               </div>
 
               {/* Right Column: Code Editor & Runner (7 cols) */}
-              <div className="lg:col-span-7 h-full flex flex-col min-h-0 bg-[#080B0F]">
+              <div className="lg:col-span-7 h-full flex flex-col min-h-0 bg-ec-canvas">
                 <CodeEditorRunner
                   question={activeItem.codingQuestion}
                   descriptionData={descriptionData}
@@ -661,10 +664,10 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
             /* Behavioral STAR Workspace */
             <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-6 max-w-5xl mx-auto w-full">
               {/* Question Header */}
-              <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08] space-y-3">
+              <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-cyan-400 border border-cyan-400/20 text-xs font-semibold">
+                    <span className="px-2.5 py-0.5 rounded-full bg-cyan-400/10 text-ec-ink-2 border border-cyan-400/20 text-xs font-semibold">
                       {activeItem.behavioralQuestion.category}
                     </span>
                     <span className="text-xs text-textMuted font-mono">
@@ -676,17 +679,17 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                   </span>
                 </div>
 
-                <h3 className="text-lg sm:text-xl font-bold text-white">
+                <h3 className="text-lg sm:text-xl font-bold text-ec-ink">
                   {activeItem.behavioralQuestion.prompt}
                 </h3>
 
                 {/* Interviewer Tips */}
-                <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/[0.06] space-y-1.5 text-xs text-textSecondary">
-                  <div className="font-semibold text-white flex items-center gap-1.5">
+                <div className="p-3.5 rounded-xl bg-ec-sunken/50 border border-ec-hairline space-y-1.5 text-xs text-textSecondary">
+                  <div className="font-semibold text-ec-ink flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-primary" />
                     <span>What Top Evaluators Look For:</span>
                   </div>
-                  <ul className="list-disc list-inside space-y-1 text-zinc-300">
+                  <ul className="list-disc list-inside space-y-1 text-ec-ink-2">
                     {activeItem.behavioralQuestion.interviewerTips.map((tip, idx) => (
                       <li key={idx}>{tip}</li>
                     ))}
@@ -696,14 +699,14 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
 
               {/* STAR Framework Input Boxes */}
               <div className="space-y-4">
-                <h4 className="text-sm font-bold text-white flex items-center gap-2">
+                <h4 className="text-sm font-bold text-ec-ink flex items-center gap-2">
                   <Layers className="w-4 h-4 text-primary" />
                   <span>STAR Framework Draft & Talking Points</span>
                 </h4>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Situation */}
-                  <div className="p-4 rounded-xl bg-[#0E1217] border border-white/[0.08] space-y-2">
+                  <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-2">
                     <label className="text-xs font-bold text-primary flex items-center justify-between">
                       <span>S — Situation</span>
                       <span className="text-[11px] text-textMuted font-normal">Context & Problem</span>
@@ -718,13 +721,13 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                         updateStarField(activeItem.behavioralQuestion!.id, 'situation', e.target.value)
                       }
                       placeholder="Outline the business context, urgency, and background stakes..."
-                      className="w-full p-2.5 rounded-lg bg-[#12161E] border border-white/[0.06] text-xs text-white placeholder-textMuted focus:outline-none focus:border-primary/50 resize-y"
+                      className="w-full p-2.5 rounded-lg bg-ec-panel border border-ec-hairline text-xs text-ec-ink placeholder-textMuted focus:outline-none focus:border-primary/50 resize-y"
                     />
                   </div>
 
                   {/* Task */}
-                  <div className="p-4 rounded-xl bg-[#0E1217] border border-white/[0.08] space-y-2">
-                    <label className="text-xs font-bold text-cyan-400 flex items-center justify-between">
+                  <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-2">
+                    <label className="text-xs font-bold text-ec-ink-2 flex items-center justify-between">
                       <span>T — Task</span>
                       <span className="text-[11px] text-textMuted font-normal">Your Responsibility</span>
                     </label>
@@ -738,13 +741,13 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                         updateStarField(activeItem.behavioralQuestion!.id, 'task', e.target.value)
                       }
                       placeholder="What was your specific charter, goal, or technical obstacle?"
-                      className="w-full p-2.5 rounded-lg bg-[#12161E] border border-white/[0.06] text-xs text-white placeholder-textMuted focus:outline-none focus:border-cyan-400/50 resize-y"
+                      className="w-full p-2.5 rounded-lg bg-ec-panel border border-ec-hairline text-xs text-ec-ink placeholder-textMuted focus:outline-none focus:border-cyan-400/50 resize-y"
                     />
                   </div>
 
                   {/* Action */}
-                  <div className="p-4 rounded-xl bg-[#0E1217] border border-white/[0.08] space-y-2">
-                    <label className="text-xs font-bold text-emerald-400 flex items-center justify-between">
+                  <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-2">
+                    <label className="text-xs font-bold text-ec-easy flex items-center justify-between">
                       <span>A — Action</span>
                       <span className="text-[11px] text-textMuted font-normal">Concrete Engineering Steps</span>
                     </label>
@@ -758,13 +761,13 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                         updateStarField(activeItem.behavioralQuestion!.id, 'action', e.target.value)
                       }
                       placeholder="Detail your decisions, technical trade-offs, and how you led or executed..."
-                      className="w-full p-2.5 rounded-lg bg-[#12161E] border border-white/[0.06] text-xs text-white placeholder-textMuted focus:outline-none focus:border-emerald-400/50 resize-y"
+                      className="w-full p-2.5 rounded-lg bg-ec-panel border border-ec-hairline text-xs text-ec-ink placeholder-textMuted focus:outline-none focus:border-emerald-400/50 resize-y"
                     />
                   </div>
 
                   {/* Result */}
-                  <div className="p-4 rounded-xl bg-[#0E1217] border border-white/[0.08] space-y-2">
-                    <label className="text-xs font-bold text-amber-400 flex items-center justify-between">
+                  <div className="p-4 rounded-xl bg-ec-panel border border-ec-hairline space-y-2">
+                    <label className="text-xs font-bold text-ec-medium flex items-center justify-between">
                       <span>R — Result</span>
                       <span className="text-[11px] text-textMuted font-normal">Impact & Metrics</span>
                     </label>
@@ -778,16 +781,16 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                         updateStarField(activeItem.behavioralQuestion!.id, 'result', e.target.value)
                       }
                       placeholder="Quantify results: % latency reduction, zero regressions, team learnings..."
-                      className="w-full p-2.5 rounded-lg bg-[#12161E] border border-white/[0.06] text-xs text-white placeholder-textMuted focus:outline-none focus:border-amber-400/50 resize-y"
+                      className="w-full p-2.5 rounded-lg bg-ec-panel border border-ec-hairline text-xs text-ec-ink placeholder-textMuted focus:outline-none focus:border-amber-400/50 resize-y"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Behavioral Rubric Checklist */}
-              <div className="p-5 rounded-2xl bg-[#0E1217] border border-white/[0.08] space-y-3">
-                <h4 className="text-xs font-semibold text-white uppercase tracking-wider flex items-center gap-2">
-                  <ShieldCheck className="w-4 h-4 text-cyan-400" />
+              <div className="p-5 rounded-2xl bg-ec-panel border border-ec-hairline space-y-3">
+                <h4 className="text-xs font-semibold text-ec-ink uppercase tracking-wider flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-ec-ink-2" />
                   <span>Delivery & Communication Self-Evaluation</span>
                 </h4>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -804,13 +807,13 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                         onClick={() => toggleBehChecklist(activeItem.behavioralQuestion!.id, id)}
                         className={`p-3 rounded-xl border flex items-center gap-2.5 text-left transition-all cursor-pointer ${
                           isChecked
-                            ? 'bg-cyan-500/10 border-cyan-500/40 text-cyan-300 font-medium'
-                            : 'bg-[#12161E] border-white/[0.06] text-textSecondary hover:text-white'
+                            ? 'bg-ec-sunken border-cyan-500/40 text-ec-ink-2 font-medium'
+                            : 'bg-ec-panel border-ec-hairline text-textSecondary hover:text-ec-ink'
                         }`}
                       >
                         <div
                           className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
-                            isChecked ? 'bg-cyan-500 border-cyan-500 text-black' : 'border-zinc-600'
+                            isChecked ? 'bg-cyan-500 border-cyan-500 text-black' : 'border-ec-hairline'
                           }`}
                         >
                           {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
@@ -830,7 +833,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
         </div>
 
         {/* Footer Navigation Bar */}
-        <div className="p-3 bg-[#0E1217] border-t border-white/[0.08] flex items-center justify-between px-4">
+        <div className="p-3 bg-ec-panel border-t border-ec-hairline flex items-center justify-between px-4">
           <div className="flex items-center gap-2 text-xs text-textSecondary">
             <span>
               Question {activeIndex + 1} of {items.length}
@@ -849,7 +852,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                 sounds.playClick();
                 setActiveIndex((prev) => Math.max(0, prev - 1));
               }}
-              className="px-3 py-1.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] disabled:opacity-30 disabled:cursor-not-allowed text-xs text-white transition-colors cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken disabled:opacity-30 disabled:cursor-not-allowed text-xs text-ec-ink transition-colors cursor-pointer"
             >
               Previous
             </button>
@@ -859,7 +862,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
                   sounds.playClick();
                   setActiveIndex((prev) => Math.min(items.length - 1, prev + 1));
                 }}
-                className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-purple-600 text-xs font-semibold text-white transition-colors cursor-pointer flex items-center gap-1"
+                className="px-3.5 py-1.5 rounded-xl bg-primary hover:bg-ec-accent text-xs font-semibold text-ec-on-accent transition-colors cursor-pointer flex items-center gap-1"
               >
                 <span>Next</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -867,7 +870,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
             ) : (
               <button
                 onClick={handleFinishSession}
-                className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-xs font-semibold text-white shadow-md shadow-emerald-500/20 transition-all cursor-pointer flex items-center gap-1.5"
+                className="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-xs font-semibold text-ec-ink shadow-md shadow-emerald-500/20 transition-all cursor-pointer flex items-center gap-1.5"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Submit Interview</span>
@@ -879,8 +882,9 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
 
       {/* Scorecard Modal on Completion */}
       {isFinished && (
-        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in font-sans">
-          <div className="w-full max-w-lg bg-[#0E1217] border border-white/[0.1] rounded-2xl p-6 sm:p-7 shadow-2xl text-center space-y-6">
+        <div className="fixed inset-0 z-60 flex items-center justify-center p-4 bg-black/85  animate-fade-in font-sans">
+          <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-ec-panel border border-ec-hairline rounded-2xl p-6 sm:p-7 shadow-2xl text-center space-y-6">
+            {savedSessionId && <MockDebrief sessionId={savedSessionId} />}
             <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/25 flex items-center justify-center mx-auto text-primary">
               <Award className="w-8 h-8" />
             </div>
@@ -889,49 +893,49 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
               <span className="text-xs font-bold uppercase tracking-wider text-textSecondary">
                 Simulation Completed
               </span>
-              <h3 className="text-2xl font-bold text-white font-sans">
+              <h3 className="text-2xl font-bold text-ec-ink font-sans">
                 {targetCompany} Mock Interview Scorecard
               </h3>
               <p className="text-xs text-textSecondary">
-                Evaluation generated from testcase execution, problem solving, and rubric adherence.
+                Practice score from completion checks and your rubric. This is not a hiring assessment.
               </p>
             </div>
 
             {/* Score Ring / Pill */}
-            <div className="py-4 bg-[#12161E] rounded-xl border border-white/[0.06] space-y-2">
+            <div className="py-4 bg-ec-panel rounded-xl border border-ec-hairline space-y-2">
               <div className="text-5xl font-black font-mono text-primary">
                 {calculatedScore}%
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/[0.05]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-ec-sunken/50">
                 {calculatedScore >= 85 ? (
-                  <span className="text-emerald-400">Strong Hire</span>
+                  <span className="text-ec-easy">Strong Practice Result</span>
                 ) : calculatedScore >= 70 ? (
-                  <span className="text-primary">Hire</span>
+                  <span className="text-primary">Solid Practice Result</span>
                 ) : calculatedScore >= 50 ? (
-                  <span className="text-amber-400">Lean Hire</span>
+                  <span className="text-ec-medium">Developing Skills</span>
                 ) : (
-                  <span className="text-rose-400">Needs More Practice</span>
+                  <span className="text-ec-hard">Needs More Practice</span>
                 )}
               </div>
             </div>
 
             {/* Stats Breakdown */}
             <div className="grid grid-cols-3 gap-2 text-xs">
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+              <div className="p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
                 <p className="text-textMuted">Duration</p>
-                <p className="font-bold text-white mt-0.5">
+                <p className="font-bold text-ec-ink mt-0.5">
                   {Math.max(1, Math.round((totalSeconds - secondsRemaining) / 60))}m
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+              <div className="p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
                 <p className="text-textMuted">Solved</p>
-                <p className="font-bold text-white mt-0.5">
+                <p className="font-bold text-ec-ink mt-0.5">
                   {solvedInSession.size}/{items.length}
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05]">
+              <div className="p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
                 <p className="text-textMuted">Saved To</p>
-                <p className="font-bold text-emerald-400 mt-0.5">
+                <p className="font-bold text-ec-easy mt-0.5">
                   {isAuthenticated ? 'Cloud DB' : 'Local'}
                 </p>
               </div>
@@ -939,7 +943,7 @@ export const MockInterviewModal: React.FC<MockInterviewModalProps> = ({
 
             <button
               onClick={onClose}
-              className="w-full py-3 rounded-xl bg-primary hover:bg-purple-600 text-white font-bold text-sm shadow-lg shadow-primary/25 transition-all cursor-pointer"
+              className="w-full py-3 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent font-bold text-sm shadow-lg shadow-primary/25 transition-all cursor-pointer"
             >
               Return to Interview Hub
             </button>

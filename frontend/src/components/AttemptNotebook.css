@@ -1,0 +1,42 @@
+.attempt-select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.attempt-select .glide-select__trigger {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-color: var(--ec-hairline);
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 12px;
+}
+.attempt-select .glide-select__trigger:hover:not(:disabled) {
+  border-color: var(--ec-hairline-strong);
+}
+.attempt-select .glide-select__trigger:focus-visible {
+  outline: 2px solid var(--gs-accent);
+  outline-offset: 2px;
+}
+.attempt-select .glide-select__label {
+  display: block;
+  flex: 1;
+  max-width: none;
+  min-width: 0;
+  text-align: left;
+}
+.attempt-select .glide-select__menu {
+  width: 100%;
+  border-color: var(--ec-hairline-strong);
+}
+.attempt-select .glide-select__option {
+  font-size: 12px;
+  font-family: inherit;
+}
+.attempt-notebook input[type="number"] {
+  height: 38px;
+}

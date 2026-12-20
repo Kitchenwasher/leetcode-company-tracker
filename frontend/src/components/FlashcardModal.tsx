@@ -132,22 +132,22 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
   const optimalApproach = solution?.approaches?.[solution.approaches.length - 1];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-3xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl shadow-indigo-950/50 flex flex-col max-h-[90vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ec-canvas  animate-fadeIn">
+      <div className="relative w-full max-w-3xl rounded-2xl bg-ec-panel border border-ec-hairline shadow-2xl shadow-indigo-950/50 flex flex-col max-h-[90vh] overflow-hidden">
         {/* Top Header */}
-        <div className="p-4 sm:px-6 border-b border-slate-800 flex items-center justify-between gap-3 bg-slate-950/60">
+        <div className="p-4 sm:px-6 border-b border-ec-hairline flex items-center justify-between gap-3 bg-ec-canvas">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500/20 to-purple-500/20 border border-border flex items-center justify-center text-primary">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr to-ec-panel from-ec-panel border border-border flex items-center justify-center text-primary">
               <Brain className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-extrabold text-sm text-white">Anki Flashcard Recall Trainer</h3>
+                <h3 className="font-extrabold text-sm text-ec-ink">Anki Flashcard Recall Trainer</h3>
                 <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-medium/20 text-medium border border-medium/40">
                   SRS Engine
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="text-[11px] text-ec-ink-2">
                 Active recall testing of invariants, complexity bounds, and optimal C++ patterns
               </p>
             </div>
@@ -155,22 +155,22 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
 
           {/* Mode Tabs & Close */}
           <div className="flex items-center gap-2">
-            <div className="hidden sm:flex rounded-lg bg-slate-900 p-0.5 border border-slate-800 text-xs font-semibold">
+            <div className="hidden sm:flex rounded-lg bg-ec-panel p-0.5 border border-ec-hairline text-xs font-semibold">
               <button
                 onClick={() => { setFilterMode('due'); setCurrentIndex(0); }}
-                className={`px-2 py-1 rounded-md ${filterMode === 'due' ? 'bg-primary text-black font-bold text-white' : 'text-slate-400 hover:text-white'}`}
+                className={`px-2 py-1 rounded-md ${filterMode === 'due' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'}`}
               >
                 Due for Review
               </button>
               <button
                 onClick={() => { setFilterMode('solved'); setCurrentIndex(0); }}
-                className={`px-2 py-1 rounded-md ${filterMode === 'solved' ? 'bg-primary text-black font-bold text-white' : 'text-slate-400 hover:text-white'}`}
+                className={`px-2 py-1 rounded-md ${filterMode === 'solved' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'}`}
               >
                 Solved Problems
               </button>
               <button
                 onClick={() => { setFilterMode('all'); setCurrentIndex(0); }}
-                className={`px-2 py-1 rounded-md ${filterMode === 'all' ? 'bg-primary text-black font-bold text-white' : 'text-slate-400 hover:text-white'}`}
+                className={`px-2 py-1 rounded-md ${filterMode === 'all' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'}`}
               >
                 All Deck
               </button>
@@ -178,7 +178,7 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-lg text-ec-ink-2 hover:text-ec-ink hover:bg-ec-sunken transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -190,8 +190,8 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
           {flashcardQuestions.length === 0 ? (
             <div className="text-center py-16">
               <CheckCircle2 className="w-12 h-12 text-primary mx-auto mb-3 opacity-80" />
-              <h4 className="text-lg font-bold text-white">All Caught Up!</h4>
-              <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+              <h4 className="text-lg font-bold text-ec-ink">All Caught Up!</h4>
+              <p className="text-xs text-ec-ink-2 mt-1 max-w-sm mx-auto">
                 No questions are currently due for review under this filter. Try switching to "Solved Problems" or "All Deck".
               </p>
             </div>
@@ -214,18 +214,18 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
                   >
                     {currentQuestion.difficulty}
                   </span>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-ec-ink-3">
                     {currentQuestion.acceptance} acceptance
                   </span>
                 </div>
 
-                <div className="text-xs font-mono text-slate-400">
+                <div className="text-xs font-mono text-ec-ink-2">
                   Card {currentIndex + 1} of {flashcardQuestions.length}
                 </div>
               </div>
 
               {/* Problem Title */}
-              <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight mb-4">
+              <h2 className="text-xl sm:text-2xl font-black text-ec-ink tracking-tight mb-4">
                 <a
                   href={`/problem/${currentQuestion.id}`}
                   target="_blank"
@@ -242,7 +242,7 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
                 {currentQuestion.topics.slice(0, 5).map((t) => (
                   <span
                     key={t}
-                    className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-800/80 text-slate-300 border border-slate-700/60"
+                    className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-ec-sunken text-ec-ink-2 border border-ec-hairline"
                   >
                     {t}
                   </span>
@@ -252,15 +252,15 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
               {/* FLASHCARD INTERACTIVE FLIP AREA */}
               {!isFlipped ? (
                 /* Card Front */
-                <div className="rounded-2xl bg-gradient-to-b from-slate-950/80 to-slate-900/90 border border-slate-800 p-6 sm:p-8 text-center flex flex-col items-center justify-center min-h-[260px] shadow-inner">
+                <div className="rounded-2xl bg-gradient-to-b from-slate-950/80 to-slate-900/90 border border-ec-hairline p-6 sm:p-8 text-center flex flex-col items-center justify-center min-h-[260px] shadow-inner">
                   <div className="w-12 h-12 rounded-2xl bg-surfaceElevated border border-border flex items-center justify-center text-primary mb-4 animate-pulse">
                     <Brain className="w-6 h-6" />
                   </div>
 
-                  <h3 className="text-base font-bold text-white mb-2">
+                  <h3 className="text-base font-bold text-ec-ink mb-2">
                     Active Recall Mental Challenge
                   </h3>
-                  <p className="text-xs text-slate-300 max-w-md leading-relaxed mb-6">
+                  <p className="text-xs text-ec-ink-2 max-w-md leading-relaxed mb-6">
                     Before revealing the solution, ask yourself:
                     <br />
                     <span className="text-medium font-semibold block mt-1.5">
@@ -276,7 +276,7 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
                       sounds.playClick();
                       setIsFlipped(true);
                     }}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-black font-bold hover:bg-primary text-white text-xs font-bold shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-ec-on-accent font-bold hover:bg-primary text-ec-on-accent text-xs font-bold shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
                   >
                     <Eye className="w-4 h-4" />
                     <span>Reveal Optimal C++ Solution & Theory</span>
@@ -285,14 +285,14 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
                 </div>
               ) : (
                 /* Card Back (Revealed) */
-                <div className="rounded-2xl bg-slate-950 border border-border p-5 sm:p-6 shadow-2xl animate-fadeIn space-y-4">
+                <div className="rounded-2xl bg-ec-canvas border border-border p-5 sm:p-6 shadow-2xl animate-fadeIn space-y-4">
                   {/* Theory & Invariant Banner */}
                   <div className="p-3.5 rounded-xl bg-surfaceElevated border border-border">
                     <div className="flex items-center gap-2 text-xs font-bold text-primary mb-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-primary" />
                       <span>Optimal Pattern & Invariant ({solution?.corePattern || 'Algorithm'})</span>
                     </div>
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-ec-ink-2 leading-relaxed">
                       {optimalApproach?.theory ||
                         optimalApproach?.intuition ||
                         'Maintain problem invariants using optimal two pointers, hash map lookups, or dynamic programming state transitions.'}
@@ -302,16 +302,16 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
                   {/* Complexity Tags */}
                   {optimalApproach && (
                     <div className="grid grid-cols-2 gap-2">
-                      <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                      <div className="p-2.5 rounded-lg bg-ec-panel border border-ec-hairline">
+                        <span className="text-[10px] font-bold text-ec-ink-2 uppercase tracking-wider block">
                           Time Complexity
                         </span>
                         <span className="font-mono text-xs font-bold text-primary">
                           {optimalApproach.timeComplexity.complexity}
                         </span>
                       </div>
-                      <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800">
-                        <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                      <div className="p-2.5 rounded-lg bg-ec-panel border border-ec-hairline">
+                        <span className="text-[10px] font-bold text-ec-ink-2 uppercase tracking-wider block">
                           Space Complexity
                         </span>
                         <span className="font-mono text-xs font-bold text-primary">
@@ -323,21 +323,21 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
 
                   {/* Optimal C++ Code Snippet */}
                   {optimalApproach && (
-                    <div className="relative rounded-xl bg-slate-900/90 border border-slate-800 overflow-hidden">
-                      <div className="px-3 py-1.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between text-[11px] text-slate-400 font-mono">
-                        <span className="flex items-center gap-1.5 text-slate-300 font-semibold">
+                    <div className="relative rounded-xl bg-ec-panel border border-ec-hairline overflow-hidden">
+                      <div className="px-3 py-1.5 bg-ec-panel border-b border-ec-hairline flex items-center justify-between text-[11px] text-ec-ink-2 font-mono">
+                        <span className="flex items-center gap-1.5 text-ec-ink-2 font-semibold">
                           <Code2 className="w-3.5 h-3.5 text-primary" />
                           {optimalApproach.name}
                         </span>
                         <button
                           onClick={() => copyCode(optimalApproach.cppCode)}
-                          className="flex items-center gap-1 text-[11px] text-primary hover:text-white"
+                          className="flex items-center gap-1 text-[11px] text-primary hover:text-ec-ink"
                         >
                           {copied ? <Check className="w-3 h-3 text-primary" /> : <Copy className="w-3 h-3" />}
                           <span>{copied ? 'Copied' : 'Copy'}</span>
                         </button>
                       </div>
-                      <pre className="p-3 text-[11px] font-mono text-slate-200 overflow-x-auto max-h-48 leading-relaxed">
+                      <pre className="p-3 text-[11px] font-mono text-ec-ink overflow-x-auto max-h-48 leading-relaxed">
                         <code>{optimalApproach.cppCode}</code>
                       </pre>
                     </div>
@@ -349,20 +349,20 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
         </div>
 
         {/* Footer Rating & Navigation */}
-        <div className="p-4 sm:px-6 border-t border-slate-800 bg-slate-950 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="p-4 sm:px-6 border-t border-ec-hairline bg-ec-canvas flex flex-col sm:flex-row items-center justify-between gap-3">
           {/* Previous / Next buttons */}
           <div className="flex items-center gap-1.5">
             <button
               onClick={handlePrev}
               disabled={currentIndex === 0}
-              className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 disabled:opacity-30 disabled:cursor-not-allowed"
+              className="p-2 rounded-xl bg-ec-panel hover:bg-ec-sunken border border-ec-hairline text-ec-ink-2 disabled:opacity-30 disabled:cursor-not-allowed"
               title="Previous Card (Left Arrow)"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={handleNext}
-              className="p-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300"
+              className="p-2 rounded-xl bg-ec-panel hover:bg-ec-sunken border border-ec-hairline text-ec-ink-2"
               title="Next Card (Right Arrow)"
             >
               <ChevronRight className="w-4 h-4" />
@@ -372,7 +372,7 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
           {/* Active Recall SRS Feedback Ratings */}
           {isFlipped && currentQuestion && (
             <div className="flex items-center gap-2">
-              <span className="text-[11px] font-semibold text-slate-400 mr-1 hidden md:inline">
+              <span className="text-[11px] font-semibold text-ec-ink-2 mr-1 hidden md:inline">
                 Rate Recall:
               </span>
               <button

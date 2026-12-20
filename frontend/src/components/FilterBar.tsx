@@ -32,7 +32,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onClick={() => onChange({ curatedList: 'all' })}
             className={`px-2.5 py-1 text-xs font-bold rounded-[2px] transition-colors ${
               state.curatedList === 'all'
-                ? 'bg-primary text-black shadow-terminal-glow'
+                ? 'bg-primary text-ec-on-accent '
                 : 'text-textSecondary hover:text-primary hover:bg-surfaceElevated'
             }`}
           >
@@ -42,7 +42,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onClick={() => onChange({ curatedList: 'sprint30' })}
             className={`flex items-center gap-1 px-2.5 py-1 text-xs font-bold rounded-[2px] transition-colors ${
               state.curatedList === 'sprint30'
-                ? 'bg-primary text-black shadow-terminal-glow'
+                ? 'bg-primary text-ec-on-accent '
                 : 'text-textSecondary hover:text-primaryDim hover:bg-surfaceElevated'
             }`}
           >
@@ -53,7 +53,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onClick={() => onChange({ curatedList: 'blind75' })}
             className={`px-2.5 py-1 text-xs font-bold rounded-[2px] transition-colors ${
               state.curatedList === 'blind75'
-                ? 'bg-primary text-black shadow-terminal-glow'
+                ? 'bg-primary text-ec-on-accent '
                 : 'text-textSecondary hover:text-primary hover:bg-surfaceElevated'
             }`}
           >
@@ -63,7 +63,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onClick={() => onChange({ curatedList: 'neetcode150' })}
             className={`px-2.5 py-1 text-xs font-bold rounded-[2px] transition-colors ${
               state.curatedList === 'neetcode150'
-                ? 'bg-primary text-black shadow-terminal-glow'
+                ? 'bg-primary text-ec-on-accent '
                 : 'text-textSecondary hover:text-primary hover:bg-surfaceElevated'
             }`}
           >
@@ -73,7 +73,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onClick={() => onChange({ curatedList: 'striver180' })}
             className={`px-2.5 py-1 text-xs font-bold rounded-[2px] transition-colors ${
               state.curatedList === 'striver180'
-                ? 'bg-primary text-black shadow-terminal-glow'
+                ? 'bg-primary text-ec-on-accent '
                 : 'text-textSecondary hover:text-primaryDim hover:bg-surfaceElevated'
             }`}
           >
@@ -83,7 +83,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             onClick={() => onChange({ curatedList: 'grind169' })}
             className={`px-2.5 py-1 text-xs font-bold rounded-[2px] transition-colors ${
               state.curatedList === 'grind169'
-                ? 'bg-primary text-black shadow-terminal-glow'
+                ? 'bg-primary text-ec-on-accent '
                 : 'text-textSecondary hover:text-primary hover:bg-surfaceElevated'
             }`}
           >
@@ -122,7 +122,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <button
               onClick={() => onChange({ viewMode: 'table' })}
               className={`p-1.5 rounded-[2px] transition-colors ${
-                state.viewMode === 'table' ? 'bg-primary text-black font-bold' : 'text-textMuted hover:text-primary'
+                state.viewMode === 'table' ? 'bg-primary text-ec-on-accent font-bold' : 'text-textMuted hover:text-primary'
               }`}
               title="Table View [TBL]"
             >
@@ -131,7 +131,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
             <button
               onClick={() => onChange({ viewMode: 'card' })}
               className={`p-1.5 rounded-[2px] transition-colors ${
-                state.viewMode === 'card' ? 'bg-primary text-black font-bold' : 'text-textMuted hover:text-primary'
+                state.viewMode === 'card' ? 'bg-primary text-ec-on-accent font-bold' : 'text-textMuted hover:text-primary'
               }`}
               title="Card Grid View [CRD]"
             >
@@ -233,7 +233,7 @@ export const FilterBar: React.FC<FilterBarProps> = ({
                   ? 'bg-medium/20 text-medium border border-medium/40 font-bold'
                   : diff === 'Hard'
                   ? 'bg-hard/20 text-hard border border-hard/40 font-bold'
-                  : 'bg-primary text-black font-bold';
+                  : 'bg-primary text-ec-on-accent font-bold';
 
               return (
                 <button

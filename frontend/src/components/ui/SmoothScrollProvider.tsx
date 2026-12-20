@@ -21,6 +21,7 @@ export const SmoothScrollProvider: React.FC<SmoothScrollProviderProps> = ({
         smoothWheel: true,
         wheelMultiplier: 1.0,
         touchMultiplier: 1.5,
+        anchors: { offset: -56 },
         prevent: (node) => {
           if (!node) return false;
           // Prevent Lenis for elements that have data-lenis-prevent,

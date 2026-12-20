@@ -77,16 +77,16 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in font-sans">
-      <div className="relative w-full max-w-2xl bg-[#0E1217] border border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0C0B0A]/65  animate-fade-in font-sans">
+      <div className="relative w-full max-w-2xl bg-ec-panel border border-ec-hairline rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-5 border-b border-white/[0.06] flex items-center justify-between">
+        <div className="p-5 border-b border-ec-hairline flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="text-base font-bold text-white">Create Community Discussion</h2>
+              <h2 className="text-base font-bold text-ec-ink">Create Community Discussion</h2>
               <p className="text-xs text-textSecondary mt-0.5">
                 Share an interview breakdown, ask questions, or contribute study tips
               </p>
@@ -97,7 +97,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
               sounds.playClick();
               onClose();
             }}
-            className="p-1.5 rounded-lg text-textMuted hover:text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-textMuted hover:text-ec-ink hover:bg-ec-sunken/50 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -106,19 +106,19 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-5 space-y-4 overflow-y-auto flex-1">
           {error && (
-            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs font-medium">
+            <div className="p-3 rounded-xl bg-ec-hard-bg border border-ec-hard/30 text-ec-hard text-xs font-medium">
               {error}
             </div>
           )}
 
           {/* Author Attribution Indicator */}
-          <div className="flex items-center justify-between p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-xs">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline text-xs">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold text-[11px]">
                 {isAuthenticated ? (user.name?.charAt(0) || 'U') : 'G'}
               </div>
-              <span className="text-zinc-300">
-                Posting as: <strong className="text-white font-medium">{isAuthenticated ? user.name : (guestName.trim() || 'Community Engineer')}</strong>
+              <span className="text-ec-ink-2">
+                Posting as: <strong className="text-ec-ink font-medium">{isAuthenticated ? user.name : (guestName.trim() || 'Community Engineer')}</strong>
               </span>
             </div>
             {!isAuthenticated && (
@@ -140,7 +140,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
                 value={guestName}
                 onChange={(e) => setGuestName(e.target.value)}
                 placeholder="e.g., Alex Chen or Anonymous Dev"
-                className="w-full bg-[#12161E] border border-white/[0.08] focus:border-primary rounded-xl px-4 py-2 text-xs text-white focus:outline-none placeholder:text-textMuted"
+                className="w-full bg-ec-panel border border-ec-hairline focus:border-primary rounded-xl px-4 py-2 text-xs text-ec-ink focus:outline-none placeholder:text-textMuted"
               />
             </div>
           )}
@@ -163,7 +163,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
                     className={`p-2.5 rounded-xl border text-xs font-medium flex items-center gap-2 transition-all cursor-pointer ${
                       isSelected
                         ? 'bg-primary/15 border-primary text-primary font-semibold'
-                        : 'bg-[#12161E] border-white/[0.06] text-textSecondary hover:text-white hover:border-white/15'
+                        : 'bg-ec-panel border-ec-hairline text-textSecondary hover:text-ec-ink hover:border-ec-hairline'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -181,7 +181,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
               <select
                 value={companyId}
                 onChange={(e) => setCompanyId(e.target.value)}
-                className="w-full bg-[#12161E] border border-white/[0.08] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-primary cursor-pointer"
+                className="w-full bg-ec-panel border border-ec-hairline rounded-xl px-3 py-2.5 text-xs text-ec-ink focus:outline-none focus:border-primary cursor-pointer"
               >
                 <option value="all">General / All Companies</option>
                 <option value="google">Google</option>
@@ -202,7 +202,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g., Google L4 Interview Loop (Passed) - Full Breakdown"
-                className="w-full bg-[#12161E] border border-white/[0.08] rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-primary placeholder:text-textMuted"
+                className="w-full bg-ec-panel border border-ec-hairline rounded-xl px-3.5 py-2.5 text-xs text-ec-ink focus:outline-none focus:border-primary placeholder:text-textMuted"
                 maxLength={120}
                 required
               />
@@ -220,7 +220,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
               onChange={(e) => setContent(e.target.value)}
               placeholder="Detail your rounds, algorithmic intuition, questions asked, or tips for other engineers..."
               rows={8}
-              className="w-full bg-[#12161E] border border-white/[0.08] rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-primary placeholder:text-textMuted leading-relaxed resize-y font-mono"
+              className="w-full bg-ec-panel border border-ec-hairline rounded-xl p-3.5 text-xs text-ec-ink focus:outline-none focus:border-primary placeholder:text-textMuted leading-relaxed resize-y font-mono"
               required
             />
           </div>
@@ -240,12 +240,12 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
                   }
                 }}
                 placeholder="Add tag (e.g., #Graph, #L4) and press enter"
-                className="flex-1 bg-[#12161E] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-primary"
+                className="flex-1 bg-ec-panel border border-ec-hairline rounded-xl px-3 py-2 text-xs text-ec-ink focus:outline-none focus:border-primary"
               />
               <button
                 type="button"
                 onClick={handleAddTag}
-                className="px-3 py-2 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-xs font-semibold text-white cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken border border-ec-hairline text-xs font-semibold text-ec-ink cursor-pointer"
               >
                 Add
               </button>
@@ -255,13 +255,13 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
               {tags.map((t) => (
                 <span
                   key={t}
-                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs bg-white/[0.04] text-textSecondary border border-white/[0.06]"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs bg-ec-sunken/50 text-textSecondary border border-ec-hairline"
                 >
                   <span>#{t}</span>
                   <button
                     type="button"
                     onClick={() => handleRemoveTag(t)}
-                    className="hover:text-rose-400 cursor-pointer ml-0.5"
+                    className="hover:text-ec-hard cursor-pointer ml-0.5"
                   >
                     ×
                   </button>
@@ -271,18 +271,18 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
           </div>
 
           {/* Footer Submit Button */}
-          <div className="pt-3 border-t border-white/[0.06] flex items-center justify-end gap-3">
+          <div className="pt-3 border-t border-ec-hairline flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-xl text-xs font-semibold text-textMuted hover:text-white transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-xl text-xs font-semibold text-textMuted hover:text-ec-ink transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl bg-primary hover:bg-purple-600 text-white font-semibold text-xs flex items-center gap-2 transition-all shadow-md shadow-primary/20 cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent font-semibold text-xs flex items-center gap-2 transition-all shadow-md shadow-primary/20 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

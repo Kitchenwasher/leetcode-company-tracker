@@ -667,7 +667,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
         value: 'favorite',
         label: (
           <span className="flex items-center gap-2">
-            <Star className="w-3 h-3 text-amber-400 fill-amber-400 shrink-0" />
+            <Star className="w-3 h-3 text-ec-medium fill-amber-400 shrink-0" />
             <span>Starred</span>
           </span>
         ),
@@ -864,23 +864,23 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
       {/* 1. Page Header matching reference */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <p className="text-[11px] font-semibold text-zinc-500 uppercase tracking-wider font-mono">
+          <p className="text-[11px] font-semibold text-ec-ink-3 uppercase tracking-wider font-mono">
             PRACTICE &gt; QUESTIONS
           </p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-0.5">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ec-ink tracking-tight mt-0.5">
             Questions
           </h1>
-          <p className="text-xs sm:text-sm text-zinc-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-ec-ink-2 mt-0.5">
             Find and practice company-specific coding questions.
           </p>
         </div>
 
         {/* Atmospheric Slogan matching reference image */}
         <div className="hidden md:block text-right select-none">
-          <p className="text-base font-bold text-zinc-400 leading-tight">
+          <p className="text-base font-bold text-ec-ink-2 leading-tight">
             Better Developers
           </p>
-          <p className="text-base font-bold text-purple-400/90 leading-tight">
+          <p className="text-base font-bold text-ec-accent/90 leading-tight">
             Brighter Futures.
           </p>
         </div>
@@ -889,41 +889,41 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
       {/* 2. Top 4 Metric Summary Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Total Questions */}
-        <div className="rounded-xl bg-[#0D1117]/85 backdrop-blur-md border border-white/[0.08] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm">
+        <div className="rounded-xl bg-ec-panel  border border-ec-hairline p-4 sm:p-5 flex items-center gap-3.5 shadow-sm">
           <div className="w-10 h-10 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center text-primary shrink-0">
             <BookOpen className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-2xl font-bold text-white tracking-tight leading-none font-sans">
+            <p className="text-2xl font-bold text-ec-ink tracking-tight leading-none font-sans">
               {questions.length.toLocaleString()}
             </p>
-            <p className="text-xs text-zinc-400 mt-1 font-sans">Total Questions</p>
+            <p className="text-xs text-ec-ink-2 mt-1 font-sans">Total Questions</p>
           </div>
         </div>
 
         {/* Card 2: Solved */}
-        <div className="rounded-xl bg-[#0D1117]/85 backdrop-blur-md border border-white/[0.08] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm">
-          <div className="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0">
+        <div className="rounded-xl bg-ec-panel  border border-ec-hairline p-4 sm:p-5 flex items-center gap-3.5 shadow-sm">
+          <div className="w-10 h-10 rounded-lg bg-ec-easy-bg border border-emerald-500/25 flex items-center justify-center text-ec-easy shrink-0">
             <CheckCircle2 className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-2xl font-bold text-white tracking-tight leading-none font-sans">
+            <p className="text-2xl font-bold text-ec-ink tracking-tight leading-none font-sans">
               {totalSolved.toLocaleString()}
             </p>
-            <p className="text-xs text-zinc-400 mt-1 font-sans">Solved ({percentSolved}%)</p>
+            <p className="text-xs text-ec-ink-2 mt-1 font-sans">Solved ({percentSolved}%)</p>
           </div>
         </div>
 
         {/* Card 3: Remaining */}
-        <div className="rounded-xl bg-[#0D1117]/85 backdrop-blur-md border border-white/[0.08] p-4 sm:p-5 flex items-center gap-3.5 shadow-sm">
-          <div className="w-10 h-10 rounded-lg bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-purple-400 shrink-0">
+        <div className="rounded-xl bg-ec-panel  border border-ec-hairline p-4 sm:p-5 flex items-center gap-3.5 shadow-sm">
+          <div className="w-10 h-10 rounded-lg bg-ec-accent-soft border border-ec-accent/40 flex items-center justify-center text-ec-accent shrink-0">
             <Clock className="w-5 h-5" />
           </div>
           <div>
-            <p className="text-2xl font-bold text-white tracking-tight leading-none font-sans">
+            <p className="text-2xl font-bold text-ec-ink tracking-tight leading-none font-sans">
               {remainingCount.toLocaleString()}
             </p>
-            <p className="text-xs text-zinc-400 mt-1 font-sans">Remaining</p>
+            <p className="text-xs text-ec-ink-2 mt-1 font-sans">Remaining</p>
           </div>
         </div>
 
@@ -933,22 +933,22 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
             sounds.playClick();
             navigate('/practice');
           }}
-          className="rounded-xl bg-[#0D1117]/85 backdrop-blur-md border border-white/[0.08] hover:border-primary/40 p-4 sm:p-5 flex items-center justify-between transition-all cursor-pointer group shadow-sm"
+          className="rounded-xl bg-ec-panel  border border-ec-hairline hover:border-primary/40 p-4 sm:p-5 flex items-center justify-between transition-all cursor-pointer group shadow-sm"
         >
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-lg bg-primary/15 border border-primary/25 flex items-center justify-center text-primary group-hover:scale-105 transition-transform shrink-0">
               <BarChart2 className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-sm font-bold text-white font-sans group-hover:text-primary transition-colors leading-tight">
+              <p className="text-sm font-bold text-ec-ink font-sans group-hover:text-primary transition-colors leading-tight">
                 Keep practicing!
               </p>
-              <p className="text-xs text-zinc-400 mt-1 font-sans">
+              <p className="text-xs text-ec-ink-2 mt-1 font-sans">
                 Consistency beats everything.
               </p>
             </div>
           </div>
-          <ChevronRight className="w-4 h-4 text-zinc-500 group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0" />
+          <ChevronRight className="w-4 h-4 text-ec-ink-3 group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0" />
         </div>
       </div>
 
@@ -957,14 +957,14 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
 
       {/* 3. Search and Filters Toolbar */}
       <div className="space-y-2.5 relative z-30">
-        <div className="bg-[#0D1117]/85 backdrop-blur-md border border-white/[0.08] rounded-2xl p-3 sm:p-3.5 space-y-3 relative z-30 shadow-sm">
+        <div className="bg-ec-panel  border border-ec-hairline rounded-2xl p-3 sm:p-3.5 space-y-3 relative z-30 shadow-sm">
 
           {/* Tier 1: Intelligent Search Input (Left) + Primary Action Buttons (Right) */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
             {/* Intelligent Search Input */}
             <div className="relative flex-1 min-w-0">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
-                <Search className="w-4 h-4 text-zinc-400" />
+              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-ec-ink-2">
+                <Search className="w-4 h-4 text-ec-ink-2" />
               </div>
               <input
                 ref={searchInputRef}
@@ -972,7 +972,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search questions by title, #ID, topic, company..."
-                className="w-full h-9 pl-10 pr-20 bg-[#12161E] hover:bg-[#151922] focus:bg-[#12161E] border border-white/[0.08] focus:border-primary/60 rounded-xl text-xs text-white placeholder-zinc-500 outline-none transition-all font-sans"
+                className="w-full h-9 pl-10 pr-20 bg-ec-panel hover:bg-ec-panel focus:bg-ec-panel border border-ec-hairline focus:border-primary/60 rounded-xl text-xs text-ec-ink placeholder:text-ec-ink-3 outline-none transition-all font-sans"
               />
               {searchInput ? (
                 <button
@@ -982,14 +982,14 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                     setSearchInput('');
                     updateFilters({ search: undefined });
                   }}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-zinc-400 hover:text-white cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-ec-ink-2 hover:text-ec-ink cursor-pointer"
                   title="Clear search"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               ) : (
                 <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                  <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-zinc-400 bg-white/[0.04] border border-white/[0.08] rounded">
+                  <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-ec-ink-2 bg-ec-sunken/50 border border-ec-hairline rounded">
                     Ctrl K
                   </kbd>
                 </div>
@@ -1007,8 +1007,8 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                 }}
                 className={`h-9 flex items-center gap-1.5 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer select-none border shrink-0 ${
                   showAdvancedFilters || curatedList !== 'all'
-                    ? 'bg-primary text-white border-primary shadow-sm'
-                    : 'bg-[#161B22] text-zinc-300 hover:text-white border-white/[0.08] hover:border-white/20'
+                    ? 'bg-primary text-ec-on-accent border-primary shadow-sm'
+                    : 'bg-ec-panel text-ec-ink-2 hover:text-ec-ink border-ec-hairline hover:border-ec-hairline'
                 }`}
               >
                 <Filter className="w-3.5 h-3.5" />
@@ -1025,11 +1025,11 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                     ? 'No questions match your current filters'
                     : `Roll a random question from ${filteredQuestions.length} matches`
                 }
-                className="h-9 flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer select-none border shrink-0 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white border-purple-500/40 shadow-sm shadow-purple-500/25 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed group font-sans"
+                className="h-9 flex items-center gap-1.5 px-3.5 rounded-xl text-xs font-bold transition-all cursor-pointer select-none border shrink-0 bg-gradient-to-r from-ec-panel to-ec-panel hover:from-ec-panel hover:to-ec-panel text-ec-ink border-ec-accent/40 shadow-sm shadow-none active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed group font-sans"
               >
-                <Dices className="w-3.5 h-3.5 text-purple-200 group-hover:rotate-45 transition-transform" />
+                <Dices className="w-3.5 h-3.5 text-ec-accent group-hover:rotate-45 transition-transform" />
                 <span>Roll Random</span>
-                <span className="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-black/30 border border-white/20 text-white ml-0.5">
+                <span className="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-black/30 border border-ec-hairline text-ec-ink ml-0.5">
                   {filteredQuestions.length.toLocaleString()}
                 </span>
               </button>
@@ -1037,7 +1037,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
           </div>
 
           {/* Tier 2: Filter Selectors (Left) + Sort By (Right) */}
-          <div className="pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2 flex-wrap">
+          <div className="pt-2.5 border-t border-ec-hairline flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-2 flex-wrap">
               {/* Company Filter */}
               <GlideSelect
@@ -1155,8 +1155,8 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
 
         {/* Expandable Advanced Curated Study Sheets Bar */}
         {showAdvancedFilters && (
-          <div className="bg-[#0D1117]/85 backdrop-blur-md border border-white/[0.08] rounded-xl p-3 flex items-center gap-2 flex-wrap animate-fadeIn">
-            <span className="text-xs text-zinc-400 font-medium flex items-center gap-1 mr-1 font-mono">
+          <div className="bg-ec-panel  border border-ec-hairline rounded-xl p-3 flex items-center gap-2 flex-wrap animate-fadeIn">
+            <span className="text-xs text-ec-ink-2 font-medium flex items-center gap-1 mr-1 font-mono">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
               <span>Curated Tracks:</span>
             </span>
@@ -1171,8 +1171,8 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                   }}
                   className={`px-3 py-1 rounded-lg text-xs font-medium transition-all cursor-pointer border ${
                     isActive
-                      ? 'bg-primary text-white border-primary shadow-sm'
-                      : 'bg-[#161B22] text-zinc-400 hover:text-white border-white/[0.06] hover:border-white/15'
+                      ? 'bg-primary text-ec-on-accent border-primary shadow-sm'
+                      : 'bg-ec-panel text-ec-ink-2 hover:text-ec-ink border-ec-hairline hover:border-ec-hairline'
                   }`}
                 >
                   {opt.label}
@@ -1188,12 +1188,12 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
             {activeFilters.map((f) => (
               <span
                 key={f.key}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#161B22] text-zinc-300 border border-white/[0.08]"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-ec-panel text-ec-ink-2 border border-ec-hairline"
               >
                 <span>{f.label}</span>
                 <button
                   onClick={f.clear}
-                  className="hover:text-white text-zinc-500 cursor-pointer transition-colors"
+                  className="hover:text-ec-ink text-ec-ink-3 cursor-pointer transition-colors"
                   title="Remove filter"
                 >
                   <X className="w-3 h-3" />
@@ -1202,7 +1202,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
             ))}
             <button
               onClick={clearAllFilters}
-              className="text-primary hover:text-purple-300 font-semibold cursor-pointer transition-colors ml-1"
+              className="text-primary hover:text-ec-accent font-semibold cursor-pointer transition-colors ml-1"
             >
               Clear all
             </button>
@@ -1211,21 +1211,21 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
       </div>
 
       {/* 4. Questions Table matching the reference layout */}
-      <div className="rounded-2xl bg-[#0D1117]/85 backdrop-blur-md border border-white/[0.08] overflow-hidden shadow-xl relative z-10">
+      <div className="rounded-2xl bg-ec-panel  border border-ec-hairline overflow-hidden shadow-xl relative z-10">
         <div className="overflow-x-auto min-h-[440px]">
           <table className="w-full text-left border-collapse text-sm font-sans">
             <thead>
-              <tr className="text-xs text-zinc-400 border-b border-white/[0.08] bg-white/[0.01]">
-                <th className="py-3.5 px-4 w-14 font-mono text-zinc-400 font-semibold text-xs">#</th>
-                <th className="py-3.5 px-4 font-semibold text-zinc-300 min-w-[260px]">Question</th>
-                <th className="py-3.5 px-4 font-semibold text-zinc-300 w-28">Difficulty</th>
-                <th className="py-3.5 px-4 font-semibold text-zinc-300 min-w-[180px]">Topics</th>
-                <th className="py-3.5 px-4 font-semibold text-zinc-300 min-w-[180px]">Companies</th>
-                <th className="py-3.5 px-4 font-semibold text-zinc-300 w-36">Status</th>
-                <th className="py-3.5 px-4 font-semibold text-zinc-300 text-right w-32">Action</th>
+              <tr className="text-xs text-ec-ink-2 border-b border-ec-hairline bg-ec-sunken/50">
+                <th className="py-3.5 px-4 w-14 font-mono text-ec-ink-2 font-semibold text-xs">#</th>
+                <th className="py-3.5 px-4 font-semibold text-ec-ink-2 min-w-[260px]">Question</th>
+                <th className="py-3.5 px-4 font-semibold text-ec-ink-2 w-28">Difficulty</th>
+                <th className="py-3.5 px-4 font-semibold text-ec-ink-2 min-w-[180px]">Topics</th>
+                <th className="py-3.5 px-4 font-semibold text-ec-ink-2 min-w-[180px]">Companies</th>
+                <th className="py-3.5 px-4 font-semibold text-ec-ink-2 w-36">Status</th>
+                <th className="py-3.5 px-4 font-semibold text-ec-ink-2 text-right w-32">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04]">
+            <tbody className="divide-y divide-ec-hairline">
               {paginatedQuestions.map((q, idx) => {
                 const p = store.progress[String(q.id)];
                 const status = p?.status || 'todo';
@@ -1242,22 +1242,22 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                       sounds.playClick();
                       onNavigateToProblem(q.id);
                     }}
-                    className="hover:bg-white/[0.02] transition-colors cursor-pointer group"
+                    className="hover:bg-ec-sunken/50 transition-colors cursor-pointer group"
                   >
                     {/* Number */}
-                    <td className="py-3.5 px-4 font-mono text-zinc-500 text-xs font-medium">{rowNumber}</td>
+                    <td className="py-3.5 px-4 font-mono text-ec-ink-3 text-xs font-medium">{rowNumber}</td>
 
                     {/* Question Title + Metadata */}
                     <td className="py-3.5 px-4">
                       <div className="space-y-1">
-                        <p className="font-semibold text-white group-hover:text-primary transition-colors text-sm">
+                        <p className="font-semibold text-ec-ink group-hover:text-primary transition-colors text-sm">
                           {q.title}
                         </p>
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-mono text-zinc-500">#{q.id}</span>
+                          <span className="text-[11px] font-mono text-ec-ink-3">#{q.id}</span>
                           {isPopular && (
-                            <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20 text-[10px] font-medium">
-                              <Flame className="w-2.5 h-2.5 fill-rose-400 text-rose-400" />
+                            <span className="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-ec-hard-bg text-ec-hard border border-ec-hard/30 text-[10px] font-medium">
+                              <Flame className="w-2.5 h-2.5 fill-rose-400 text-ec-hard" />
                               <span>Popular</span>
                             </span>
                           )}
@@ -1268,17 +1268,17 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                     {/* Difficulty Badge */}
                     <td className="py-3.5 px-4">
                       {q.difficulty === 'Easy' && (
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-950/60 text-ec-easy border border-emerald-800/40">
                           Easy
                         </span>
                       )}
                       {q.difficulty === 'Medium' && (
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-amber-950/60 text-amber-400 border border-amber-800/40">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-amber-950/60 text-ec-medium border border-amber-800/40">
                           Medium
                         </span>
                       )}
                       {q.difficulty === 'Hard' && (
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-rose-950/60 text-rose-400 border border-rose-800/40">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-rose-950/60 text-ec-hard border border-rose-800/40">
                           Hard
                         </span>
                       )}
@@ -1295,13 +1295,13 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                               sounds.playClick();
                               updateFilters({ topic: t });
                             }}
-                            className="px-2.5 py-0.5 rounded-md text-xs bg-[#161B22] text-zinc-300 border border-white/[0.08] hover:border-white/20 transition-colors cursor-pointer"
+                            className="px-2.5 py-0.5 rounded-md text-xs bg-ec-panel text-ec-ink-2 border border-ec-hairline hover:border-ec-hairline transition-colors cursor-pointer"
                           >
                             {t}
                           </span>
                         ))}
                         {q.topics.length > 2 && (
-                          <span className="px-1.5 py-0.5 rounded text-[11px] font-mono text-zinc-400 bg-[#161B22] border border-white/[0.06]">
+                          <span className="px-1.5 py-0.5 rounded text-[11px] font-mono text-ec-ink-2 bg-ec-panel border border-ec-hairline">
                             +{q.topics.length - 2}
                           </span>
                         )}
@@ -1356,7 +1356,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                             sounds.playClick();
                             onNavigateToProblem(q.id);
                           }}
-                          className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-purple-600 text-white font-semibold text-xs transition-all cursor-pointer shadow-sm flex items-center gap-1 font-sans"
+                          className="px-3.5 py-1.5 rounded-lg bg-primary hover:bg-ec-accent text-ec-on-accent font-semibold text-xs transition-all cursor-pointer shadow-sm flex items-center gap-1 font-sans"
                         >
                           <span>Solve</span>
                           <span>&rarr;</span>
@@ -1367,25 +1367,25 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                             sounds.playClick();
                             setActiveMenuId(activeMenuId === q.id ? null : q.id);
                           }}
-                          className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+                          className="p-1 rounded-lg text-ec-ink-2 hover:text-ec-ink hover:bg-ec-sunken/50 transition-colors cursor-pointer"
                           title="More options"
                         >
                           <MoreVertical className="w-4 h-4" />
                         </button>
 
                         {activeMenuId === q.id && (
-                          <div className="absolute right-0 top-full mt-1 w-44 p-1.5 bg-[#0D1117] border border-white/[0.12] rounded-xl shadow-2xl z-50 text-left animate-fadeIn">
+                          <div className="absolute right-0 top-full mt-1 w-44 p-1.5 bg-ec-panel border border-ec-hairline rounded-xl shadow-2xl z-50 text-left animate-fadeIn">
                             <button
                               onClick={() => {
                                 sounds.playClick();
                                 onToggleFavorite(q.id);
                                 setActiveMenuId(null);
                               }}
-                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/[0.06] text-zinc-200 transition-colors cursor-pointer"
+                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs hover:bg-ec-sunken/50 text-ec-ink transition-colors cursor-pointer"
                             >
                               <Star
                                 className={`w-3.5 h-3.5 ${
-                                  isFav ? 'text-amber-400 fill-amber-400' : 'text-zinc-400'
+                                  isFav ? 'text-ec-medium fill-amber-400' : 'text-ec-ink-2'
                                 }`}
                               />
                               <span>{isFav ? 'Remove Favorite' : 'Add to Favorites'}</span>
@@ -1396,9 +1396,9 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() => setActiveMenuId(null)}
-                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/[0.06] text-zinc-200 transition-colors cursor-pointer"
+                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs hover:bg-ec-sunken/50 text-ec-ink transition-colors cursor-pointer"
                             >
-                              <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
+                              <ExternalLink className="w-3.5 h-3.5 text-ec-ink-2" />
                               <span>Open on LeetCode</span>
                             </a>
 
@@ -1407,9 +1407,9 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                                 navigator.clipboard.writeText(`${window.location.origin}/problem/${q.id}`);
                                 setActiveMenuId(null);
                               }}
-                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs hover:bg-white/[0.06] text-zinc-200 transition-colors cursor-pointer"
+                              className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs hover:bg-ec-sunken/50 text-ec-ink transition-colors cursor-pointer"
                             >
-                              <Copy className="w-3.5 h-3.5 text-zinc-400" />
+                              <Copy className="w-3.5 h-3.5 text-ec-ink-2" />
                               <span>Copy Problem Link</span>
                             </button>
                           </div>
@@ -1422,12 +1422,12 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
 
               {paginatedQuestions.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="py-16 text-center text-zinc-400">
-                    <p className="text-base font-semibold text-white">No questions matched your filters</p>
-                    <p className="text-xs text-zinc-500 mt-1">Try clearing some filters or searching for another term.</p>
+                  <td colSpan={8} className="py-16 text-center text-ec-ink-2">
+                    <p className="text-base font-semibold text-ec-ink">No questions matched your filters</p>
+                    <p className="text-xs text-ec-ink-3 mt-1">Try clearing some filters or searching for another term.</p>
                     <button
                       onClick={clearAllFilters}
-                      className="mt-3 px-3 py-1.5 rounded-lg bg-primary text-white text-xs font-semibold cursor-pointer"
+                      className="mt-3 px-3 py-1.5 rounded-lg bg-primary text-ec-on-accent text-xs font-semibold cursor-pointer"
                     >
                       Clear all filters
                     </button>
@@ -1441,7 +1441,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
 
       {/* 5. Pagination matching reference image */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1 select-none">
-        <div className="text-xs text-zinc-400 font-sans">
+        <div className="text-xs text-ec-ink-2 font-sans">
           Showing {(safePage - 1) * pageSize + 1}–{Math.min(safePage * pageSize, totalCount)} of{' '}
           {totalCount.toLocaleString()} questions
         </div>
@@ -1454,7 +1454,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
               updateFilters({ page: safePage - 1 });
             }}
             disabled={safePage <= 1}
-            className="w-8 h-8 rounded-lg bg-[#11141A] border border-white/[0.08] hover:border-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-ec-panel border border-ec-hairline hover:border-ec-hairline disabled:opacity-30 disabled:cursor-not-allowed text-ec-ink-2 hover:text-ec-ink flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Previous Page"
           >
             <ChevronLeft className="w-4 h-4" />
@@ -1464,7 +1464,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
           {getPaginationPages(safePage, totalPages).map((pageNum, i) => {
             if (pageNum === '...') {
               return (
-                <span key={`ellipsis-${i}`} className="w-8 text-center text-xs text-zinc-500">
+                <span key={`ellipsis-${i}`} className="w-8 text-center text-xs text-ec-ink-3">
                   ...
                 </span>
               );
@@ -1480,8 +1480,8 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                 }}
                 className={`w-8 h-8 rounded-lg text-xs font-semibold transition-all cursor-pointer flex items-center justify-center ${
                   isPageActive
-                    ? 'bg-primary text-white shadow-md'
-                    : 'bg-[#11141A] border border-white/[0.08] text-zinc-300 hover:text-white hover:border-white/20'
+                    ? 'bg-primary text-ec-on-accent shadow-md'
+                    : 'bg-ec-panel border border-ec-hairline text-ec-ink-2 hover:text-ec-ink hover:border-ec-hairline'
                 }`}
               >
                 {pageNum}
@@ -1496,7 +1496,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
               updateFilters({ page: safePage + 1 });
             }}
             disabled={safePage >= totalPages}
-            className="w-8 h-8 rounded-lg bg-[#11141A] border border-white/[0.08] hover:border-white/20 disabled:opacity-30 disabled:cursor-not-allowed text-zinc-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-lg bg-ec-panel border border-ec-hairline hover:border-ec-hairline disabled:opacity-30 disabled:cursor-not-allowed text-ec-ink-2 hover:text-ec-ink flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Next Page"
           >
             <ChevronRight className="w-4 h-4" />

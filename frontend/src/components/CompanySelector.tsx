@@ -130,7 +130,7 @@ export const CompanySelector: React.FC<CompanySelectorProps> = ({
                   onClick={() => setActiveTier(tier)}
                   className={`px-2 py-0.5 text-xs font-mono rounded-[2px] whitespace-nowrap transition-colors ${
                     activeTier === tier
-                      ? 'bg-primary text-black font-bold shadow-terminal-glow'
+                      ? 'bg-primary text-ec-on-accent font-bold '
                       : 'bg-surfaceElevated text-textMuted hover:text-primary'
                   }`}
                 >

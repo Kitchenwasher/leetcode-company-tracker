@@ -108,22 +108,22 @@ export const SubscriptionModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fade-in font-sans">
-      <div className="relative w-full max-w-2xl bg-[#0E1217] border border-white/[0.12] rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85  animate-fade-in font-sans">
+      <div className="relative w-full max-w-2xl bg-ec-panel border border-ec-hairline rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-white/[0.08] flex items-center justify-between bg-[#12161E]/50">
+        <div className="p-4 sm:p-5 border-b border-ec-hairline flex items-center justify-between bg-ec-panel">
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse" />
             <div className="flex items-center gap-2">
-              <Crown className="w-4 h-4 text-amber-400" />
-              <h3 className="font-bold text-white text-sm">
-                Cheat Code Pro • Upgrade Plan
+              <Crown className="w-4 h-4 text-ec-medium" />
+              <h3 className="font-bold text-ec-ink text-sm">
+                EdgeCase Pro • Upgrade Plan
               </h3>
             </div>
           </div>
           <button
             onClick={() => setShowSubscriptionModal(false)}
-            className="p-1.5 rounded-xl text-textMuted hover:text-white hover:bg-white/[0.06] transition-colors cursor-pointer"
+            className="p-1.5 rounded-xl text-textMuted hover:text-ec-ink hover:bg-ec-sunken/50 transition-colors cursor-pointer"
             title="Close modal"
           >
             <X className="w-4 h-4" />
@@ -134,11 +134,11 @@ export const SubscriptionModal: React.FC = () => {
         <div className="p-5 sm:p-7 overflow-y-auto space-y-6">
           {/* Hero Banner */}
           <div className="text-center max-w-lg mx-auto">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-400 text-xs font-semibold mb-3">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/20 text-ec-medium text-xs font-semibold mb-3">
+              <Sparkles className="w-3.5 h-3.5 text-ec-medium" />
               <span>Verified FAANG Prep Platform</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-ec-ink tracking-tight">
               Unlock Full Pro Access
             </h2>
             <p className="text-xs sm:text-sm text-textSecondary mt-1.5 leading-relaxed">
@@ -147,13 +147,13 @@ export const SubscriptionModal: React.FC = () => {
           </div>
 
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs text-center font-medium">
+            <div className="p-3.5 rounded-xl bg-ec-hard-bg border border-ec-hard/30 text-ec-hard text-xs text-center font-medium">
               {errorMsg}
             </div>
           )}
 
           {successMsg && (
-            <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs text-center font-medium">
+            <div className="p-3.5 rounded-xl bg-ec-medium-bg border border-ec-medium/30 text-ec-medium text-xs text-center font-medium">
               {successMsg}
             </div>
           )}
@@ -168,8 +168,8 @@ export const SubscriptionModal: React.FC = () => {
               }}
               className={`relative rounded-2xl p-5 border-2 transition-all cursor-pointer flex flex-col justify-between ${
                 selectedPlan === 'lifetime'
-                  ? 'bg-[#12161E] border-amber-400 shadow-xl shadow-amber-400/10 ring-1 ring-amber-400/40'
-                  : 'bg-[#12161E]/40 border-white/[0.08] hover:border-white/20'
+                  ? 'bg-ec-panel border-amber-400 shadow-xl shadow-amber-400/10 ring-1 ring-amber-400/40'
+                  : 'bg-ec-panel border-ec-hairline hover:border-ec-hairline'
               }`}
             >
               {/* Top Banner Tag */}
@@ -180,50 +180,50 @@ export const SubscriptionModal: React.FC = () => {
 
               <div>
                 <div className="flex items-center justify-between pt-1 mb-2">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">
+                  <span className="text-xs font-bold text-ec-ink uppercase tracking-wider">
                     Lifetime Access Pass
                   </span>
                   <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                    selectedPlan === 'lifetime' ? 'border-amber-400 bg-amber-400' : 'border-zinc-600'
+                    selectedPlan === 'lifetime' ? 'border-amber-400 bg-amber-400' : 'border-ec-hairline'
                   }`}>
                     {selectedPlan === 'lifetime' && <Check className="w-3 h-3 text-black stroke-[3]" />}
                   </div>
                 </div>
 
                 <div className="flex items-baseline gap-1.5 my-3">
-                  <span className="text-3xl font-extrabold text-white font-mono">₹2,000</span>
+                  <span className="text-3xl font-extrabold text-ec-ink font-mono">₹2,000</span>
                   <span className="text-xs text-textSecondary font-sans font-medium">/ one-time</span>
                 </div>
 
-                <p className="text-[11px] text-amber-400 font-medium bg-amber-400/10 border border-amber-400/20 rounded-lg p-2 leading-relaxed">
+                <p className="text-[11px] text-ec-medium font-medium bg-amber-400/10 border border-amber-400/20 rounded-lg p-2 leading-relaxed">
                   Pay once and get lifetime access to everything. Zero recurring subscriptions or fees.
                 </p>
 
                 <ul className="mt-4 space-y-2 text-xs text-textSecondary">
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>Lifetime unlock for all 3,399 questions</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>Interactive Whiteboard Canvas for diagramming</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>Unlimited timed mock interviews forever</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>All 659 company frequency roadmaps</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>100% Ad-Free Experience</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-white/[0.06] text-[11px] text-zinc-400">
+              <div className="mt-5 pt-3 border-t border-ec-hairline text-[11px] text-ec-ink-2">
                 One-time payment • Never charged again.
               </div>
             </div>
@@ -236,56 +236,56 @@ export const SubscriptionModal: React.FC = () => {
               }}
               className={`relative rounded-2xl p-5 border-2 transition-all cursor-pointer flex flex-col justify-between ${
                 selectedPlan === 'monthly'
-                  ? 'bg-[#12161E] border-amber-400 shadow-xl shadow-amber-400/10 ring-1 ring-amber-400/40'
-                  : 'bg-[#12161E]/40 border-white/[0.08] hover:border-white/20'
+                  ? 'bg-ec-panel border-amber-400 shadow-xl shadow-amber-400/10 ring-1 ring-amber-400/40'
+                  : 'bg-ec-panel border-ec-hairline hover:border-ec-hairline'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">
+                  <span className="text-xs font-bold text-ec-ink uppercase tracking-wider">
                     1-Month Membership
                   </span>
                   <div className={`w-4 h-4 rounded-full border flex items-center justify-center ${
-                    selectedPlan === 'monthly' ? 'border-amber-400 bg-amber-400' : 'border-zinc-600'
+                    selectedPlan === 'monthly' ? 'border-amber-400 bg-amber-400' : 'border-ec-hairline'
                   }`}>
                     {selectedPlan === 'monthly' && <Check className="w-3 h-3 text-black stroke-[3]" />}
                   </div>
                 </div>
 
                 <div className="flex items-baseline gap-1.5 my-3">
-                  <span className="text-3xl font-extrabold text-white font-mono">₹299</span>
+                  <span className="text-3xl font-extrabold text-ec-ink font-mono">₹299</span>
                   <span className="text-xs text-textSecondary font-sans font-medium">/ month</span>
                 </div>
 
-                <p className="text-[11px] text-zinc-300 bg-white/[0.03] border border-white/[0.06] rounded-lg p-2 leading-relaxed">
+                <p className="text-[11px] text-ec-ink-2 bg-ec-sunken/50 border border-ec-hairline rounded-lg p-2 leading-relaxed">
                   Billed monthly. Full platform unlock with complete flexibility to cancel anytime.
                 </p>
 
                 <ul className="mt-4 space-y-2 text-xs text-textSecondary">
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>Full platform unlock for 1 month</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>Interactive Whiteboard Canvas for diagramming</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>Unlimited timed mock simulations</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>All 659 company frequency roadmaps</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                    <Check className="w-3.5 h-3.5 text-ec-medium shrink-0" />
                     <span>100% Ad-Free Experience</span>
                   </li>
                 </ul>
               </div>
 
-              <div className="mt-5 pt-3 border-t border-white/[0.06] text-[11px] text-zinc-400">
+              <div className="mt-5 pt-3 border-t border-ec-hairline text-[11px] text-ec-ink-2">
                 Billed monthly at ₹299 • Cancel anytime.
               </div>
             </div>
@@ -310,7 +310,7 @@ export const SubscriptionModal: React.FC = () => {
                 type="button"
                 onClick={handleVerifyPayment}
                 disabled={isVerifying}
-                className="text-xs text-amber-400 hover:text-amber-300 underline font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 py-1"
+                className="text-xs text-ec-medium hover:text-ec-medium underline font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50 py-1"
               >
                 {isVerifying ? (
                   <>
@@ -326,7 +326,7 @@ export const SubscriptionModal: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowEmailInput(true)}
-                  className="text-[11px] text-zinc-400 hover:text-zinc-200 transition-colors cursor-pointer"
+                  className="text-[11px] text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer"
                 >
                   Paid with a different email on Buy Me a Coffee?
                 </button>
@@ -337,7 +337,7 @@ export const SubscriptionModal: React.FC = () => {
                     placeholder="Enter email used on Buy Me a Coffee"
                     value={customEmail}
                     onChange={(e) => setCustomEmail(e.target.value)}
-                    className="flex-1 px-3 py-1.5 rounded-lg bg-black/50 border border-white/20 text-white text-xs placeholder:text-zinc-500 focus:outline-none focus:border-amber-400"
+                    className="flex-1 px-3 py-1.5 rounded-lg bg-black/50 border border-ec-hairline text-ec-ink text-xs placeholder:text-ec-ink-3 focus:outline-none focus:border-amber-400"
                   />
                   <button
                     type="button"
@@ -353,17 +353,17 @@ export const SubscriptionModal: React.FC = () => {
           </div>
 
           {/* Security & Payment Badges */}
-          <div className="border-t border-white/[0.06] pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-textMuted">
+          <div className="border-t border-ec-hairline pt-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-textMuted">
             <div className="flex items-center gap-2">
-              <Shield className="w-3.5 h-3.5 text-emerald-400" />
+              <Shield className="w-3.5 h-3.5 text-ec-easy" />
               <span>UPI, Cards, Apple Pay, Google Pay & NetBanking Supported</span>
             </div>
 
-            <div className="flex items-center gap-3 font-mono text-[10px] text-zinc-400">
-              <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06]">UPI</span>
-              <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06]">GPay</span>
-              <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06]">PayTM</span>
-              <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.06]">Cards</span>
+            <div className="flex items-center gap-3 font-mono text-[10px] text-ec-ink-2">
+              <span className="px-2 py-0.5 rounded bg-ec-sunken/50 border border-ec-hairline">UPI</span>
+              <span className="px-2 py-0.5 rounded bg-ec-sunken/50 border border-ec-hairline">GPay</span>
+              <span className="px-2 py-0.5 rounded bg-ec-sunken/50 border border-ec-hairline">PayTM</span>
+              <span className="px-2 py-0.5 rounded bg-ec-sunken/50 border border-ec-hairline">Cards</span>
             </div>
           </div>
         </div>

@@ -1,7 +1,7 @@
 {
-  "name": "leettracker-frontend",
-  "displayName": "Cheat Code",
-  "description": "Cheat Code - Company-Wise Technical Interview Preparation Platform",
+  "name": "edgecase-frontend",
+  "displayName": "EdgeCase",
+  "description": "EdgeCase - Company-Wise Technical Interview Preparation & Spaced Repetition Platform",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -23,6 +23,7 @@
     "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@types/canvas-confetti": "^1.9.0",
     "@types/node": "^22.10.0",
     "@types/react": "^18.3.12",

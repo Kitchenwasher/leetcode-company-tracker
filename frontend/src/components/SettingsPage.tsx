@@ -24,6 +24,7 @@ import {
 } from 'lucide-react';
 import { Question, UserStoreState } from '../types';
 import { useAuth } from '../context/AuthContext';
+import { useThemeAccent, ThemeMode } from '../context/ThemeAccentContext';
 import { exportBackupJSON, exportQuestionsCSV } from '../services/storage';
 import { sounds } from '../utils/sound';
 import { paymentApi } from '../api/paymentApi';
@@ -45,6 +46,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
 }) => {
   const navigate = useNavigate();
   const { user, isPro, isAuthenticated, updateProfile, refreshSession, logout, setShowSubscriptionModal } = useAuth();
+  const { themeMode, setThemeMode } = useThemeAccent();
 
   const [name, setName] = useState(user.name || '');
   const [targetCompany, setTargetCompany] = useState(user.targetCompany || 'google');
@@ -160,15 +162,15 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   };
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6 sm:space-y-8 text-white font-sans">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto space-y-6 sm:space-y-8 text-ec-ink font-sans">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ec-hairline pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-textSecondary tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-ec-sunken/50 border border-ec-hairline text-[11px] font-medium text-textSecondary tracking-wider uppercase">
             <Settings className="w-3 h-3 text-primary" />
             <span>Settings & Preferences</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 font-sans">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ec-ink tracking-tight mt-1 font-sans">
             Account & Data Configuration
           </h1>
           <p className="text-xs sm:text-sm text-textSecondary mt-1">
@@ -189,9 +191,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         <div className="md:col-span-7 space-y-6">
           
           {/* Profile Form Card */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0E1217] p-6 shadow-xl space-y-5">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-              <span className="text-sm font-semibold text-white flex items-center gap-2">
+          <div className="rounded-2xl border border-ec-hairline bg-ec-panel p-6 shadow-xl space-y-5">
+            <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
+              <span className="text-sm font-semibold text-ec-ink flex items-center gap-2">
                 <User className="w-4 h-4 text-primary" />
                 <span>User Profile</span>
               </span>
@@ -210,7 +212,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your Name"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#12161E] border border-white/[0.08] focus:border-primary text-xs text-white outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-ec-panel border border-ec-hairline focus:border-primary text-xs text-ec-ink outline-none transition-colors"
                 />
               </div>
 
@@ -222,7 +224,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   type="email"
                   value={user.email}
                   disabled
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#12161E]/50 border border-white/[0.05] text-xs text-textMuted cursor-not-allowed"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-ec-panel border border-ec-hairline text-xs text-textMuted cursor-not-allowed"
                 />
                 <span className="text-[11px] text-textMuted mt-1 block">
                   Email is linked to your authentication account.
@@ -238,7 +240,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   <select
                     value={targetCompany}
                     onChange={(e) => setTargetCompany(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#12161E] border border-white/[0.08] focus:border-primary text-xs text-white outline-none transition-colors cursor-pointer capitalize"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-ec-panel border border-ec-hairline focus:border-primary text-xs text-ec-ink outline-none transition-colors cursor-pointer capitalize"
                   >
                     <option value="google">Google</option>
                     <option value="meta">Meta</option>
@@ -262,7 +264,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                     max={20}
                     value={dailyTarget}
                     onChange={(e) => setDailyTarget(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#12161E] border border-white/[0.08] focus:border-primary text-xs text-white outline-none transition-colors font-mono"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-ec-panel border border-ec-hairline focus:border-primary text-xs text-ec-ink outline-none transition-colors font-mono"
                   />
                 </div>
               </div>
@@ -277,7 +279,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   value={leetcodeUsername}
                   onChange={(e) => setLeetcodeUsername(e.target.value)}
                   placeholder="e.g. tour_guide"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#12161E] border border-white/[0.08] focus:border-primary text-xs text-white outline-none transition-colors font-mono"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-ec-panel border border-ec-hairline focus:border-primary text-xs text-ec-ink outline-none transition-colors font-mono"
                 />
               </div>
 
@@ -285,7 +287,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-5 py-2.5 rounded-xl bg-primary hover:bg-purple-600 text-white text-xs font-semibold shadow-md shadow-primary/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 font-sans"
+                  className="px-5 py-2.5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent text-xs font-semibold shadow-md shadow-primary/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50 font-sans"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{isSaving ? 'Saving Changes...' : 'Save Changes'}</span>
@@ -294,18 +296,68 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             </form>
           </div>
 
+          {/* Appearance: Swiss Lab Surface Register */}
+          <div className="rounded-ec-md border border-ec-hairline bg-ec-panel p-6 space-y-4">
+            <div className="border-b border-ec-hairline pb-3">
+              <span className="text-sm font-semibold text-ec-ink">
+                Appearance
+              </span>
+              <p className="text-xs text-ec-ink-2 mt-0.5">
+                One shared component system across three glare-free surface registers.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {([
+                { mode: 'stone' as ThemeMode, label: 'Warm Stone', sub: 'Mid-tone light', bg: '#D6CFC2', panel: '#E1DBD0', ink: '#151310' },
+                { mode: 'taupe' as ThemeMode, label: 'Warm Taupe', sub: 'Moodier desk', bg: '#C4BCB0', panel: '#D2CBBF', ink: '#14120F' },
+                { mode: 'dark' as ThemeMode, label: 'Anodized Dark', sub: 'Warm charcoal', bg: '#161412', panel: '#1F1C19', ink: '#ECE6DC' },
+              ]).map((opt) => {
+                const active = themeMode === opt.mode;
+                return (
+                  <button
+                    key={opt.mode}
+                    type="button"
+                    onClick={() => {
+                      sounds.playClick();
+                      setThemeMode(opt.mode);
+                    }}
+                    className={`p-3 rounded-ec text-left border transition-all cursor-pointer ${
+                      active
+                        ? 'border-ec-accent bg-ec-accent-soft'
+                        : 'border-ec-hairline bg-ec-sunken/40 hover:border-ec-hairline-strong'
+                    }`}
+                  >
+                    <div
+                      className="h-10 rounded-[3px] border border-black/15 mb-2.5 flex items-end p-1.5 gap-1"
+                      style={{ backgroundColor: opt.bg }}
+                    >
+                      <span className="h-full w-4 rounded-[2px]" style={{ backgroundColor: opt.panel }} />
+                      <span className="h-3 flex-1 rounded-[2px]" style={{ backgroundColor: opt.ink }} />
+                      <span className="h-3 w-3 rounded-[2px] bg-ec-accent" />
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-ec-ink">{opt.label}</span>
+                      {active && <span className="w-2 h-2 rounded-full bg-ec-accent" />}
+                    </div>
+                    <p className="font-mono text-[10px] text-ec-ink-3 mt-0.5">{opt.sub}</p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Account Tier & Subscription Card */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0E1217] p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-              <span className="text-sm font-semibold text-white flex items-center gap-2">
+          <div className="rounded-2xl border border-ec-hairline bg-ec-panel p-6 shadow-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
+              <span className="text-sm font-semibold text-ec-ink flex items-center gap-2">
                 <Crown className="w-4 h-4 text-primary" />
                 <span>Subscription &amp; Billing</span>
               </span>
               <span
                 className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
                   isPro
-                    ? 'bg-primary text-black'
-                    : 'bg-white/[0.06] text-textSecondary border border-white/[0.08]'
+                    ? 'bg-ec-accent text-ec-on-accent'
+                    : 'bg-ec-sunken/50 text-textSecondary border border-ec-hairline'
                 }`}
               >
                 {isPro ? 'Pro Member' : 'Free Tier'}
@@ -324,7 +376,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   type="button"
                   onClick={handleOpenStripePortal}
                   disabled={isOpeningPortal}
-                  className="px-4 py-2.5 rounded-xl bg-white/[0.06] hover:bg-white/[0.1] text-white text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer border border-white/[0.08]"
+                  className="px-4 py-2.5 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken text-ec-ink text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer border border-ec-hairline"
                 >
                   <ExternalLink className="w-3.5 h-3.5 text-primary" />
                   <span>{isOpeningPortal ? 'Connecting to Stripe...' : 'Manage Subscription (Stripe Portal)'}</span>
@@ -333,15 +385,15 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             ) : (
               <div className="space-y-3 pt-1">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                  <div className="p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
                     <span className="text-[10px] font-bold text-primary uppercase">Offer 1: Annual Special</span>
-                    <p className="text-base font-bold text-white font-mono mt-0.5">₹2,000</p>
-                    <p className="text-[11px] text-zinc-400">1st full year, then ₹299/mo</p>
+                    <p className="text-base font-bold text-ec-ink font-mono mt-0.5">₹2,000</p>
+                    <p className="text-[11px] text-ec-ink-2">1st full year, then ₹299/mo</p>
                   </div>
-                  <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                    <span className="text-[10px] font-bold text-zinc-400 uppercase">Offer 2: Monthly</span>
-                    <p className="text-base font-bold text-white font-mono mt-0.5">₹299</p>
-                    <p className="text-[11px] text-zinc-400">per month, cancel anytime</p>
+                  <div className="p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
+                    <span className="text-[10px] font-bold text-ec-ink-2 uppercase">Offer 2: Monthly</span>
+                    <p className="text-base font-bold text-ec-ink font-mono mt-0.5">₹299</p>
+                    <p className="text-[11px] text-ec-ink-2">per month, cancel anytime</p>
                   </div>
                 </div>
 
@@ -350,7 +402,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                     sounds.playClick();
                     setShowSubscriptionModal(true);
                   }}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-primary hover:bg-purple-600 text-white text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer font-sans shadow-md shadow-primary/20"
+                  className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer font-sans shadow-md shadow-primary/20"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Upgrade to Pro via Stripe</span>
@@ -359,9 +411,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             )}
 
             {/* VIP / Friend Pass Promo Code */}
-            <div className="pt-3 border-t border-white/[0.06] space-y-2.5">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-white">
-                <Ticket className="w-3.5 h-3.5 text-amber-400" />
+            <div className="pt-3 border-t border-ec-hairline space-y-2.5">
+              <div className="flex items-center gap-1.5 text-xs font-semibold text-ec-ink">
+                <Ticket className="w-3.5 h-3.5 text-ec-medium" />
                 <span>Redeem VIP / Friend Pass</span>
               </div>
               <p className="text-[11px] text-textSecondary">
@@ -369,14 +421,14 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
               </p>
 
               {vipRedeemMessage && (
-                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-ec-easy-bg border border-ec-easy/30 text-ec-easy text-xs flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{vipRedeemMessage}</span>
                 </div>
               )}
 
               {vipRedeemError && (
-                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-400 text-xs flex items-center gap-2">
+                <div className="p-3 rounded-xl bg-ec-hard-bg border border-ec-hard/30 text-ec-hard text-xs flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>{vipRedeemError}</span>
                 </div>
@@ -388,7 +440,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   value={vipCode}
                   onChange={(e) => setVipCode(e.target.value)}
                   placeholder="e.g. CHEATCODE_VIP_2026"
-                  className="flex-1 px-3 py-2 rounded-xl bg-[#12161E] border border-white/[0.08] focus:border-amber-400 text-xs text-white uppercase font-mono tracking-wider outline-none placeholder:normal-case placeholder:font-sans placeholder:tracking-normal"
+                  className="flex-1 px-3 py-2 rounded-xl bg-ec-panel border border-ec-hairline focus:border-amber-400 text-xs text-ec-ink uppercase font-mono tracking-wider outline-none placeholder:normal-case placeholder:font-sans placeholder:tracking-normal"
                 />
                 <button
                   type="submit"
@@ -402,18 +454,18 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
 
           {/* App & Question Experience Preferences Card */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0E1217] p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-              <span className="text-sm font-semibold text-white flex items-center gap-2">
+          <div className="rounded-2xl border border-ec-hairline bg-ec-panel p-6 shadow-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
+              <span className="text-sm font-semibold text-ec-ink flex items-center gap-2">
                 <Dices className="w-4 h-4 text-primary" />
                 <span>Question Experience &amp; Animation</span>
               </span>
             </div>
 
-            <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-[#12161E] border border-white/[0.06]">
+            <div className="flex items-center justify-between gap-4 p-4 rounded-xl bg-ec-panel border border-ec-hairline">
               <div className="space-y-1">
-                <p className="text-xs font-semibold text-white">Random Question Roll Animation</p>
-                <p className="text-[11px] text-zinc-400 leading-relaxed">
+                <p className="text-xs font-semibold text-ec-ink">Random Question Roll Animation</p>
+                <p className="text-[11px] text-ec-ink-2 leading-relaxed">
                   Display an animated spinning reel and celebration when rolling a random question from filters.
                 </p>
               </div>
@@ -430,7 +482,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   setRollAnimationEnabled(next);
                 }}
                 className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none ${
-                  rollAnimationEnabled ? 'bg-primary' : 'bg-zinc-700'
+                  rollAnimationEnabled ? 'bg-primary' : 'bg-ec-sunken'
                 }`}
               >
                 <span
@@ -448,9 +500,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         <div className="md:col-span-5 space-y-6">
           
           {/* Data Backup & Export Card */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0E1217] p-6 shadow-xl space-y-5">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-              <span className="text-sm font-semibold text-white flex items-center gap-2">
+          <div className="rounded-2xl border border-ec-hairline bg-ec-panel p-6 shadow-xl space-y-5">
+            <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
+              <span className="text-sm font-semibold text-ec-ink flex items-center gap-2">
                 <Download className="w-4 h-4 text-primary" />
                 <span>Backup &amp; Export</span>
               </span>
@@ -468,23 +520,23 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   sounds.playClick();
                   exportBackupJSON(store);
                 }}
-                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#12161E] hover:bg-[#161B24] border border-white/[0.08] hover:border-primary/40 text-xs text-white transition-all cursor-pointer group"
+                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-ec-panel hover:bg-ec-panel border border-ec-hairline hover:border-primary/40 text-xs text-ec-ink transition-all cursor-pointer group"
               >
                 <div className="flex items-center gap-3">
                   <Download className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
                   <div className="text-left">
-                    <span className="font-semibold block text-white">Download JSON Backup</span>
+                    <span className="font-semibold block text-ec-ink">Download JSON Backup</span>
                     <span className="text-[11px] text-textMuted">Save complete progress snapshot</span>
                   </div>
                 </div>
               </button>
 
               {/* JSON Restore */}
-              <label className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#12161E] hover:bg-[#161B24] border border-white/[0.08] hover:border-primary/40 text-xs text-white transition-all cursor-pointer group">
+              <label className="w-full flex items-center justify-between p-3.5 rounded-xl bg-ec-panel hover:bg-ec-panel border border-ec-hairline hover:border-primary/40 text-xs text-ec-ink transition-all cursor-pointer group">
                 <div className="flex items-center gap-3">
                   <Upload className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
                   <div className="text-left">
-                    <span className="font-semibold block text-white">Restore from JSON</span>
+                    <span className="font-semibold block text-ec-ink">Restore from JSON</span>
                     <span className="text-[11px] text-textMuted">Import previously saved snapshot</span>
                   </div>
                 </div>
@@ -502,12 +554,12 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   sounds.playClick();
                   exportQuestionsCSV(questions, store.progress, store.selectedCompany || 'google');
                 }}
-                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#12161E] hover:bg-[#161B24] border border-white/[0.08] hover:border-primary/40 text-xs text-white transition-all cursor-pointer group"
+                className="w-full flex items-center justify-between p-3.5 rounded-xl bg-ec-panel hover:bg-ec-panel border border-ec-hairline hover:border-primary/40 text-xs text-ec-ink transition-all cursor-pointer group"
               >
                 <div className="flex items-center gap-3">
                   <FileSpreadsheet className="w-4 h-4 text-primary group-hover:scale-110 transition-transform" />
                   <div className="text-left">
-                    <span className="font-semibold block text-white">Export Questions CSV</span>
+                    <span className="font-semibold block text-ec-ink">Export Questions CSV</span>
                     <span className="text-[11px] text-textMuted">Spreadsheet with notes &amp; status</span>
                   </div>
                 </div>
@@ -516,9 +568,9 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
 
           {/* Privacy & Cookie Preferences (GDPR / Google CMP) */}
-          <div className="rounded-2xl border border-white/[0.08] bg-[#0E1217] p-6 shadow-xl space-y-4">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-              <span className="text-sm font-semibold text-white flex items-center gap-2">
+          <div className="rounded-2xl border border-ec-hairline bg-ec-panel p-6 shadow-xl space-y-4">
+            <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
+              <span className="text-sm font-semibold text-ec-ink flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-primary" />
                 <span>Privacy &amp; Cookie Preferences</span>
               </span>
@@ -533,7 +585,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   sounds.playClick();
                   openGoogleConsentSettings();
                 }}
-                className="px-4 py-2 rounded-xl bg-[#12161E] hover:bg-[#161B24] border border-white/[0.08] hover:border-primary/40 text-xs font-semibold text-white transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-ec-panel hover:bg-ec-panel border border-ec-hairline hover:border-primary/40 text-xs font-semibold text-ec-ink transition-all cursor-pointer"
               >
                 Manage Cookie Choices
               </button>
@@ -543,7 +595,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   sounds.playClick();
                   navigate('/privacy');
                 }}
-                className="px-4 py-2 rounded-xl bg-transparent hover:bg-white/[0.04] text-xs text-textSecondary hover:text-white transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-transparent hover:bg-ec-sunken/50 text-xs text-textSecondary hover:text-ec-ink transition-colors cursor-pointer"
               >
                 View Privacy Policy
               </button>
@@ -551,10 +603,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
           </div>
 
           {/* Danger Zone: Reset & Sign Out */}
-          <div className="rounded-2xl border border-rose-500/20 bg-[#0E1217] p-6 shadow-xl space-y-4">
+          <div className="rounded-2xl border border-ec-hard/30 bg-ec-panel p-6 shadow-xl space-y-4">
             <div className="flex items-center justify-between border-b border-rose-500/10 pb-3">
-              <span className="text-sm font-semibold text-rose-400 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-rose-400" />
+              <span className="text-sm font-semibold text-ec-hard flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4 text-ec-hard" />
                 <span>Danger Zone</span>
               </span>
             </div>
@@ -562,7 +614,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             <div className="space-y-3">
               <button
                 onClick={handleReset}
-                className="w-full flex items-center justify-between p-3 rounded-xl bg-rose-500/10 hover:bg-rose-500/15 border border-rose-500/20 text-xs text-rose-400 transition-all cursor-pointer"
+                className="w-full flex items-center justify-between p-3 rounded-xl bg-ec-hard-bg hover:bg-ec-hard-bg border border-ec-hard/30 text-xs text-ec-hard transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-2">
                   <Trash2 className="w-3.5 h-3.5" />
@@ -576,7 +628,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
                   logout();
                   navigate('/');
                 }}
-                className="w-full flex items-center justify-between p-3 rounded-xl bg-white/[0.02] hover:bg-white/[0.05] border border-white/[0.08] text-xs text-textSecondary hover:text-white transition-all cursor-pointer"
+                className="w-full flex items-center justify-between p-3 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken/50 border border-ec-hairline text-xs text-textSecondary hover:text-ec-ink transition-all cursor-pointer"
               >
                 <div className="flex items-center gap-2">
                   <LogOut className="w-3.5 h-3.5" />

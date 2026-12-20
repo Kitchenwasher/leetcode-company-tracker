@@ -164,7 +164,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
         particleCount: 60,
         spread: 70,
         origin: { y: 0.7 },
-        colors: ['#FFFF00', '#FFF94D', '#B8B800'],
+        colors: ['#E84310', '#151310', '#EAE4D8'],
       });
       onSaveProgress({
         status: newStatus,
@@ -242,7 +242,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
   // Simple clean markdown parser for notes preview
   const renderMarkdown = (text: string) => {
     if (!text.trim()) {
-      return <p className="text-slate-500 italic">No notes written yet. Switch to Edit to jot down intuition and complexities.</p>;
+      return <p className="text-ec-ink-3 italic">No notes written yet. Switch to Edit to jot down intuition and complexities.</p>;
     }
     const lines = text.split('\n');
     return lines.map((line, i) => {
@@ -268,7 +268,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
   const currentApproach: SolutionApproach | undefined = solutionData?.approaches[selectedApproachIndex];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#0C0B0A]/65  animate-fade-in">
       <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-surfaceElevated border border-border rounded-2xl shadow-2xl overflow-hidden">
         {/* Header */}
         <div className="p-4 sm:p-5 border-b border-border/90 bg-surface/60 flex items-start justify-between gap-4">
@@ -300,7 +300,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
               )}
             </div>
 
-            <h2 className="text-lg sm:text-xl font-bold text-white tracking-tight truncate">
+            <h2 className="text-lg sm:text-xl font-bold text-ec-ink tracking-tight truncate">
               {q.title}
             </h2>
 
@@ -342,7 +342,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl bg-surfaceElevated/80 hover:bg-slate-700 text-textMuted hover:text-white transition-colors"
+              className="p-2 rounded-xl bg-surfaceElevated/80 hover:bg-ec-sunken text-textMuted hover:text-ec-ink transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -364,14 +364,14 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                     className={`px-2.5 py-1 text-xs font-medium rounded-lg capitalize transition-all ${
                       status === st
                         ? st === 'solved'
-                          ? 'bg-primary text-white font-bold shadow-sm'
+                          ? 'bg-primary text-ec-on-accent font-bold shadow-sm'
                           : st === 'mastered'
-                          ? 'bg-primary text-white font-bold shadow-sm'
+                          ? 'bg-primary text-ec-on-accent font-bold shadow-sm'
                           : st === 'in-progress'
-                          ? 'bg-primary text-white font-bold shadow-sm'
+                          ? 'bg-primary text-ec-on-accent font-bold shadow-sm'
                           : st === 'review'
-                          ? 'bg-medium text-white font-bold shadow-sm'
-                          : 'bg-slate-700 text-white font-bold'
+                          ? 'bg-medium text-ec-ink font-bold shadow-sm'
+                          : 'bg-slate-700 text-ec-ink font-bold'
                         : 'bg-slate-850 text-textMuted hover:text-textPrimary'
                     }`}
                   >
@@ -401,7 +401,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                       className={`w-5 h-5 ${
                         star <= confidence
                           ? 'text-primary fill-primary'
-                          : 'text-slate-600 hover:text-textMuted'
+                          : 'text-ec-ink-3 hover:text-textMuted'
                       }`}
                     />
                   </button>
@@ -448,7 +448,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                   className={`p-1.5 rounded-lg font-medium text-xs flex items-center gap-1 transition-colors ${
                     isTimerRunning
                       ? 'bg-hard/15 text-hard border border-hard/40'
-                      : 'bg-primary text-black font-bold hover:bg-primary'
+                      : 'bg-primary text-ec-on-accent font-bold hover:bg-primary'
                   }`}
                 >
                   {isTimerRunning ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
@@ -459,7 +459,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                     setIsTimerRunning(false);
                     setTimerSeconds(timerMode === 'countdown' ? countdownMinutes * 60 : 0);
                   }}
-                  className="p-1.5 rounded-lg bg-slate-850 hover:bg-slate-750 text-textMuted hover:text-white"
+                  className="p-1.5 rounded-lg bg-slate-850 hover:bg-slate-750 text-textMuted hover:text-ec-ink"
                   title="Reset Timer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
@@ -487,25 +487,25 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
             <div className="flex items-center gap-1.5">
               <button
                 onClick={() => handleScheduleReview(1)}
-                className="px-2.5 py-1 text-xs rounded-lg bg-surfaceElevated hover:bg-primary text-textSecondary hover:text-white transition-colors"
+                className="px-2.5 py-1 text-xs rounded-lg bg-surfaceElevated hover:bg-primary text-textSecondary hover:text-ec-on-accent transition-colors"
               >
                 Tomorrow (+1d)
               </button>
               <button
                 onClick={() => handleScheduleReview(3)}
-                className="px-2.5 py-1 text-xs rounded-lg bg-surfaceElevated hover:bg-primary text-textSecondary hover:text-white transition-colors"
+                className="px-2.5 py-1 text-xs rounded-lg bg-surfaceElevated hover:bg-primary text-textSecondary hover:text-ec-on-accent transition-colors"
               >
                 In 3 Days (+3d)
               </button>
               <button
                 onClick={() => handleScheduleReview(7)}
-                className="px-2.5 py-1 text-xs rounded-lg bg-surfaceElevated hover:bg-primary text-textSecondary hover:text-white transition-colors"
+                className="px-2.5 py-1 text-xs rounded-lg bg-surfaceElevated hover:bg-primary text-textSecondary hover:text-ec-on-accent transition-colors"
               >
                 In 1 Week (+7d)
               </button>
               <button
                 onClick={() => handleScheduleReview(30)}
-                className="px-2.5 py-1 text-xs rounded-lg bg-surfaceElevated hover:bg-primary text-textSecondary hover:text-white transition-colors"
+                className="px-2.5 py-1 text-xs rounded-lg bg-surfaceElevated hover:bg-primary text-textSecondary hover:text-ec-on-accent transition-colors"
               >
                 In 1 Month (+30d)
               </button>
@@ -571,7 +571,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                 <Palette className="w-3.5 h-3.5 text-primary" />
                 <span>Whiteboard Canvas</span>
                 {!isPro && (
-                  <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                  <span className="flex items-center gap-1 text-[9px] font-black uppercase tracking-wider px-1.5 py-0.5 rounded bg-amber-400/20 text-ec-medium border border-amber-400/30">
                     <Lock className="w-2.5 h-2.5" />
                     PRO
                   </span>
@@ -595,7 +595,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                 <button
                   onClick={() => setNotesView('edit')}
                   className={`flex items-center gap-1 px-2 py-0.5 rounded-md transition-colors ${
-                    notesView === 'edit' ? 'bg-primary text-black font-bold' : 'text-textMuted hover:text-white'
+                    notesView === 'edit' ? 'bg-primary text-ec-on-accent font-bold' : 'text-textMuted hover:text-ec-ink'
                   }`}
                 >
                   <Edit3 className="w-3 h-3" /> Edit
@@ -603,7 +603,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                 <button
                   onClick={() => setNotesView('preview')}
                   className={`flex items-center gap-1 px-2 py-0.5 rounded-md transition-colors ${
-                    notesView === 'preview' ? 'bg-primary text-black font-bold' : 'text-textMuted hover:text-white'
+                    notesView === 'preview' ? 'bg-primary text-ec-on-accent font-bold' : 'text-textMuted hover:text-ec-ink'
                   }`}
                 >
                   <Eye className="w-3 h-3" /> Preview
@@ -636,7 +636,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                       </div>
                       <div>
                         <span className="text-[10px] uppercase font-bold text-textMuted tracking-wider">Core Pattern</span>
-                        <h4 className="text-xs sm:text-sm font-bold text-white">{solutionData.corePattern}</h4>
+                        <h4 className="text-xs sm:text-sm font-bold text-ec-ink">{solutionData.corePattern}</h4>
                       </div>
                     </div>
 
@@ -653,7 +653,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                             }}
                             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                               isSelected
-                                ? 'bg-primary text-black font-bold shadow-md border border-primary'
+                                ? 'bg-primary text-ec-on-accent font-bold shadow-md border border-primary'
                                 : 'bg-slate-850 text-textMuted hover:text-textPrimary hover:bg-border border border-border/40'
                             }`}
                           >
@@ -728,14 +728,14 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                         <div className="p-3 bg-surface/90 border-b border-border flex items-center justify-between">
                           <div className="flex items-center gap-2">
                             <span className="text-xs font-mono font-bold text-primary">C++ (Google Style)</span>
-                            <span className="text-slate-600">•</span>
+                            <span className="text-ec-ink-3">•</span>
                             <span className="text-xs text-textMuted truncate">{currentApproach.name}</span>
                           </div>
 
                           <div className="flex items-center gap-2">
                             <button
                               onClick={() => handleSendToScratchpad(currentApproach.cppCode)}
-                              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary/30 hover:bg-primary/50 border border-borderActive/40 text-xs font-mono text-primary hover:text-white transition-colors"
+                              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-primary/30 hover:bg-primary/50 border border-borderActive/40 text-xs font-mono text-primary hover:text-ec-ink transition-colors"
                               title="Send this code into your interactive Scratchpad"
                             >
                               <Terminal className="w-3.5 h-3.5" />
@@ -744,7 +744,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
 
                             <button
                               onClick={() => handleCopySolutionCode(currentApproach.cppCode)}
-                              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surfaceElevated hover:bg-slate-700 text-xs font-mono text-textSecondary transition-colors"
+                              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surfaceElevated hover:bg-ec-sunken text-xs font-mono text-textSecondary transition-colors"
                             >
                               {copiedSolutionCode ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5" />}
                               {copiedSolutionCode ? 'Copied' : 'Copy C++'}
@@ -801,7 +801,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                       {/* Interview Tips */}
                       {solutionData.interviewTips && (
                         <div className="p-3.5 rounded-xl bg-surfaceElevated border border-border text-xs text-primary space-y-1">
-                          <span className="font-bold text-white uppercase tracking-wider">🗣️ Interviewer Discussion Advice</span>
+                          <span className="font-bold text-ec-ink uppercase tracking-wider">🗣️ Interviewer Discussion Advice</span>
                           <ul className="list-disc pl-4 space-y-0.5 text-textSecondary">
                             {solutionData.interviewTips.map((tip, idx) => (
                               <li key={idx}>{tip}</li>
@@ -826,7 +826,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                     <Tag className="w-3.5 h-3.5 text-primary" />
                     Personal Tags
                   </span>
-                  <span className="text-[11px] text-slate-500">e.g. revisit, dp-pattern, tricky-pointers</span>
+                  <span className="text-[11px] text-ec-ink-3">e.g. revisit, dp-pattern, tricky-pointers</span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -853,13 +853,13 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                       onChange={(e) => setTagInput(e.target.value)}
                       onKeyDown={handleAddTag}
                       placeholder="+ Add tag (Enter)"
-                      className="px-2.5 py-1 bg-surfaceElevated border border-border/60 rounded-lg text-xs text-white placeholder-slate-500 font-mono focus:outline-none focus:border-borderActive"
+                      className="px-2.5 py-1 bg-surfaceElevated border border-border/60 rounded-lg text-xs text-ec-ink placeholder-slate-500 font-mono focus:outline-none focus:border-borderActive"
                     />
                     {tagInput.trim() && (
                       <button
                         type="button"
                         onClick={handleAddTag}
-                        className="p-1 rounded-lg bg-primary hover:bg-primary text-white text-xs"
+                        className="p-1 rounded-lg bg-primary hover:bg-primary text-ec-on-accent text-xs"
                       >
                         <Plus className="w-3.5 h-3.5" />
                       </button>
@@ -872,7 +872,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                 <>
                   <div className="flex items-center justify-between text-xs text-textMuted">
                     <span>Markdown supported (# Header, - bullet, `code`, Time/Space O(N))</span>
-                    <span className="text-[11px] text-slate-500">Auto-saves continuously</span>
+                    <span className="text-[11px] text-ec-ink-3">Auto-saves continuously</span>
                   </div>
                   <textarea
                     value={notes}
@@ -901,7 +901,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                       onClick={() => setCodeLang(lang)}
                       className={`px-2.5 py-1 text-xs font-mono font-medium rounded-lg uppercase ${
                         codeLang === lang
-                          ? 'bg-primary text-black font-bold'
+                          ? 'bg-primary text-ec-on-accent font-bold'
                           : 'bg-surfaceElevated text-textMuted hover:text-textPrimary'
                       }`}
                     >
@@ -913,7 +913,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleInsertStarter}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surfaceElevated hover:bg-slate-700 text-xs text-primary transition-colors"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surfaceElevated hover:bg-ec-sunken text-xs text-primary transition-colors"
                     title="Insert boilerplate solution signature"
                   >
                     <Terminal className="w-3.5 h-3.5" />
@@ -922,7 +922,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
 
                   <button
                     onClick={handleCopyCode}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surfaceElevated hover:bg-slate-700 text-xs font-mono text-textSecondary transition-colors"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surfaceElevated hover:bg-ec-sunken text-xs font-mono text-textSecondary transition-colors"
                   >
                     {copiedCode ? <Check className="w-3.5 h-3.5 text-primary" /> : <Copy className="w-3.5 h-3.5" />}
                     {copiedCode ? 'Copied' : 'Copy Code'}
@@ -948,15 +948,15 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
                 <WhiteboardCanvas questionId={q.id} height={380} isActive={true} />
               ) : (
                 <div className="p-8 rounded-2xl bg-surfaceElevated border border-border text-center space-y-4">
-                  <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-amber-400">
+                  <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-400/10 border border-amber-400/30 flex items-center justify-center text-ec-medium">
                     <Palette className="w-6 h-6" />
                   </div>
                   <div className="space-y-1">
-                    <div className="inline-flex items-center gap-1 text-[10px] font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/30 mb-1">
+                    <div className="inline-flex items-center gap-1 text-[10px] font-bold text-ec-medium bg-amber-400/10 px-2 py-0.5 rounded-full border border-amber-400/30 mb-1">
                       <Lock className="w-3 h-3" />
                       PRO FEATURE
                     </div>
-                    <h3 className="text-sm font-bold text-white">Whiteboard Diagram Canvas</h3>
+                    <h3 className="text-sm font-bold text-ec-ink">Whiteboard Diagram Canvas</h3>
                     <p className="text-xs text-textMuted max-w-sm mx-auto">
                       Diagram data structures, trace recursion trees, and sketch solutions directly alongside the problem with CheatCode Pro.
                     </p>
@@ -996,7 +996,7 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
           {activeTab === 'companies' && (
             <div className="space-y-3">
               <p className="text-xs text-textMuted">
-                This question has been asked by <strong className="text-white">{askingCompanies.length}</strong> companies in recent interview rounds:
+                This question has been asked by <strong className="text-ec-ink">{askingCompanies.length}</strong> companies in recent interview rounds:
               </p>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 max-h-56 overflow-y-auto p-1">
                 {askingCompanies.map((c) => {
@@ -1023,12 +1023,12 @@ export const QuestionDetailModal: React.FC<QuestionDetailModalProps> = ({
 
         {/* Footer */}
         <div className="p-3 border-t border-border bg-surface/70 flex items-center justify-between px-5">
-          <span className="text-xs text-slate-500">
+          <span className="text-xs text-ec-ink-3">
             Last revised: {initialProgress.lastSolvedAt ? new Date(initialProgress.lastSolvedAt).toLocaleDateString() : 'Not yet solved'}
           </span>
           <button
             onClick={onClose}
-            className="px-4 py-1.5 rounded-xl bg-primary hover:bg-primary text-white text-xs font-semibold shadow-sm transition-colors"
+            className="px-4 py-1.5 rounded-xl bg-primary hover:bg-primary text-ec-on-accent text-xs font-semibold shadow-sm transition-colors"
           >
             Done
           </button>

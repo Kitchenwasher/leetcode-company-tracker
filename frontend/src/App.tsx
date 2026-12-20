@@ -109,7 +109,7 @@ const ProblemRouteView: React.FC<ProblemRouteViewProps> = ({
         </p>
         <button
           onClick={handleBack}
-          className="px-4 py-2 bg-primary hover:bg-primaryHover text-black text-xs font-bold rounded-[2px] transition-all cursor-pointer"
+          className="px-4 py-2 bg-primary hover:bg-primaryHover text-ec-on-accent text-xs font-bold rounded-[2px] transition-all cursor-pointer"
         >
           [ &larr; RETURN_TO_PROBLEM_LIST ]
         </button>
@@ -437,7 +437,7 @@ export const App: React.FC = () => {
       particleCount: 45,
       spread: 60,
       origin: { y: 0.6 },
-      colors: ['#FFFF00', '#FFF94D', '#B8B800'],
+      colors: ['#E84310', '#151310', '#EAE4D8'],
     });
     navigate(`/problem/${chosen.id}`);
   };
@@ -535,7 +535,7 @@ export const App: React.FC = () => {
               particleCount: 50,
               spread: 60,
               origin: { y: 0.8 },
-              colors: ['#FFFF00', '#FFF94D', '#B8B800'],
+              colors: ['#E84310', '#151310', '#EAE4D8'],
             });
           } else {
             sounds.playClick();
@@ -609,7 +609,7 @@ export const App: React.FC = () => {
   return (
     <SmoothScrollProvider>
       <ClickSpark />
-      <div className="min-h-screen bg-background text-textPrimary flex flex-col font-mono selection:bg-primary/30 selection:text-primary bg-ambient-grid transition-colors">
+      <div className="min-h-screen bg-ec-canvas text-ec-ink flex flex-col font-sans selection:bg-ec-accent/25 selection:text-ec-ink transition-colors">
         <Routes>
           {/* Landing Page */}
           <Route
@@ -642,6 +642,8 @@ export const App: React.FC = () => {
               <ProtectedRoute>
                 <AppSidebarLayout
                   store={store}
+                  questions={allQuestions}
+                  companies={companiesDict}
                   onOpenMockModal={() => setShowMockModal(true)}
                   onOpenAnalyticsModal={() => setShowAnalyticsModal(true)}
                   onOpenPlanner={() => setShowPlannerModal(true)}
@@ -896,7 +898,10 @@ export const App: React.FC = () => {
           isOpen={showLeetCodeSyncModal}
           onClose={() => setShowLeetCodeSyncModal(false)}
           allQuestions={allQuestions}
-          onBatchUpdateStatus={handleBatchUpdateStatus}
+          onImported={async () => {
+            const progress = await progressApi.getProgress();
+            setStore(prev => ({ ...prev, progress }));
+          }}
         />
       </div>
     </SmoothScrollProvider>

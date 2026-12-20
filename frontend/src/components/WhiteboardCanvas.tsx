@@ -255,16 +255,16 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
   };
 
   return (
-    <div className="flex flex-col rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden shadow-xl">
+    <div className="flex flex-col rounded-2xl bg-ec-canvas border border-ec-hairline overflow-hidden shadow-xl">
       {/* Top Toolbar */}
-      <div className="p-3 bg-slate-900 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="p-3 bg-ec-panel border-b border-ec-hairline flex flex-wrap items-center justify-between gap-3">
         {/* Drawing Tools */}
-        <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className="flex items-center gap-1 bg-ec-canvas p-1 rounded-xl border border-ec-hairline">
           <button
             type="button"
             onClick={() => setTool('pen')}
             className={`p-1.5 rounded-lg transition-colors ${
-              tool === 'pen' ? 'bg-primary text-black font-bold text-white' : 'text-slate-400 hover:text-slate-200'
+              tool === 'pen' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'
             }`}
             title="Pen / Freehand"
           >
@@ -274,7 +274,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
             type="button"
             onClick={() => setTool('circle')}
             className={`p-1.5 rounded-lg transition-colors ${
-              tool === 'circle' ? 'bg-primary text-black font-bold text-white' : 'text-slate-400 hover:text-slate-200'
+              tool === 'circle' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'
             }`}
             title="Tree / Graph Node (Circle)"
           >
@@ -284,7 +284,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
             type="button"
             onClick={() => setTool('rect')}
             className={`p-1.5 rounded-lg transition-colors ${
-              tool === 'rect' ? 'bg-primary text-black font-bold text-white' : 'text-slate-400 hover:text-slate-200'
+              tool === 'rect' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'
             }`}
             title="Array / DP Cell (Box)"
           >
@@ -294,7 +294,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
             type="button"
             onClick={() => setTool('arrow')}
             className={`p-1.5 rounded-lg transition-colors ${
-              tool === 'arrow' ? 'bg-primary text-black font-bold text-white' : 'text-slate-400 hover:text-slate-200'
+              tool === 'arrow' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'
             }`}
             title="Pointer / Edge (Arrow)"
           >
@@ -304,7 +304,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
             type="button"
             onClick={() => setTool('eraser')}
             className={`p-1.5 rounded-lg transition-colors ${
-              tool === 'eraser' ? 'bg-primary text-black font-bold text-white' : 'text-slate-400 hover:text-slate-200'
+              tool === 'eraser' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'
             }`}
             title="Eraser"
           >
@@ -313,7 +313,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
         </div>
 
         {/* Color Palette */}
-        <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <div className="flex items-center gap-1.5 bg-ec-canvas p-1 rounded-xl border border-ec-hairline">
           {colors.map((c) => (
             <button
               key={c.value}
@@ -329,7 +329,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
         </div>
 
         {/* Stroke Width */}
-        <div className="flex items-center gap-1.5 bg-slate-950 px-2 py-1 rounded-xl border border-slate-800 text-xs text-slate-400">
+        <div className="flex items-center gap-1.5 bg-ec-canvas px-2 py-1 rounded-xl border border-ec-hairline text-xs text-ec-ink-2">
           <span>Width:</span>
           {[2, 4, 7].map((w) => (
             <button
@@ -337,7 +337,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
               type="button"
               onClick={() => setLineWidth(w)}
               className={`px-1.5 py-0.5 rounded text-[11px] font-bold ${
-                lineWidth === w ? 'bg-primary text-black font-bold text-white' : 'hover:text-white'
+                lineWidth === w ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'hover:text-ec-ink'
               }`}
             >
               {w}px
@@ -358,7 +358,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
             type="button"
             onClick={handleUndo}
             disabled={history.length <= 1}
-            className="p-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 disabled:opacity-30 transition-colors"
+            className="p-1.5 rounded-lg bg-ec-canvas hover:bg-ec-sunken border border-ec-hairline text-ec-ink-2 disabled:opacity-30 transition-colors"
             title="Undo"
           >
             <RotateCcw className="w-4 h-4" />
@@ -367,7 +367,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
           <button
             type="button"
             onClick={handleClear}
-            className="p-1.5 rounded-lg bg-slate-950 hover:bg-error/15 border border-slate-800 hover:border-error/40 text-error transition-colors"
+            className="p-1.5 rounded-lg bg-ec-canvas hover:bg-error/15 border border-ec-hairline hover:border-error/40 text-error transition-colors"
             title="Clear Board"
           >
             <Trash2 className="w-4 h-4" />
@@ -376,7 +376,7 @@ export const WhiteboardCanvas: React.FC<WhiteboardCanvasProps> = ({
           <button
             type="button"
             onClick={handleDownload}
-            className="p-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-primary hover:text-white transition-colors"
+            className="p-1.5 rounded-lg bg-ec-canvas hover:bg-ec-sunken border border-ec-hairline text-primary hover:text-ec-ink transition-colors"
             title="Download PNG Diagram"
           >
             <Download className="w-4 h-4" />

@@ -1,11 +1,11 @@
 import React from 'react';
 
 interface ProgressBarProps {
-  value: number; // 0 to 100 or current count
+  value: number;
   max?: number;
   label?: string;
   sublabel?: string;
-  color?: 'primary' | 'emerald' | 'amber' | 'rose' | 'blue';
+  color?: 'primary' | 'ink' | 'emerald' | 'amber' | 'rose' | 'blue';
   size?: 'sm' | 'md' | 'lg';
   showPercentage?: boolean;
   className?: string;
@@ -21,20 +21,22 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   showPercentage = true,
   className = '',
 }) => {
-  const percentage = Math.min(100, Math.max(0, Math.round((value / max) * 100)));
+  const safeMax = max > 0 ? max : 1;
+  const percentage = Math.min(100, Math.max(0, Math.round((value / safeMax) * 100)));
 
   const colorStyles = {
-    primary: 'bg-gradient-to-r from-[#7C3AED] to-[#A855F7]',
-    emerald: 'bg-emerald-400',
-    amber: 'bg-amber-400',
-    rose: 'bg-rose-400',
-    blue: 'bg-sky-400',
+    primary: 'bg-ec-accent',
+    ink: 'bg-ec-ink',
+    emerald: 'bg-ec-easy',
+    amber: 'bg-ec-medium',
+    rose: 'bg-ec-hard',
+    blue: 'bg-ec-ink-2',
   };
 
   const heightStyles = {
-    sm: 'h-1.5',
-    md: 'h-2',
-    lg: 'h-3',
+    sm: 'h-1',
+    md: 'h-1.5',
+    lg: 'h-2',
   };
 
   return (
@@ -42,19 +44,19 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       {(label || showPercentage) && (
         <div className="flex items-center justify-between text-xs font-sans">
           <div className="flex items-center gap-1.5">
-            {label && <span className="font-medium text-zinc-300">{label}</span>}
-            {sublabel && <span className="text-zinc-500">({sublabel})</span>}
+            {label && <span className="font-medium text-ec-ink">{label}</span>}
+            {sublabel && <span className="text-ec-ink-3 font-mono text-[11px]">{sublabel}</span>}
           </div>
           {showPercentage && (
-            <span className="font-medium text-zinc-400 font-mono text-[11px]">
+            <span className="font-medium text-ec-ink-2 font-mono text-[11px] font-tabular">
               {percentage}%
             </span>
           )}
         </div>
       )}
-      <div className={`w-full rounded-full bg-white/[0.06] overflow-hidden ${heightStyles[size]}`}>
+      <div className={`w-full rounded-[2px] bg-ec-sunken overflow-hidden ${heightStyles[size]}`}>
         <div
-          className={`h-full rounded-full transition-all duration-500 ease-out ${colorStyles[color]}`}
+          className={`h-full rounded-[2px] transition-all duration-300 ease-out ${colorStyles[color]}`}
           style={{ width: `${percentage}%` }}
         />
       </div>

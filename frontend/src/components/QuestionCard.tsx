@@ -54,7 +54,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         particleCount: 40,
         spread: 50,
         origin: { y: 0.8 },
-        colors: ['#FFFF00', '#FFF94D', '#B8B800'],
+        colors: ['#E84310', '#151310', '#EAE4D8'],
       });
     } else {
       sounds.playClick();
@@ -67,7 +67,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
     switch (status) {
       case 'mastered':
         return (
-          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold font-mono bg-primary/15 text-primary border border-primary/40 shadow-terminal-glow">
+          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] text-[10px] font-bold font-mono bg-primary/15 text-primary border border-primary/40 ">
             <Award className="w-3 h-3" /> [MASTERED]
           </span>
         );
@@ -230,7 +230,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         <div className="w-full h-1 bg-surfaceElevated overflow-hidden rounded-[1px]">
           <div
             className={`h-full ${
-              freqNum > 70 ? 'bg-primary shadow-terminal-glow' : 'bg-textSecondary'
+              freqNum > 70 ? 'bg-primary ' : 'bg-textSecondary'
             }`}
             style={{ width: `${Math.min(100, freqNum)}%` }}
           />

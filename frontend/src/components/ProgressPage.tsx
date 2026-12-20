@@ -23,15 +23,15 @@ interface ProgressPageProps {
 }
 
 const CORE_TOPICS = [
-  { topic: 'Arrays & Hashing', tags: ['Array', 'Hash Table', 'String'], color: 'bg-emerald-500' },
-  { topic: 'Two Pointers', tags: ['Two Pointers'], color: 'bg-emerald-500' },
-  { topic: 'Sliding Window', tags: ['Sliding Window'], color: 'bg-emerald-500' },
-  { topic: 'Trees & BST', tags: ['Tree', 'Binary Tree', 'Binary Search Tree'], color: 'bg-primary' },
-  { topic: 'Dynamic Programming', tags: ['Dynamic Programming'], color: 'bg-primary' },
-  { topic: 'Graphs & BFS/DFS', tags: ['Graph', 'Breadth-First Search', 'Depth-First Search'], color: 'bg-primary' },
-  { topic: 'Binary Search', tags: ['Binary Search'], color: 'bg-blue-400' },
-  { topic: 'Backtracking', tags: ['Backtracking'], color: 'bg-blue-400' },
-  { topic: 'Heap & Priority Queue', tags: ['Heap (Priority Queue)', 'Heap'], color: 'bg-purple-400' },
+  { topic: 'Arrays & Hashing', tags: ['Array', 'Hash Table', 'String'], color: 'bg-ec-ink' },
+  { topic: 'Two Pointers', tags: ['Two Pointers'], color: 'bg-ec-ink' },
+  { topic: 'Sliding Window', tags: ['Sliding Window'], color: 'bg-ec-ink' },
+  { topic: 'Trees & BST', tags: ['Tree', 'Binary Tree', 'Binary Search Tree'], color: 'bg-ec-accent' },
+  { topic: 'Dynamic Programming', tags: ['Dynamic Programming'], color: 'bg-ec-accent' },
+  { topic: 'Graphs & BFS/DFS', tags: ['Graph', 'Breadth-First Search', 'Depth-First Search'], color: 'bg-ec-accent' },
+  { topic: 'Binary Search', tags: ['Binary Search'], color: 'bg-ec-ink-2' },
+  { topic: 'Backtracking', tags: ['Backtracking'], color: 'bg-ec-ink-2' },
+  { topic: 'Heap & Priority Queue', tags: ['Heap (Priority Queue)', 'Heap'], color: 'bg-ec-ink-2' },
 ];
 
 export const ProgressPage: React.FC<ProgressPageProps> = ({
@@ -121,15 +121,15 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
   }, [totalSolved]);
 
   return (
-    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-white font-sans">
+    <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-ec-ink font-sans">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/[0.08] pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ec-hairline pb-5">
         <div>
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-textSecondary tracking-wider uppercase">
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-ec-sunken/50 border border-ec-hairline text-[11px] font-medium text-textSecondary tracking-wider uppercase">
             <Sparkles className="w-3 h-3 text-primary" />
             <span>Progress & Analytics</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mt-1 font-sans">
+          <h1 className="text-2xl sm:text-3xl font-bold text-ec-ink tracking-tight mt-1 font-sans">
             Skill Mastery & Telemetry
           </h1>
           <p className="text-xs sm:text-sm text-textSecondary mt-1 max-w-2xl">
@@ -139,7 +139,7 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
 
         <button
           onClick={() => navigate('/questions')}
-          className="px-4 py-2.5 rounded-xl bg-primary hover:bg-purple-600 text-white font-semibold text-xs flex items-center gap-2 transition-all shadow-md shadow-primary/20 cursor-pointer font-sans shrink-0"
+          className="px-4 py-2.5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent font-semibold text-xs flex items-center gap-2 transition-all shadow-md shadow-primary/20 cursor-pointer font-sans shrink-0"
         >
           <span>Continue Solving</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -152,11 +152,11 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
       {/* Row 1: Macro Solved Ring Card (5 cols) + Difficulty Breakdown Card (7 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {/* Card 1: Overall Mastery (5 cols) */}
-        <div className="lg:col-span-5 bg-[#0E1217] border border-white/[0.08] rounded-2xl p-6 flex flex-col justify-between items-center text-center space-y-4">
+        <div className="lg:col-span-5 bg-ec-panel border border-ec-hairline rounded-2xl p-6 flex flex-col justify-between items-center text-center space-y-4">
           <div className="w-full flex items-center justify-between">
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-primary" />
-              <h2 className="text-sm font-semibold text-white">Overall Completion</h2>
+              <h2 className="text-sm font-semibold text-ec-ink">Overall Completion</h2>
             </div>
             <span className="text-xs text-textMuted font-mono">Macro Index</span>
           </div>
@@ -167,7 +167,7 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
                 cx="50"
                 cy="50"
                 r="40"
-                className="text-white/[0.06]"
+                className="text-ec-ink/[0.06]"
                 strokeWidth="8"
                 stroke="currentColor"
                 fill="transparent"
@@ -186,7 +186,7 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
               />
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold text-white font-mono">
+              <span className="text-2xl font-bold text-ec-ink font-mono">
                 {totalSolved}
               </span>
               <span className="text-xs text-textMuted font-mono">
@@ -204,28 +204,28 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
             </p>
           </div>
 
-          <div className="w-full grid grid-cols-3 gap-2.5 pt-4 border-t border-white/[0.06]">
-            <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+          <div className="w-full grid grid-cols-3 gap-2.5 pt-4 border-t border-ec-hairline">
+            <div className="p-2.5 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
               <p className="text-[10px] text-textMuted uppercase font-medium">Mastered</p>
-              <p className="text-xs sm:text-sm font-bold text-white font-mono mt-0.5">{masteredCount}</p>
+              <p className="text-xs sm:text-sm font-bold text-ec-ink font-mono mt-0.5">{masteredCount}</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <div className="p-2.5 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
               <p className="text-[10px] text-textMuted uppercase font-medium">Review</p>
-              <p className="text-xs sm:text-sm font-bold text-white font-mono mt-0.5">{reviewCount}</p>
+              <p className="text-xs sm:text-sm font-bold text-ec-ink font-mono mt-0.5">{reviewCount}</p>
             </div>
-            <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <div className="p-2.5 rounded-xl bg-ec-sunken/50 border border-ec-hairline">
               <p className="text-[10px] text-textMuted uppercase font-medium">Global Acc</p>
-              <p className="text-xs sm:text-sm font-bold text-emerald-400 font-mono mt-0.5">{globalAccuracy}</p>
+              <p className="text-xs sm:text-sm font-bold text-ec-easy font-mono mt-0.5">{globalAccuracy}</p>
             </div>
           </div>
         </div>
 
         {/* Card 2: Difficulty Breakdown (7 cols) */}
-        <div className="lg:col-span-7 bg-[#0E1217] border border-white/[0.08] rounded-2xl p-6 space-y-4 flex flex-col justify-between">
-          <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+        <div className="lg:col-span-7 bg-ec-panel border border-ec-hairline rounded-2xl p-6 space-y-4 flex flex-col justify-between">
+          <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-primary" />
-              <h2 className="text-sm font-semibold text-white">Difficulty Breakdown</h2>
+              <h2 className="text-sm font-semibold text-ec-ink">Difficulty Breakdown</h2>
             </div>
             <span className="text-xs text-textMuted font-mono">3 Tiers</span>
           </div>
@@ -234,15 +234,15 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
             {/* Easy */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-emerald-400 flex items-center gap-2">
+                <span className="font-semibold text-ec-easy flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
                   Easy Problems
                 </span>
-                <span className="font-mono text-zinc-300">
+                <span className="font-mono text-ec-ink-2">
                   {easySolved} / {easyTotal} <span className="text-textMuted text-[11px]">({easyTotal > 0 ? ((easySolved / easyTotal) * 100).toFixed(0) : 0}%)</span>
                 </span>
               </div>
-              <div className="w-full h-2.5 rounded-full bg-white/[0.06] overflow-hidden">
+              <div className="w-full h-2.5 rounded-full bg-ec-sunken/50 overflow-hidden">
                 <div
                   className="h-full bg-emerald-500 rounded-full transition-all duration-500"
                   style={{ width: `${easyTotal > 0 ? Math.min(100, Math.max(2, (easySolved / easyTotal) * 100)) : 0}%` }}
@@ -253,15 +253,15 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
             {/* Medium */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-amber-400 flex items-center gap-2">
+                <span className="font-semibold text-ec-medium flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-amber-400 inline-block" />
                   Medium Problems
                 </span>
-                <span className="font-mono text-zinc-300">
+                <span className="font-mono text-ec-ink-2">
                   {medSolved} / {medTotal} <span className="text-textMuted text-[11px]">({medTotal > 0 ? ((medSolved / medTotal) * 100).toFixed(0) : 0}%)</span>
                 </span>
               </div>
-              <div className="w-full h-2.5 rounded-full bg-white/[0.06] overflow-hidden">
+              <div className="w-full h-2.5 rounded-full bg-ec-sunken/50 overflow-hidden">
                 <div
                   className="h-full bg-amber-400 rounded-full transition-all duration-500"
                   style={{ width: `${medTotal > 0 ? Math.min(100, Math.max(2, (medSolved / medTotal) * 100)) : 0}%` }}
@@ -272,15 +272,15 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
             {/* Hard */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-rose-400 flex items-center gap-2">
+                <span className="font-semibold text-ec-hard flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-rose-400 inline-block" />
                   Hard Problems
                 </span>
-                <span className="font-mono text-zinc-300">
+                <span className="font-mono text-ec-ink-2">
                   {hardSolved} / {hardTotal} <span className="text-textMuted text-[11px]">({hardTotal > 0 ? ((hardSolved / hardTotal) * 100).toFixed(0) : 0}%)</span>
                 </span>
               </div>
-              <div className="w-full h-2.5 rounded-full bg-white/[0.06] overflow-hidden">
+              <div className="w-full h-2.5 rounded-full bg-ec-sunken/50 overflow-hidden">
                 <div
                   className="h-full bg-rose-500 rounded-full transition-all duration-500"
                   style={{ width: `${hardTotal > 0 ? Math.min(100, Math.max(2, (hardSolved / hardTotal) * 100)) : 0}%` }}
@@ -289,7 +289,7 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
             </div>
           </div>
 
-          <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06] flex items-center justify-between text-xs text-textSecondary flex-wrap gap-2">
+          <div className="p-3.5 rounded-xl bg-ec-sunken/50 border border-ec-hairline flex items-center justify-between text-xs text-textSecondary flex-wrap gap-2">
             <span>Target recommendation for Tier-1 SWE: <strong>120+ Medium, 30+ Hard</strong></span>
             <button
               onClick={() => navigate('/questions?difficulty=Medium')}
@@ -303,11 +303,11 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
       </div>
 
       {/* Row 2: Topic Mastery Card */}
-      <div className="bg-[#0E1217] border border-white/[0.08] rounded-2xl p-6 space-y-4">
-        <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+      <div className="bg-ec-panel border border-ec-hairline rounded-2xl p-6 space-y-4">
+        <div className="flex items-center justify-between border-b border-ec-hairline pb-3">
           <div className="flex items-center gap-2">
             <Zap className="w-4 h-4 text-primary" />
-            <h2 className="text-sm sm:text-base font-semibold text-white">Algorithmic Topic Mastery</h2>
+            <h2 className="text-sm sm:text-base font-semibold text-ec-ink">Algorithmic Topic Mastery</h2>
           </div>
           <span className="text-xs text-textMuted font-mono">Core Paradigms</span>
         </div>
@@ -317,17 +317,17 @@ export const ProgressPage: React.FC<ProgressPageProps> = ({
             <div
               key={t.topic}
               onClick={() => navigate(`/questions?topic=${encodeURIComponent(t.topic)}`)}
-              className="p-4 rounded-xl bg-[#12161E]/60 border border-white/[0.06] hover:border-primary/50 transition-all cursor-pointer group space-y-2.5"
+              className="p-4 rounded-xl bg-ec-panel border border-ec-hairline hover:border-primary/50 transition-all cursor-pointer group space-y-2.5"
             >
               <div className="flex items-center justify-between text-xs">
-                <span className="font-semibold text-zinc-200 group-hover:text-primary transition-colors">
+                <span className="font-semibold text-ec-ink group-hover:text-primary transition-colors">
                   {t.topic}
                 </span>
                 <span className="font-mono text-textMuted text-[11px]">
                   {t.solved} / {t.total}
                 </span>
               </div>
-              <div className="w-full h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+              <div className="w-full h-1.5 rounded-full bg-ec-sunken/50 overflow-hidden">
                 <div
                   className={`h-full rounded-full ${t.color}`}
                   style={{ width: `${t.pct}%` }}
