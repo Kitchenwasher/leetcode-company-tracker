@@ -8,54 +8,55 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Canonical EdgeCase — Swiss Lab v2 Dual-Theme Tokens
+        // Canonical EdgeCase — Swiss Lab v2 Dual-Theme RGB Tokens
+        // Enables Tailwind v3 opacity modifiers (e.g. border-ec-easy/25, bg-ec-sunken/50)
+        // cleanly across Warm Stone, Warm Taupe, AND Anodized Dark!
         ec: {
-          canvas: 'var(--ec-canvas)',
-          rail: 'var(--ec-rail)',
-          panel: 'var(--ec-panel)',
-          sunken: 'var(--ec-sunken)',
-          contrast: 'var(--ec-contrast)',
-          'on-contrast': 'var(--ec-on-contrast)',
-          'contrast-muted': 'var(--ec-contrast-muted)',
-          'contrast-border': 'var(--ec-contrast-border)',
-          ink: 'var(--ec-ink)',
-          'ink-2': 'var(--ec-ink-2)',
-          'ink-3': 'var(--ec-ink-3)',
-          hairline: 'var(--ec-hairline)',
-          'hairline-strong': 'var(--ec-hairline-strong)',
-          accent: 'var(--ec-accent)',
-          'accent-hover': 'var(--ec-accent-hover)',
-          'on-accent': 'var(--ec-on-accent)',
+          canvas: 'rgb(var(--ec-canvas-rgb) / <alpha-value>)',
+          rail: 'rgb(var(--ec-rail-rgb) / <alpha-value>)',
+          panel: 'rgb(var(--ec-panel-rgb) / <alpha-value>)',
+          sunken: 'rgb(var(--ec-sunken-rgb) / <alpha-value>)',
+          contrast: 'rgb(var(--ec-contrast-rgb) / <alpha-value>)',
+          'on-contrast': 'rgb(var(--ec-on-contrast-rgb) / <alpha-value>)',
+          'contrast-muted': 'rgb(var(--ec-contrast-muted-rgb) / <alpha-value>)',
+          'contrast-border': 'rgb(var(--ec-contrast-border-rgb) / <alpha-value>)',
+          ink: 'rgb(var(--ec-ink-rgb) / <alpha-value>)',
+          'ink-2': 'rgb(var(--ec-ink-2-rgb) / <alpha-value>)',
+          'ink-3': 'rgb(var(--ec-ink-3-rgb) / <alpha-value>)',
+          hairline: 'rgb(var(--ec-hairline-rgb) / <alpha-value>)',
+          'hairline-strong': 'rgb(var(--ec-hairline-strong-rgb) / <alpha-value>)',
+          accent: 'rgb(var(--ec-accent-rgb) / <alpha-value>)',
+          'accent-hover': 'rgb(var(--ec-accent-hover-rgb) / <alpha-value>)',
+          'on-accent': 'rgb(var(--ec-on-accent-rgb) / <alpha-value>)',
           'accent-soft': 'var(--ec-accent-soft)',
-          easy: 'var(--ec-easy)',
+          easy: 'rgb(var(--ec-easy-rgb) / <alpha-value>)',
           'easy-bg': 'var(--ec-easy-bg)',
-          medium: 'var(--ec-medium)',
+          medium: 'rgb(var(--ec-medium-rgb) / <alpha-value>)',
           'medium-bg': 'var(--ec-medium-bg)',
-          hard: 'var(--ec-hard)',
+          hard: 'rgb(var(--ec-hard-rgb) / <alpha-value>)',
           'hard-bg': 'var(--ec-hard-bg)',
         },
 
-        // Mapped legacy tokens so secondary modals & components inherit Swiss Lab v2 seamlessly
-        background: 'var(--ec-canvas)',
-        surface: 'var(--ec-panel)',
-        surfaceElevated: 'var(--ec-sunken)',
-        border: 'var(--ec-hairline)',
-        borderActive: 'var(--ec-accent)',
+        // Mapped legacy tokens with full RGB opacity modifier support
+        background: 'rgb(var(--ec-canvas-rgb) / <alpha-value>)',
+        surface: 'rgb(var(--ec-panel-rgb) / <alpha-value>)',
+        surfaceElevated: 'rgb(var(--ec-sunken-rgb) / <alpha-value>)',
+        border: 'rgb(var(--ec-hairline-rgb) / <alpha-value>)',
+        borderActive: 'rgb(var(--ec-accent-rgb) / <alpha-value>)',
 
-        primary: 'var(--ec-accent)',
-        primaryHover: 'var(--ec-accent-hover)',
-        primaryLight: 'var(--ec-accent)',
-        primaryDim: 'var(--ec-accent-hover)',
+        primary: 'rgb(var(--ec-accent-rgb) / <alpha-value>)',
+        primaryHover: 'rgb(var(--ec-accent-hover-rgb) / <alpha-value>)',
+        primaryLight: 'rgb(var(--ec-accent-rgb) / <alpha-value>)',
+        primaryDim: 'rgb(var(--ec-accent-hover-rgb) / <alpha-value>)',
 
-        easy: 'var(--ec-easy)',
-        medium: 'var(--ec-medium)',
-        hard: 'var(--ec-hard)',
+        easy: 'rgb(var(--ec-easy-rgb) / <alpha-value>)',
+        medium: 'rgb(var(--ec-medium-rgb) / <alpha-value>)',
+        hard: 'rgb(var(--ec-hard-rgb) / <alpha-value>)',
+        error: 'rgb(var(--ec-hard-rgb) / <alpha-value>)',
 
-        error: 'var(--ec-hard)',
-
-        textPrimary: 'var(--ec-ink)',
-        textSecondary: 'var(--ec-ink-2)',
-        textMuted: 'var(--ec-ink-3)',
+        textPrimary: 'rgb(var(--ec-ink-rgb) / <alpha-value>)',
+        textSecondary: 'rgb(var(--ec-ink-2-rgb) / <alpha-value>)',
+        textMuted: 'rgb(var(--ec-ink-3-rgb) / <alpha-value>)',
 
         dark: {
           50: '#ECE6DC',

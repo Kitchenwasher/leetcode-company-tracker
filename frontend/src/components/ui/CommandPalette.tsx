@@ -249,11 +249,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 ))
               )}
             </div>
-
-            <div className="px-4 py-2 border-t border-ec-hairline bg-ec-rail flex items-center justify-between text-[11px] font-mono text-ec-ink-3">
-              <span>↑↓ navigate · ↵ open</span>
-              <span>EdgeCase Index · 659 cos · 3,399 Q</span>
-            </div>
           </motion.div>
         </div>
       )}

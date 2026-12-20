@@ -154,23 +154,23 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
           </div>
 
           {/* Mode Tabs & Close */}
-          <div className="flex items-center gap-2">
-            <div className="hidden sm:flex rounded-lg bg-ec-panel p-0.5 border border-ec-hairline text-xs font-semibold">
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="hidden sm:flex rounded-ec bg-ec-sunken p-0.5 text-xs font-semibold">
               <button
                 onClick={() => { setFilterMode('due'); setCurrentIndex(0); }}
-                className={`px-2 py-1 rounded-md ${filterMode === 'due' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'}`}
+                className={`px-2.5 py-1 rounded-[3px] whitespace-nowrap cursor-pointer transition-colors ${filterMode === 'due' ? 'bg-ec-accent text-ec-on-accent font-bold' : 'text-ec-ink-2 hover:text-ec-ink'}`}
               >
-                Due for Review
+                Due Review
               </button>
               <button
                 onClick={() => { setFilterMode('solved'); setCurrentIndex(0); }}
-                className={`px-2 py-1 rounded-md ${filterMode === 'solved' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'}`}
+                className={`px-2.5 py-1 rounded-[3px] whitespace-nowrap cursor-pointer transition-colors ${filterMode === 'solved' ? 'bg-ec-accent text-ec-on-accent font-bold' : 'text-ec-ink-2 hover:text-ec-ink'}`}
               >
-                Solved Problems
+                Solved
               </button>
               <button
                 onClick={() => { setFilterMode('all'); setCurrentIndex(0); }}
-                className={`px-2 py-1 rounded-md ${filterMode === 'all' ? 'bg-primary text-ec-on-accent font-bold text-ec-on-accent' : 'text-ec-ink-2 hover:text-ec-ink'}`}
+                className={`px-2.5 py-1 rounded-[3px] whitespace-nowrap cursor-pointer transition-colors ${filterMode === 'all' ? 'bg-ec-accent text-ec-on-accent font-bold' : 'text-ec-ink-2 hover:text-ec-ink'}`}
               >
                 All Deck
               </button>
@@ -252,21 +252,21 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
               {/* FLASHCARD INTERACTIVE FLIP AREA */}
               {!isFlipped ? (
                 /* Card Front */
-                <div className="rounded-2xl bg-gradient-to-b from-slate-950/80 to-slate-900/90 border border-ec-hairline p-6 sm:p-8 text-center flex flex-col items-center justify-center min-h-[260px] shadow-inner">
-                  <div className="w-12 h-12 rounded-2xl bg-surfaceElevated border border-border flex items-center justify-center text-primary mb-4 animate-pulse">
+                <div className="rounded-ec-md bg-ec-contrast border border-ec-contrast-border p-6 sm:p-8 text-center flex flex-col items-center justify-center min-h-[260px]">
+                  <div className="w-12 h-12 rounded-ec bg-[#26221D] border border-ec-contrast-border flex items-center justify-center text-ec-accent mb-4">
                     <Brain className="w-6 h-6" />
                   </div>
 
-                  <h3 className="text-base font-bold text-ec-ink mb-2">
+                  <h3 className="text-base font-bold text-ec-on-contrast mb-2">
                     Active Recall Mental Challenge
                   </h3>
-                  <p className="text-xs text-ec-ink-2 max-w-md leading-relaxed mb-6">
+                  <p className="text-xs text-ec-contrast-muted max-w-md leading-relaxed mb-6">
                     Before revealing the solution, ask yourself:
                     <br />
-                    <span className="text-medium font-semibold block mt-1.5">
-                      1. What is the optimal algorithmic paradigm & invariant?
+                    <span className="text-[#EAE4D8] font-medium block mt-2">
+                      1. What is the optimal algorithmic paradigm &amp; invariant?
                     </span>
-                    <span className="text-primary font-semibold block">
+                    <span className="text-ec-accent font-medium block mt-0.5">
                       2. What are the tightest Time and Space complexity bounds?
                     </span>
                   </p>
@@ -276,11 +276,11 @@ export const FlashcardModal: React.FC<FlashcardModalProps> = ({
                       sounds.playClick();
                       setIsFlipped(true);
                     }}
-                    className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-ec-on-accent font-bold hover:bg-primary text-ec-on-accent text-xs font-bold shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-ec bg-ec-accent hover:bg-ec-accent-hover text-ec-on-accent text-xs font-semibold transition-colors cursor-pointer"
                   >
                     <Eye className="w-4 h-4" />
-                    <span>Reveal Optimal C++ Solution & Theory</span>
-                    <span className="text-[10px] font-mono opacity-70 ml-1">(Space)</span>
+                    <span>Reveal Optimal C++ Solution &amp; Theory</span>
+                    <span className="text-[10px] font-mono opacity-75 ml-1">(Space)</span>
                   </button>
                 </div>
               ) : (

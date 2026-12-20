@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { createPortal } from 'react-dom';
 import {
   X,
   Dices,
@@ -157,8 +158,8 @@ export const RandomQuestionRollModal: React.FC<RandomQuestionRollModalProps> = (
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0C0B0A]/65  animate-fadeIn">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] !m-0 flex items-center justify-center p-4 sm:p-6 bg-[#0C0B0A]/65 animate-fadeIn">
       {/* Click outside backdrop */}
       <div className="absolute inset-0" onClick={isSpinning ? undefined : onClose} />
 
@@ -353,6 +354,7 @@ export const RandomQuestionRollModal: React.FC<RandomQuestionRollModalProps> = (
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
