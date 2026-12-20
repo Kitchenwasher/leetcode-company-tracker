@@ -21,6 +21,8 @@ import {
   ExternalLink,
   Dices,
   Ticket,
+  Camera,
+  Loader2,
 } from 'lucide-react';
 import { Question, UserStoreState } from '../types';
 import { useAuth } from '../context/AuthContext';
@@ -52,6 +54,10 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
   const [targetCompany, setTargetCompany] = useState(user.targetCompany || 'google');
   const [dailyTarget, setDailyTarget] = useState(user.dailyTarget || store.dailyGoal || 3);
   const [leetcodeUsername, setLeetcodeUsername] = useState(user.leetcodeUsername || '');
+  const [avatarUrl, setAvatarUrl] = useState(user.avatarUrl || '');
+  const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [showAvatarUrlInput, setShowAvatarUrlInput] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
   const [isOpeningPortal, setIsOpeningPortal] = useState(false);
@@ -107,7 +113,76 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
     setTargetCompany(user.targetCompany || 'google');
     setDailyTarget(user.dailyTarget || store.dailyGoal || 3);
     setLeetcodeUsername(user.leetcodeUsername || '');
+    setAvatarUrl(user.avatarUrl || '');
   }, [user]);
+
+  const cloudinaryCloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME as string | undefined;
+  const cloudinaryUploadPreset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET as string | undefined;
+  const isCloudinaryConfigured = Boolean(cloudinaryCloudName && cloudinaryUploadPreset);
+
+  const handleAvatarFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      setAvatarError('Please choose a valid image file (PNG, JPG, or WebP).');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setAvatarError('Image must be smaller than 5 MB.');
+      return;
+    }
+
+    if (!isCloudinaryConfigured) {
+      setShowAvatarUrlInput(true);
+      setAvatarError(
+        'Cloudinary is not configured yet. Add VITE_CLOUDINARY_CLOUD_NAME and VITE_CLOUDINARY_UPLOAD_PRESET in your env, or paste an image URL below.'
+      );
+      return;
+    }
+
+    setIsUploadingAvatar(true);
+    setAvatarError(null);
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('upload_preset', cloudinaryUploadPreset!);
+      formData.append('folder', 'edgecase-avatars');
+
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${cloudinaryCloudName}/image/upload`,
+        { method: 'POST', body: formData }
+      );
+      if (!res.ok) {
+        throw new Error('Cloudinary upload failed. Check your unsigned upload preset.');
+      }
+      const data = await res.json();
+      const uploadedUrl = data.secure_url as string;
+      if (!uploadedUrl) throw new Error('No image URL returned from Cloudinary.');
+
+      setAvatarUrl(uploadedUrl);
+      await updateProfile({ avatarUrl: uploadedUrl });
+      sounds.playSuccess();
+      setSavedSuccess(true);
+      setTimeout(() => setSavedSuccess(false), 3000);
+    } catch (err: any) {
+      setAvatarError(err?.message || 'Failed to upload image.');
+    } finally {
+      setIsUploadingAvatar(false);
+    }
+  };
+
+  const handleRemoveAvatar = async () => {
+    setAvatarError(null);
+    setAvatarUrl('');
+    try {
+      await updateProfile({ avatarUrl: '' });
+      sounds.playClick();
+    } catch {
+      setAvatarError('Failed to remove avatar.');
+    }
+  };
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -120,6 +195,7 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
         targetCompany,
         dailyTarget: Number(dailyTarget),
         leetcodeUsername: leetcodeUsername.trim() || undefined,
+        avatarUrl: avatarUrl.trim(),
       });
       sounds.playSuccess();
       setSavedSuccess(true);
@@ -203,6 +279,90 @@ export const SettingsPage: React.FC<SettingsPageProps> = ({
             </div>
 
             <form onSubmit={handleSaveProfile} className="space-y-4">
+              {/* Profile Picture (DP) Uploader — Cloudinary or direct URL */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-4 pb-4 border-b border-ec-hairline">
+                <div className="relative w-16 h-16 shrink-0">
+                  {avatarUrl ? (
+                    <img
+                      src={avatarUrl}
+                      alt={name || user.name}
+                      className="w-16 h-16 rounded-full object-cover border border-ec-hairline-strong"
+                    />
+                  ) : (
+                    <div className="w-16 h-16 rounded-full bg-ec-contrast text-ec-on-contrast font-mono font-bold text-lg flex items-center justify-center border border-ec-contrast-border">
+                      {(name || user.name || 'EC').slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
+                  <label
+                    className={`absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-ec-accent hover:bg-ec-accent-hover text-ec-on-accent flex items-center justify-center border-2 border-ec-panel cursor-pointer transition-colors ${
+                      isUploadingAvatar ? 'opacity-60 pointer-events-none' : ''
+                    }`}
+                    title="Upload profile picture"
+                  >
+                    {isUploadingAvatar ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Camera className="w-3.5 h-3.5" />
+                    )}
+                    <input
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,image/gif"
+                      onChange={handleAvatarFileChange}
+                      className="hidden"
+                      disabled={isUploadingAvatar}
+                    />
+                  </label>
+                </div>
+
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  <div className="flex items-center flex-wrap gap-2">
+                    <label className="px-3 py-1.5 rounded-ec bg-ec-sunken hover:bg-ec-hairline text-ec-ink text-xs font-semibold cursor-pointer transition-colors">
+                      {isUploadingAvatar ? 'Uploading...' : 'Upload Photo'}
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        onChange={handleAvatarFileChange}
+                        className="hidden"
+                        disabled={isUploadingAvatar}
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setShowAvatarUrlInput((prev) => !prev)}
+                      className="px-2.5 py-1.5 rounded-ec text-xs text-ec-ink-2 hover:text-ec-ink hover:bg-ec-sunken transition-colors cursor-pointer"
+                    >
+                      {showAvatarUrlInput ? 'Hide URL' : 'Paste URL'}
+                    </button>
+                    {avatarUrl && (
+                      <button
+                        type="button"
+                        onClick={handleRemoveAvatar}
+                        className="px-2.5 py-1.5 rounded-ec text-xs text-ec-hard hover:bg-ec-hard-bg transition-colors cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-ec-ink-3 font-sans">
+                    {isCloudinaryConfigured
+                      ? 'PNG, JPG, or WebP up to 5 MB · hosted via Cloudinary'
+                      : 'Add Cloudinary env vars for direct upload, or paste any image URL.'}
+                  </p>
+                  {avatarError && (
+                    <p className="text-[11px] text-ec-hard font-medium">{avatarError}</p>
+                  )}
+                  {showAvatarUrlInput && (
+                    <input
+                      type="url"
+                      value={avatarUrl}
+                      onChange={(e) => setAvatarUrl(e.target.value)}
+                      placeholder="https://res.cloudinary.com/.../avatar.jpg"
+                      className="w-full px-3 py-1.5 rounded-ec bg-ec-sunken border border-ec-hairline focus:border-ec-accent text-xs text-ec-ink outline-none font-mono"
+                    />
+                  )}
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs text-textSecondary mb-1.5 font-medium">
                   Display Name
