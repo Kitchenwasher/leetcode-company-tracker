@@ -189,37 +189,35 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
     <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-ec-ink font-sans" onClick={closeAllDropdowns}>
       {/* Header Section */}
       <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-6 pt-1 pb-1">
-        {/* Subtle planetary crescent glow in top right */}
-        <div className="absolute right-0 top-0 bottom-0 w-96 pointer-events-none select-none overflow-hidden opacity-30">
-          <img
-            src="/images/dashboard/moon-quote.jpg"
-            alt="Celestial horizon"
-            className="w-full h-full object-cover object-[68%_18%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#080B0F] via-[#080B0F]/60 to-transparent" />
-        </div>
-
         {/* Left: Title & Subtitle */}
         <div className="relative z-10 space-y-1.5">
-          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-ec-sunken/50 border border-ec-hairline text-[11px] font-medium text-textSecondary tracking-wider uppercase">
-            <Sparkles className="w-3 h-3 text-primary" />
+          <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-[3px] bg-ec-sunken text-[11px] font-mono font-medium text-ec-ink-2 tracking-wider uppercase">
+            <Sparkles className="w-3 h-3 text-ec-accent" />
             <span>Mock Interview Simulator</span>
           </div>
           <h1 className="text-3xl sm:text-4xl font-bold text-ec-ink tracking-tight font-sans">
             Simulate. Learn. Improve.
           </h1>
-          <p className="text-sm text-textSecondary">
+          <p className="text-sm text-ec-ink-2">
             Realistic interviews. Instant feedback. Real algorithmic growth.
           </p>
         </div>
 
-        {/* Right: Header Quote Block */}
-        <div className="relative z-10 text-left md:text-right">
-          <p className="text-xs sm:text-sm text-ec-ink-2 italic tracking-wide leading-relaxed font-sans">
-            &ldquo;Practice today,<br />
-            confidence tomorrow.&rdquo;
-          </p>
-          <div className="w-8 h-0.5 bg-primary mt-2.5 md:ml-auto rounded-full" />
+        {/* Right: Clean Editorial Quote Module */}
+        <div className="relative z-10 rounded-ec-md overflow-hidden bg-ec-contrast text-ec-on-contrast border border-ec-contrast-border px-6 py-4 text-left md:text-right shrink-0">
+          <img
+            src="/images/dashboard/moon-quote.jpg"
+            alt="Celestial horizon"
+            className="absolute inset-0 w-full h-full object-cover object-[68%_18%] opacity-30 pointer-events-none select-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-l from-[#151310]/85 via-[#151310]/65 to-[#151310]/80 pointer-events-none" />
+          <div className="relative z-10">
+            <p className="text-xs sm:text-sm text-[#EAE4D8] italic tracking-wide leading-relaxed font-serif">
+              &ldquo;Practice today,<br />
+              confidence tomorrow.&rdquo;
+            </p>
+            <div className="w-8 h-0.5 bg-ec-accent mt-2.5 md:ml-auto" />
+          </div>
         </div>
       </div>
 
@@ -914,12 +912,12 @@ export const MockInterviewPage: React.FC<MockInterviewPageProps> = ({
               {/* Quote Content */}
               <div className="relative z-10 flex flex-col justify-between h-full">
                 <div>
-                  <p className="text-ec-ink text-xs sm:text-sm font-medium tracking-wide leading-relaxed font-sans">
+                  <p className="text-[#EAE4D8] text-xs sm:text-sm font-medium tracking-wide leading-relaxed font-sans">
                     &ldquo;Most great developers<br />
                     were once bad at interviews.<br />
                     They just didn&apos;t stop.&rdquo;
                   </p>
-                  <div className="w-8 h-0.5 bg-primary my-2.5 rounded-full" />
+                  <div className="w-8 h-0.5 bg-ec-accent my-2.5" />
                 </div>
               </div>
             </div>

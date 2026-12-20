@@ -269,9 +269,9 @@ export const CommunityPage: React.FC = () => {
       </div>
 
       {/* Navigation Tabs & Search Controls */}
-      <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-b border-ec-hairline pb-3 select-none">
+      <div className="space-y-3 border-b border-ec-hairline pb-4 select-none">
         {/* Category Tabs */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+        <div className="flex flex-wrap items-center gap-2">
           {[
             { id: 'all', label: 'All Discussions', icon: MessageSquare },
             { id: 'general', label: 'General & Advice', icon: Sparkles },
@@ -289,10 +289,10 @@ export const CommunityPage: React.FC = () => {
                   sounds.playClick();
                   setActiveTab(tab.id as any);
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 font-sans ${
+                className={`h-8 px-3 rounded-ec text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 font-sans border whitespace-nowrap ${
                   isActive
-                    ? 'bg-primary text-ec-on-accent shadow-md shadow-primary/20'
-                    : 'bg-ec-panel border border-ec-hairline text-textSecondary hover:text-ec-ink hover:border-ec-hairline'
+                    ? 'bg-ec-accent text-ec-on-accent border-ec-accent'
+                    : 'bg-ec-panel border-ec-hairline text-ec-ink-2 hover:text-ec-ink hover:bg-ec-sunken'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -361,7 +361,7 @@ export const CommunityPage: React.FC = () => {
                 <div className="flex items-center gap-4">
                   <span className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold font-mono ${
                     u.rank === 1
-                      ? 'bg-primary text-ec-on-accent shadow-lg shadow-primary/30 ring-2 ring-primary/50'
+                      ? 'bg-ec-accent text-ec-on-accent'
                       : u.rank === 2
                       ? 'bg-zinc-300 text-black font-extrabold'
                       : u.rank === 3
@@ -522,7 +522,7 @@ export const CommunityPage: React.FC = () => {
                           onClick={() => handleToggleUpvote(post.id)}
                           className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
                             post.hasUpvoted
-                              ? 'bg-primary/20 border-primary text-primary shadow-sm shadow-primary/20'
+                              ? 'bg-ec-accent-soft border-ec-accent text-ec-accent'
                               : 'bg-ec-sunken/50 border-ec-hairline text-textSecondary hover:text-ec-ink hover:border-ec-hairline'
                           }`}
                         >

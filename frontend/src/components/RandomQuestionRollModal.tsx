@@ -153,7 +153,7 @@ export const RandomQuestionRollModal: React.FC<RandomQuestionRollModalProps> = (
       case 'Hard':
         return 'bg-ec-hard-bg text-ec-hard border-ec-hard/30';
       default:
-        return 'bg-zinc-500/15 text-ec-ink-2 border-zinc-500/30';
+        return 'bg-transparent text-ec-contrast-muted border-ec-contrast-border';
     }
   };
 
@@ -164,8 +164,8 @@ export const RandomQuestionRollModal: React.FC<RandomQuestionRollModalProps> = (
 
       {/* Modal Dialog */}
       <div className="relative w-full max-w-lg bg-ec-panel border border-ec-hairline rounded-3xl shadow-2xl overflow-hidden z-10 animate-scaleUp">
-        {/* Glow Accent Header Gradient */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-ec-panel via-pink-500 to-primary" />
+        {/* Clean Signal Orange Top Rule */}
+        <div className="absolute top-0 left-0 right-0 h-1 bg-ec-accent" />
 
         {/* Modal Header */}
         <div className="p-5 sm:p-6 pb-4 flex items-center justify-between border-b border-ec-hairline">
@@ -211,17 +211,15 @@ export const RandomQuestionRollModal: React.FC<RandomQuestionRollModalProps> = (
             </div>
           ) : (
             <div className="space-y-4">
-              {/* Spinning Roulette Stage */}
+              {/* Spinning Roulette Stage (Matte Hardware Contrast Module) */}
               <div
-                className={`relative rounded-2xl p-5 border transition-all overflow-hidden ${
-                  isSpinning
-                    ? 'bg-ec-panel border-primary/50 shadow-lg shadow-primary/20 scale-[0.99]'
-                    : 'bg-ec-panel border-ec-hairline shadow-xl'
+                className={`relative rounded-ec-md p-5 border transition-all overflow-hidden bg-ec-contrast text-ec-on-contrast ${
+                  isSpinning ? 'border-ec-accent' : 'border-ec-contrast-border'
                 }`}
               >
-                {/* Decorative Reel Motion Bars */}
+                {/* Clean Reel Pulse Overlay */}
                 {isSpinning && (
-                  <div className="absolute inset-0 pointer-events-none bg-gradient-to-b from-[#0E1217] via-transparent to-[#0E1217] opacity-60 z-10" />
+                  <div className="absolute inset-0 pointer-events-none bg-ec-contrast/35 z-10" />
                 )}
 
                 {display ? (
@@ -229,31 +227,31 @@ export const RandomQuestionRollModal: React.FC<RandomQuestionRollModalProps> = (
                     {/* Header Badges */}
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-mono font-bold text-ec-ink-2">
+                        <span className="text-xs font-mono font-bold text-ec-contrast-muted font-tabular">
                           #{display.id}
                         </span>
                         <span
-                          className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${getDifficultyBadge(
+                          className={`text-[11px] font-semibold px-2 py-0.5 rounded-[3px] border ${getDifficultyBadge(
                             display.difficulty
                           )}`}
                         >
                           {display.difficulty}
                         </span>
                         {display.acceptance && (
-                          <span className="text-[11px] font-mono text-ec-ink-2">
+                          <span className="text-[11px] font-mono text-ec-contrast-muted font-tabular">
                             {display.acceptance}
                           </span>
                         )}
                       </div>
 
-                      {/* Animated Spinner Icon or Winner Crown */}
+                      {/* Animated Spinner Icon or Winner Match */}
                       <div>
                         {isSpinning ? (
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/20 text-primary border border-primary/30 uppercase tracking-wider animate-pulse">
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-[3px] text-[10px] font-mono font-semibold bg-ec-accent text-ec-on-accent uppercase tracking-wider animate-pulse">
                             Spinning...
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ec-easy-bg text-ec-easy border border-emerald-500/25">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] text-[11px] font-semibold bg-ec-easy-bg text-ec-easy border border-ec-easy/30">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Match</span>
                           </span>
@@ -263,8 +261,8 @@ export const RandomQuestionRollModal: React.FC<RandomQuestionRollModalProps> = (
 
                     {/* Question Title */}
                     <h3
-                      className={`text-base sm:text-lg font-bold text-ec-ink leading-snug tracking-tight font-sans transition-all ${
-                        isSpinning ? 'opacity-80 blur-[0.3px]' : 'opacity-100'
+                      className={`text-base sm:text-lg font-bold text-ec-on-contrast leading-snug tracking-tight font-sans transition-all ${
+                        isSpinning ? 'opacity-80' : 'opacity-100'
                       }`}
                     >
                       {display.title}
@@ -273,17 +271,17 @@ export const RandomQuestionRollModal: React.FC<RandomQuestionRollModalProps> = (
                     {/* Topics Chips */}
                     {display.topics && display.topics.length > 0 && (
                       <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                        <Tag className="w-3 h-3 text-ec-ink-3 shrink-0" />
+                        <Tag className="w-3 h-3 text-ec-contrast-muted shrink-0" />
                         {display.topics.slice(0, 4).map((top) => (
                           <span
                             key={top}
-                            className="text-[10px] font-mono px-2 py-0.5 rounded bg-ec-sunken/50 border border-ec-hairline text-ec-ink-2"
+                            className="text-[10px] font-mono px-2 py-0.5 rounded-[3px] border border-ec-contrast-border text-ec-on-contrast/85"
                           >
                             {top}
                           </span>
                         ))}
                         {display.topics.length > 4 && (
-                          <span className="text-[10px] font-mono text-ec-ink-3">
+                          <span className="text-[10px] font-mono text-ec-contrast-muted">
                             +{display.topics.length - 4} more
                           </span>
                         )}
@@ -292,10 +290,10 @@ export const RandomQuestionRollModal: React.FC<RandomQuestionRollModalProps> = (
 
                     {/* Company Tagging Preview */}
                     {display.companies && Object.keys(display.companies).length > 0 && (
-                      <div className="flex items-center gap-1.5 pt-1 text-xs text-ec-ink-2 font-sans">
-                        <Building2 className="w-3 h-3 text-ec-ink-3 shrink-0" />
+                      <div className="flex items-center gap-1.5 pt-1 text-xs text-ec-contrast-muted font-sans">
+                        <Building2 className="w-3 h-3 text-ec-contrast-muted shrink-0" />
                         <span className="text-[11px]">Asked by:</span>
-                        <span className="text-[11px] font-medium text-ec-ink truncate">
+                        <span className="text-[11px] font-medium text-ec-on-contrast truncate">
                           {Object.keys(display.companies)
                             .slice(0, 3)
                             .map((c) => getCompanyDisplayName(c))

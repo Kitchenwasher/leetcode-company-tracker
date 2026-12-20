@@ -134,31 +134,31 @@ export const getRowStatusTheme = (st: ProblemStatus) => {
     case 'solved':
     case 'mastered':
       return {
-        accentColor: '#10b981',
-        textColor: '#34d399',
-        surfaceColor: 'rgba(16, 185, 129, 0.12)',
-        highlightColor: '#133526',
+        accentColor: 'var(--ec-easy)',
+        textColor: 'var(--ec-easy)',
+        surfaceColor: 'var(--ec-easy-bg)',
+        highlightColor: 'var(--ec-sunken)',
       };
     case 'in-progress':
       return {
-        accentColor: '#3b82f6',
-        textColor: '#60a5fa',
-        surfaceColor: 'rgba(59, 130, 246, 0.12)',
-        highlightColor: '#172554',
+        accentColor: 'var(--ec-medium)',
+        textColor: 'var(--ec-medium)',
+        surfaceColor: 'var(--ec-medium-bg)',
+        highlightColor: 'var(--ec-sunken)',
       };
     case 'review':
       return {
-        accentColor: '#a855f7',
-        textColor: '#c084fc',
-        surfaceColor: 'rgba(168, 85, 247, 0.12)',
-        highlightColor: '#261538',
+        accentColor: 'var(--ec-accent)',
+        textColor: 'var(--ec-accent)',
+        surfaceColor: 'var(--ec-accent-soft)',
+        highlightColor: 'var(--ec-sunken)',
       };
     default:
       return {
-        accentColor: '#71717a',
-        textColor: '#a1a1aa',
-        surfaceColor: 'rgba(255, 255, 255, 0.04)',
-        highlightColor: '#1c202a',
+        accentColor: 'var(--ec-ink-2)',
+        textColor: 'var(--ec-ink-2)',
+        surfaceColor: 'var(--ec-sunken)',
+        highlightColor: 'var(--ec-panel)',
       };
   }
 };
@@ -860,7 +860,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
   };
 
   return (
-    <div className="p-5 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-[#F3F4F6] font-sans">
+    <div className="p-5 sm:p-6 lg:p-8 space-y-6 max-w-[1600px] mx-auto text-ec-ink font-sans">
       {/* 1. Page Header matching reference */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
@@ -1029,7 +1029,7 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
               >
                 <Dices className="w-3.5 h-3.5 text-ec-accent group-hover:rotate-45 transition-transform" />
                 <span>Roll Random</span>
-                <span className="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-black/30 border border-ec-hairline text-ec-ink ml-0.5">
+                <span className="inline-block px-1.5 py-0.5 rounded-[3px] text-[10px] font-mono font-bold bg-ec-sunken border border-ec-hairline text-ec-ink ml-0.5 font-tabular">
                   {filteredQuestions.length.toLocaleString()}
                 </span>
               </button>
@@ -1051,10 +1051,10 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                 size="md"
                 menuWidth={250}
                 radius={12}
-                accentColor="var(--theme-accent, #A855F7)"
-                surfaceColor="#11141A"
-                highlightColor="#1C222D"
-                textColor="#F3F4F6"
+                accentColor="var(--ec-accent)"
+                surfaceColor="var(--ec-panel)"
+                highlightColor="var(--ec-sunken)"
+                textColor="var(--ec-ink)"
                 className={selectedCompany !== 'all' ? 'glide-select--active shrink-0' : 'shrink-0'}
                 ariaLabel="Company Filter"
                 searchable
@@ -1074,13 +1074,13 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                 menuWidth={160}
                 radius={12}
                 accentColor={
-                  selectedDifficulty === 'Easy' ? '#34D399' :
-                  selectedDifficulty === 'Medium' ? '#FBBF24' :
-                  selectedDifficulty === 'Hard' ? '#FB7185' : 'var(--theme-accent, #A855F7)'
+                  selectedDifficulty === 'Easy' ? 'var(--ec-easy)' :
+                  selectedDifficulty === 'Medium' ? 'var(--ec-medium)' :
+                  selectedDifficulty === 'Hard' ? 'var(--ec-hard)' : 'var(--ec-accent)'
                 }
-                surfaceColor="#11141A"
-                highlightColor="#1C222D"
-                textColor="#F3F4F6"
+                surfaceColor="var(--ec-panel)"
+                highlightColor="var(--ec-sunken)"
+                textColor="var(--ec-ink)"
                 className={selectedDifficulty !== 'all' ? 'glide-select--active shrink-0' : 'shrink-0'}
                 ariaLabel="Difficulty Filter"
               />
@@ -1097,10 +1097,10 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                 size="md"
                 menuWidth={240}
                 radius={12}
-                accentColor="var(--theme-accent, #A855F7)"
-                surfaceColor="#11141A"
-                highlightColor="#1C222D"
-                textColor="#F3F4F6"
+                accentColor="var(--ec-accent)"
+                surfaceColor="var(--ec-panel)"
+                highlightColor="var(--ec-sunken)"
+                textColor="var(--ec-ink)"
                 className={selectedTopic !== 'all' ? 'glide-select--active shrink-0' : 'shrink-0'}
                 ariaLabel="Topic Filter"
                 searchable
@@ -1119,10 +1119,10 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                 size="md"
                 menuWidth={170}
                 radius={12}
-                accentColor="var(--theme-accent, #A855F7)"
-                surfaceColor="#11141A"
-                highlightColor="#1C222D"
-                textColor="#F3F4F6"
+                accentColor="var(--ec-accent)"
+                surfaceColor="var(--ec-panel)"
+                highlightColor="var(--ec-sunken)"
+                textColor="var(--ec-ink)"
                 className={selectedStatus !== 'all' ? 'glide-select--active shrink-0' : 'shrink-0'}
                 ariaLabel="Problem Status Filter"
               />
@@ -1142,10 +1142,10 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                 menuWidth={210}
                 align="right"
                 radius={12}
-                accentColor="var(--theme-accent, #A855F7)"
-                surfaceColor="#11141A"
-                highlightColor="#1C222D"
-                textColor="#F3F4F6"
+                accentColor="var(--ec-accent)"
+                surfaceColor="var(--ec-panel)"
+                highlightColor="var(--ec-sunken)"
+                textColor="var(--ec-ink)"
                 className={sortBy !== 'recent' ? 'glide-select--active shrink-0' : 'shrink-0'}
                 ariaLabel="Sort Questions"
               />
@@ -1268,17 +1268,20 @@ export const QuestionsPage: React.FC<QuestionsPageProps> = ({
                     {/* Difficulty Badge */}
                     <td className="py-3.5 px-4">
                       {q.difficulty === 'Easy' && (
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-950/60 text-ec-easy border border-emerald-800/40">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] text-xs font-medium bg-ec-easy-bg text-ec-easy border border-ec-easy/25">
+                          <span className="w-1.5 h-1.5 rounded-full bg-ec-easy" />
                           Easy
                         </span>
                       )}
                       {q.difficulty === 'Medium' && (
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-amber-950/60 text-ec-medium border border-amber-800/40">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] text-xs font-medium bg-ec-medium-bg text-ec-medium border border-ec-medium/25">
+                          <span className="w-1.5 h-1.5 rounded-full bg-ec-medium" />
                           Medium
                         </span>
                       )}
                       {q.difficulty === 'Hard' && (
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-rose-950/60 text-ec-hard border border-rose-800/40">
+                        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-[3px] text-xs font-medium bg-ec-hard-bg text-ec-hard border border-ec-hard/25">
+                          <span className="w-1.5 h-1.5 rounded-full bg-ec-hard" />
                           Hard
                         </span>
                       )}

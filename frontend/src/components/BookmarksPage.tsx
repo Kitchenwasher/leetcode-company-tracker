@@ -149,7 +149,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
       value: 'solved',
       label: (
         <span className="flex items-center gap-1.5 font-medium">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-ec-easy shrink-0" />
           <span>Solved</span>
         </span>
       ),
@@ -159,7 +159,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
       value: 'review',
       label: (
         <span className="flex items-center gap-1.5 font-medium">
-          <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-ec-accent shrink-0" />
           <span>Review</span>
         </span>
       ),
@@ -169,7 +169,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
       value: 'mastered',
       label: (
         <span className="flex items-center gap-1.5 font-medium">
-          <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
+          <span className="w-1.5 h-1.5 rounded-full bg-ec-ink shrink-0" />
           <span>Mastered</span>
         </span>
       ),
@@ -181,38 +181,38 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
     switch (st) {
       case 'solved':
         return {
-          accentColor: '#10b981',
-          textColor: '#34d399',
-          surfaceColor: 'rgba(16, 185, 129, 0.12)',
-          highlightColor: '#133526',
+          accentColor: 'var(--ec-easy)',
+          textColor: 'var(--ec-easy)',
+          surfaceColor: 'var(--ec-easy-bg)',
+          highlightColor: 'var(--ec-sunken)',
         };
       case 'mastered':
         return {
-          accentColor: '#06b6d4',
-          textColor: '#22d3ee',
-          surfaceColor: 'rgba(6, 182, 212, 0.12)',
-          highlightColor: '#10333d',
+          accentColor: 'var(--ec-easy)',
+          textColor: 'var(--ec-ink)',
+          surfaceColor: 'var(--ec-sunken)',
+          highlightColor: 'var(--ec-panel)',
         };
       case 'in-progress':
         return {
-          accentColor: '#f59e0b',
-          textColor: '#fbbf24',
-          surfaceColor: 'rgba(245, 158, 11, 0.12)',
-          highlightColor: '#2b2210',
+          accentColor: 'var(--ec-medium)',
+          textColor: 'var(--ec-medium)',
+          surfaceColor: 'var(--ec-medium-bg)',
+          highlightColor: 'var(--ec-sunken)',
         };
       case 'review':
         return {
-          accentColor: '#a855f7',
-          textColor: '#c084fc',
-          surfaceColor: 'rgba(168, 85, 247, 0.12)',
-          highlightColor: '#261538',
+          accentColor: 'var(--ec-accent)',
+          textColor: 'var(--ec-accent)',
+          surfaceColor: 'var(--ec-accent-soft)',
+          highlightColor: 'var(--ec-sunken)',
         };
       default:
         return {
-          accentColor: '#71717a',
-          textColor: '#d1d5db',
-          surfaceColor: '#11141A',
-          highlightColor: '#1C222D',
+          accentColor: 'var(--ec-ink-2)',
+          textColor: 'var(--ec-ink-2)',
+          surfaceColor: 'var(--ec-sunken)',
+          highlightColor: 'var(--ec-panel)',
         };
     }
   };
@@ -293,46 +293,46 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5 flex-wrap">
+        <div className="flex items-center gap-2 flex-wrap xl:flex-nowrap shrink-0">
           {reviewQuestions.length > 0 && onOpenReviewDrill && (
             <button
               onClick={() => {
                 sounds.playClick();
                 onOpenReviewDrill();
               }}
-              className="px-4 py-2.5 rounded-xl bg-ec-accent-soft hover:bg-ec-accent-soft text-ec-accent border border-ec-accent/40 font-semibold text-xs flex items-center gap-2 transition-all cursor-pointer font-sans"
+              className="h-9 px-3.5 rounded-ec bg-ec-accent-soft text-ec-accent border border-ec-accent/35 font-semibold text-xs flex items-center gap-1.5 transition-colors hover:bg-ec-accent/20 cursor-pointer font-sans whitespace-nowrap"
             >
-              <RotateCcw className="w-3.5 h-3.5 text-ec-accent" />
-              <span>Review Drill ({reviewQuestions.length} Due)</span>
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Review ({reviewQuestions.length} Due)</span>
             </button>
           )}
 
           {bookmarkedQuestions.length > 0 && (
-            <div className="flex items-center gap-1.5">
+            <>
               <button
                 onClick={() => handleExport('markdown')}
-                className="px-3 py-2 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken border border-ec-hairline text-xs text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer flex items-center gap-1.5"
+                className="h-9 px-3 rounded-ec bg-ec-panel hover:bg-ec-sunken border border-ec-hairline text-xs font-medium text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
                 title="Export as Markdown"
               >
-                <Download className="w-3.5 h-3.5 text-textMuted" />
-                <span>Export MD</span>
+                <Download className="w-3.5 h-3.5" />
+                <span>MD</span>
               </button>
               <button
                 onClick={() => handleExport('csv')}
-                className="px-3 py-2 rounded-xl bg-ec-sunken/50 hover:bg-ec-sunken border border-ec-hairline text-xs text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer flex items-center gap-1.5"
+                className="h-9 px-3 rounded-ec bg-ec-panel hover:bg-ec-sunken border border-ec-hairline text-xs font-medium text-ec-ink-2 hover:text-ec-ink transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
                 title="Export as CSV"
               >
-                <Download className="w-3.5 h-3.5 text-textMuted" />
+                <Download className="w-3.5 h-3.5" />
                 <span>CSV</span>
               </button>
-            </div>
+            </>
           )}
 
           <button
             onClick={() => navigate('/questions')}
-            className="px-4 py-2.5 rounded-xl bg-primary hover:bg-ec-accent text-ec-on-accent font-semibold text-xs flex items-center gap-2 transition-all shadow-md shadow-primary/20 cursor-pointer font-sans shrink-0"
+            className="h-9 px-4 rounded-ec bg-ec-accent hover:bg-ec-accent-hover text-ec-on-accent font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer font-sans whitespace-nowrap shrink-0"
           >
-            <span>Find More Problems</span>
+            <span>Find Problems</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -485,7 +485,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
             </button>
           </div>
         ) : (
-          <div className="overflow-x-auto min-h-[360px]">
+          <div className="overflow-x-auto lg:overflow-visible min-h-[380px] pb-16">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="text-[11px] text-textMuted uppercase tracking-wider border-b border-ec-hairline">
@@ -561,6 +561,7 @@ export const BookmarksPage: React.FC<BookmarksPageProps> = ({
                             surfaceColor={statusTheme.surfaceColor}
                             highlightColor={statusTheme.highlightColor}
                             textColor={statusTheme.textColor}
+                            placement="bottom"
                             className="shrink-0"
                             ariaLabel={`Status for ${q.title}`}
                           />

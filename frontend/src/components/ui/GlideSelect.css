@@ -65,6 +65,7 @@ tr:has([aria-expanded='true']) {
 .glide-select__trigger[aria-expanded='true'] {
   border-color: var(--ec-ink);
   background: var(--gs-panel);
+  color: var(--ec-ink);
 }
 
 .glide-select--active .glide-select__trigger {
