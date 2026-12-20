@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   LayoutDashboard,
   Building2,
@@ -90,10 +90,11 @@ export const AppSidebarLayout: React.FC<AppSidebarLayoutProps> = ({
     };
   }, [showUserDropdown]);
 
-  // Close menus on route change
+  // Close menus & reset scroll cleanly on route change
   useEffect(() => {
     setMobileMenuOpen(false);
     setShowUserDropdown(false);
+    window.scrollTo({ top: 0 });
   }, [location.pathname]);
 
   // Global Cmd+K / Ctrl+K shortcut for Command Palette
@@ -464,20 +465,19 @@ export const AppSidebarLayout: React.FC<AppSidebarLayoutProps> = ({
           </header>
         )}
 
-        {/* Dynamic Page Content */}
+        {/* Dynamic Page Content — no AnimatePresence mode="wait" around Outlet so routes never stall blank */}
         <main className="flex-1 min-w-0 bg-ec-canvas">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={location.pathname}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-              className="w-full"
-            >
-              <ErrorBoundary>{children ?? <Outlet />}</ErrorBoundary>
-            </motion.div>
-          </AnimatePresence>
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full"
+          >
+            <ErrorBoundary key={location.pathname}>
+              {children ?? <Outlet />}
+            </ErrorBoundary>
+          </motion.div>
         </main>
       </div>
 
