@@ -237,6 +237,15 @@ export const AppSidebarLayout: React.FC<AppSidebarLayoutProps> = ({
                 style={{ width: `${dailyPct}%` }}
               />
             </div>
+            <div className="flex items-center gap-1.5 pt-1 text-[10px] text-ec-ink-3 font-sans flex-wrap">
+              <a href="/about" className="hover:text-ec-accent transition-colors">About</a>
+              <span>·</span>
+              <a href="/privacy" className="hover:text-ec-accent transition-colors">Privacy</a>
+              <span>·</span>
+              <a href="/terms" className="hover:text-ec-accent transition-colors">Terms</a>
+              <span>·</span>
+              <a href="/contact" className="hover:text-ec-accent transition-colors">Contact</a>
+            </div>
           </div>
 
           <div className="flex items-center justify-between px-1">
