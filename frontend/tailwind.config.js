@@ -45,6 +45,7 @@ export default {
         borderActive: 'rgb(var(--ec-accent-rgb) / <alpha-value>)',
 
         primary: 'rgb(var(--ec-accent-rgb) / <alpha-value>)',
+        accent: 'rgb(var(--ec-accent-rgb) / <alpha-value>)',
         primaryHover: 'rgb(var(--ec-accent-hover-rgb) / <alpha-value>)',
         primaryLight: 'rgb(var(--ec-accent-rgb) / <alpha-value>)',
         primaryDim: 'rgb(var(--ec-accent-hover-rgb) / <alpha-value>)',
