@@ -1,5 +1,6 @@
 export { Button } from './Button';
 export { BrandMark } from './BrandMark';
+export { Avatar } from './Avatar';
 export { DifficultyBadge } from './DifficultyBadge';
 export { StatusBadge } from './StatusBadge';
 export { EmptyState } from './EmptyState';

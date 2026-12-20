@@ -3,6 +3,7 @@ import { X, Send, Sparkles, MessageSquare, Briefcase, HelpCircle, DollarSign, Lo
 import { sounds } from '../utils/sound';
 import { communityApi, CommunityPost } from '../api/communityApi';
 import { useAuth } from '../context/AuthContext';
+import { Avatar } from './ui/Avatar';
 
 interface CreatePostModalProps {
   onClose: () => void;
@@ -114,9 +115,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({ onClose, onPos
           {/* Author Attribution Indicator */}
           <div className="flex items-center justify-between p-3 rounded-xl bg-ec-sunken/50 border border-ec-hairline text-xs">
             <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold text-[11px]">
-                {isAuthenticated ? (user.name?.charAt(0) || 'U') : 'G'}
-              </div>
+              <Avatar
+                src={isAuthenticated ? user.avatarUrl : null}
+                name={isAuthenticated ? user.name : 'G'}
+                size="sm"
+              />
               <span className="text-ec-ink-2">
                 Posting as: <strong className="text-ec-ink font-medium">{isAuthenticated ? user.name : (guestName.trim() || 'Community Engineer')}</strong>
               </span>

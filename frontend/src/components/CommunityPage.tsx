@@ -25,6 +25,7 @@ import { communityApi, CommunityStats, LeaderboardUser, CommunityPost, Community
 import { AdBanner } from './AdBanner';
 import { CreatePostModal } from './CreatePostModal';
 import { useAuth } from '../context/AuthContext';
+import { Avatar } from './ui/Avatar';
 
 export const CommunityPage: React.FC = () => {
   const { isAuthenticated, setShowAuthModal } = useAuth();
@@ -370,6 +371,7 @@ export const CommunityPage: React.FC = () => {
                   }`}>
                     {u.rank}
                   </span>
+                  <Avatar src={u.avatarUrl} name={u.name} size="md" />
                   <div>
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-semibold text-ec-ink">
@@ -454,9 +456,7 @@ export const CommunityPage: React.FC = () => {
                     {/* Post Author & Metadata Header */}
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-bold text-xs uppercase font-mono">
-                          {(post.authorName || 'E').charAt(0).toUpperCase()}
-                        </div>
+                        <Avatar src={post.authorAvatar} name={post.authorName || 'Community Engineer'} size="md" />
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-semibold text-xs text-ec-ink">
@@ -563,6 +563,7 @@ export const CommunityPage: React.FC = () => {
                               <div key={c.id} className="p-3 rounded-xl bg-ec-panel border border-ec-hairline space-y-1.5">
                                 <div className="flex items-center justify-between">
                                   <div className="flex items-center gap-2">
+                                    <Avatar src={c.authorAvatar} name={c.authorName} size="xs" />
                                     <span className="font-semibold text-xs text-ec-ink">{c.authorName}</span>
                                     {c.authorTier === 'pro' && (
                                       <span className="px-1 py-0.1 rounded bg-amber-400/10 text-ec-medium text-[8px] font-bold">
@@ -651,6 +652,7 @@ export const CommunityPage: React.FC = () => {
                         }`}>
                           {u.rank}
                         </span>
+                        <Avatar src={u.avatarUrl} name={u.name} size="sm" />
                         <div>
                           <div className="flex items-center gap-1.5">
                             <p className="text-xs font-semibold text-ec-ink truncate max-w-[120px]">
